@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jon's Games</title>
+<meta name="description" content="Free browser games made by Jon. Tap a game to play, on phone or computer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0b14;--card:#17131f;--line:#2a2335;--text:#f1ecf7;--dim:#a79fb4}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,sans-serif}
+body{min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+ background-image:radial-gradient(circle at 15% -10%,#3a1d52 0,transparent 45%),radial-gradient(circle at 100% 10%,#16324a 0,transparent 40%)}
+header{max-width:1100px;margin:0 auto;padding:56px 20px 28px}
+h1{font-family:"Press Start 2P",monospace;font-size:clamp(22px,5vw,40px);line-height:1.3;margin:0 0 14px;letter-spacing:1px}
+h1 span{color:#ffcc33;text-shadow:0 0 18px #ffcc3366}
+header p{color:var(--dim);margin:0;font-size:16px;max-width:560px;line-height:1.5}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.filters button{font:600 13px Inter,sans-serif;color:var(--dim);background:transparent;border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer}
+.filters button.on{color:#0d0b14;background:#ffcc33;border-color:#ffcc33}
+main{max-width:1100px;margin:0 auto;padding:0 20px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.art{height:150px;position:relative;display:flex;align-items:flex-end;padding:16px;background:var(--grad)}
+.art .icon{position:absolute;right:16px;top:12px;font-size:56px;filter:drop-shadow(0 4px 10px #0008)}
+.art h2{font-family:"Press Start 2P",monospace;font-size:15px;line-height:1.5;margin:0;text-shadow:0 2px 0 #0009}
+.body{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}
+.body p{margin:0;color:var(--dim);font-size:14px;line-height:1.5;flex:1}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:600;padding:4px 8px;border-radius:6px;background:#ffffff10;color:var(--dim)}
+.play{font-weight:800;font-size:13px;color:#0d0b14;background:var(--accent);padding:9px 16px;border-radius:10px;white-space:nowrap}
+.card.hide{display:none}
+footer{text-align:center;color:#6d6579;font-size:12px;padding:0 20px 40px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Jon's <span>Games</span></h1>
+  <p>Home-made browser games. Tap one to play, no download or sign-up needed. Your progress saves on your own device.</p>
+  <div class="filters" id="filters">
+    <button class="on" data-f="all">All</button>
+    <button data-f="horror">Horror</button>
+    <button data-f="cooking">Cooking</button>
+    <button data-f="strategy">Strategy</button>
+    <button data-f="phone">Plays on phone</button>
+  </div>
+</header>
+
+<main id="games">
+  <a class="card" href="night-shift/" data-tags="horror phone" style="--accent:#5fd3c4;--grad:linear-gradient(160deg,#0f3b3a,#071615 70%)">
+    <div class="art"><div class="icon">🏥</div><h2>Night Shift</h2></div>
+    <div class="body">
+      <p>A radiographer on the night shift at a rural hospital with ghost rumours. Find the evidence and escape the imaging department before it catches you.</p>
+      <div class="meta"><div class="tags"><span class="tag">Horror</span><span class="tag">First-person</span></div><span class="play">Play ▶</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="greasy-night/" data-tags="horror phone" style="--accent:#ffb020;--grad:linear-gradient(160deg,#4a3208,#140d03 70%)">
+    <div class="art"><div class="icon">🍗</div><h2>Night Shift:<br>Greasy Night</h2></div>
+    <div class="body">
+      <p>Special-edition horror comedy. Survive an on-call night in Imaging by feeding a fat, oily, long-haired Hantu Minyak until he explodes.</p>
+      <div class="meta"><div class="tags"><span class="tag">Horror</span><span class="tag">Comedy</span></div><span class="play">Play ▶</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="malam-jumaat/" data-tags="horror phone" style="--accent:#c86bff;--grad:linear-gradient(160deg,#2d1240,#0c0612 70%)">
+    <div class="art"><div class="icon">🌙</div><h2>Malam Jumaat</h2></div>
+    <div class="body">
+      <p>The original horror game. A Thursday night, a dark place, and something that should not be there. Play with headphones.</p>
+      <div class="meta"><div class="tags"><span class="tag">Horror</span><span class="tag">Classic</span></div><span class="play">Play ▶</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="hawker-hustle/" data-tags="cooking" style="--accent:#ff6b5a;--grad:linear-gradient(160deg,#5a1f16,#1a0907 70%)">
+    <div class="art"><div class="icon">🍜</div><h2>Hawker Hustle</h2></div>
+    <div class="body">
+      <p>Cute co-op cooking chaos, Overcooked style. Run hawker stalls around town with friends and keep the queue moving.</p>
+      <div class="meta"><div class="tags"><span class="tag">Cooking</span><span class="tag">Co-op</span><span class="tag">Computer</span></div><span class="play">Play ▶</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="hawker-hustle-phone/" data-tags="cooking phone" style="--accent:#ff9a5a;--grad:linear-gradient(160deg,#5a3416,#1a0f07 70%)">
+    <div class="art"><div class="icon">📱</div><h2>Hawker Hustle<br>Phone</h2></div>
+    <div class="body">
+      <p>The phone version of Hawker Hustle. Single player with touch controls. Turn your phone sideways to play.</p>
+      <div class="meta"><div class="tags"><span class="tag">Cooking</span><span class="tag">Phone</span></div><span class="play">Play ▶</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="banner-brawl/" data-tags="strategy phone" style="--accent:#ffcc33;--grad:linear-gradient(160deg,#1d3a6b,#0a1222 70%)">
+    <div class="art"><div class="icon">🏰</div><h2>Banner Brawl</h2></div>
+    <div class="body">
+      <p>Arcade kingdom builder. Pick a realm, grow its farms and walls, then march your army out to conquer every other banner on the map.</p>
+      <div class="meta"><div class="tags"><span class="tag">Strategy</span><span class="tag">Kingdom</span></div><span class="play">Play ▶</span></div>
+    </div>
+  </a>
+</main>
+
+<footer>Made by Jon · Penang</footer>
+
+<script>
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+  const f=b.dataset.f;
+  document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',f!=='all'&&!c.dataset.tags.includes(f)));
+});
+</script>
+</body>
+</html>
