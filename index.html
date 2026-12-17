@@ -35,6 +35,11 @@ main{max-width:1100px;margin:0 auto;padding:0 20px 60px;display:grid;grid-templa
 .meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .tag{font-size:11px;font-weight:600;padding:4px 8px;border-radius:6px;background:#ffffff10;color:var(--dim)}
+.acts{display:flex;gap:8px;align-items:center}
+.dl{font:700 12px Inter,sans-serif;color:var(--text);background:transparent;border:1px solid var(--line);padding:8px 11px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.dl:hover{border-color:var(--accent);color:var(--accent)}
+.offline{max-width:1100px;margin:0 auto;padding:0 20px 40px;color:var(--dim);font-size:13px;line-height:1.6}
+.offline b{color:var(--text)}
 .play{font-weight:800;font-size:13px;color:#0d0b14;background:var(--accent);padding:9px 16px;border-radius:10px;white-space:nowrap}
 .card.hide{display:none}
 footer{text-align:center;color:#6d6579;font-size:12px;padding:0 20px 40px}
@@ -59,7 +64,7 @@ footer{text-align:center;color:#6d6579;font-size:12px;padding:0 20px 40px}
     <div class="art"><img src="thumbs/after-class.jpg?v=2" alt="" loading="lazy" width="800" height="450"><h2>After Class</h2></div>
     <div class="body">
       <p>A choose-your-path story from Form 5 through uni, your first job and five years beyond. School friends, housemates, a debate-team rival, a client you should not fall for, office politics, old flames, a proposal and a wedding. 28 chapters that unlock as you play, 20 endings. English, 中文 and Bahasa Melayu.</p>
-      <div class="meta"><div class="tags"><span class="tag">Story</span><span class="tag">Choices</span><span class="tag">3 languages</span></div><span class="play">Play ▶</span></div>
+      <div class="meta"><div class="tags"><span class="tag">Story</span><span class="tag">Choices</span><span class="tag">3 languages</span></div><div class="acts"><button class="dl" type="button" data-dl="after-class/index.html" data-name="After Class.html" aria-label="Download After Class">⬇ Download</button><span class="play">Play ▶</span></div></div>
     </div>
   </a>
 
@@ -75,7 +80,7 @@ footer{text-align:center;color:#6d6579;font-size:12px;padding:0 20px 40px}
     <div class="art"><img src="thumbs/greasy-night.jpg?v=2" alt="" loading="lazy" width="800" height="450"><h2>Night Shift:<br>Greasy Night</h2></div>
     <div class="body">
       <p>Special-edition horror comedy. Survive an on-call night in Imaging by feeding a fat, oily, long-haired Hantu Minyak until he explodes.</p>
-      <div class="meta"><div class="tags"><span class="tag">Horror</span><span class="tag">Comedy</span></div><span class="play">Play ▶</span></div>
+      <div class="meta"><div class="tags"><span class="tag">Horror</span><span class="tag">Comedy</span></div><div class="acts"><button class="dl" type="button" data-dl="greasy-night/index.html" data-name="Night Shift Greasy Night.html" aria-label="Download Night Shift Greasy Night">⬇ Download</button><span class="play">Play ▶</span></div></div>
     </div>
   </a>
 
@@ -83,7 +88,7 @@ footer{text-align:center;color:#6d6579;font-size:12px;padding:0 20px 40px}
     <div class="art"><img src="thumbs/malam-jumaat.jpg?v=2" alt="" loading="lazy" width="800" height="450"><h2>Malam Jumaat</h2></div>
     <div class="body">
       <p>The original horror game. A Thursday night, a dark place, and something that should not be there. Play with headphones.</p>
-      <div class="meta"><div class="tags"><span class="tag">Horror</span><span class="tag">Classic</span></div><span class="play">Play ▶</span></div>
+      <div class="meta"><div class="tags"><span class="tag">Horror</span><span class="tag">Classic</span></div><div class="acts"><button class="dl" type="button" data-dl="malam-jumaat/index.html" data-name="Malam Jumaat.html" aria-label="Download Malam Jumaat">⬇ Download</button><span class="play">Play ▶</span></div></div>
     </div>
   </a>
 
@@ -91,7 +96,7 @@ footer{text-align:center;color:#6d6579;font-size:12px;padding:0 20px 40px}
     <div class="art"><img src="thumbs/hawker-hustle.jpg?v=2" alt="" loading="lazy" width="800" height="450"><h2>Hawker Hustle</h2></div>
     <div class="body">
       <p>Cute co-op cooking chaos, Overcooked style. Run hawker stalls around town with friends and keep the queue moving.</p>
-      <div class="meta"><div class="tags"><span class="tag">Cooking</span><span class="tag">Co-op</span><span class="tag">Computer</span></div><span class="play">Play ▶</span></div>
+      <div class="meta"><div class="tags"><span class="tag">Cooking</span><span class="tag">Co-op</span><span class="tag">Computer</span></div><div class="acts"><button class="dl" type="button" data-dl="hawker-hustle/index.html" data-name="Hawker Hustle.html" aria-label="Download Hawker Hustle">⬇ Download</button><span class="play">Play ▶</span></div></div>
     </div>
   </a>
 
@@ -99,7 +104,7 @@ footer{text-align:center;color:#6d6579;font-size:12px;padding:0 20px 40px}
     <div class="art"><img src="thumbs/hawker-hustle-phone.jpg?v=2" alt="" loading="lazy" width="800" height="450"><h2>Hawker Hustle<br>Phone</h2></div>
     <div class="body">
       <p>The phone version of Hawker Hustle. Single player with touch controls. Turn your phone sideways to play.</p>
-      <div class="meta"><div class="tags"><span class="tag">Cooking</span><span class="tag">Phone</span></div><span class="play">Play ▶</span></div>
+      <div class="meta"><div class="tags"><span class="tag">Cooking</span><span class="tag">Phone</span></div><div class="acts"><button class="dl" type="button" data-dl="hawker-hustle-phone/index.html" data-name="Hawker Hustle Phone.html" aria-label="Download Hawker Hustle Phone">⬇ Download</button><span class="play">Play ▶</span></div></div>
     </div>
   </a>
 
@@ -107,10 +112,14 @@ footer{text-align:center;color:#6d6579;font-size:12px;padding:0 20px 40px}
     <div class="art"><img src="thumbs/banner-brawl.jpg?v=2" alt="" loading="lazy" width="800" height="450"><h2>Banner Brawl</h2></div>
     <div class="body">
       <p>Arcade kingdom builder. Pick a realm, grow its farms and walls, then march your army out to conquer every other banner on the map.</p>
-      <div class="meta"><div class="tags"><span class="tag">Strategy</span><span class="tag">Kingdom</span></div><span class="play">Play ▶</span></div>
+      <div class="meta"><div class="tags"><span class="tag">Strategy</span><span class="tag">Kingdom</span></div><div class="acts"><button class="dl" type="button" data-dl="banner-brawl/index.html" data-name="Banner Brawl.html" aria-label="Download Banner Brawl">⬇ Download</button><span class="play">Play ▶</span></div></div>
     </div>
   </a>
 </main>
+
+<section class="offline" id="offline">
+  <p><b>Play offline.</b> Tap ⬇ Download on any game to save it as one file. Open that file in Chrome, Edge, Safari or Firefox on a computer or Android phone and it plays with no internet, no sign-up and nothing else to install. Your progress saves in that browser. On iPhone, the Files app only shows a preview and can't run games, so play on this website instead.</p>
+</section>
 
 <footer>Made by Jon · Penang</footer>
 
@@ -121,6 +130,11 @@ document.getElementById('filters').addEventListener('click',e=>{
   const f=b.dataset.f;
   document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',f!=='all'&&!c.dataset.tags.includes(f)));
 });
+</script>
+<script>
+document.addEventListener('click',e=>{const b=e.target.closest('.dl');if(!b)return;e.preventDefault();e.stopPropagation();
+ const a=document.createElement('a');a.href=b.dataset.dl;a.download=b.dataset.name;document.body.appendChild(a);a.click();a.remove();
+ b.textContent='✓ Saved';setTimeout(()=>b.textContent='⬇ Download',2500)},true);
 </script>
 </body>
 </html>
