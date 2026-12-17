@@ -23,8 +23,12 @@ header p{color:var(--dim);margin:0;font-size:16px;max-width:560px;line-height:1.
 main{max-width:1100px;margin:0 auto;padding:0 20px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
 .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
 .card:hover{transform:translateY(-3px);border-color:var(--accent)}
-.art{height:150px;position:relative;display:flex;align-items:flex-end;padding:16px;background:var(--grad)}
-.art .icon{position:absolute;right:16px;top:12px;font-size:56px;filter:drop-shadow(0 4px 10px #0008)}
+.art{aspect-ratio:16/9;position:relative;display:flex;align-items:flex-end;padding:16px;background:var(--grad);overflow:hidden}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.card:hover .art img{transform:scale(1.04)}
+.art::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#0d0b14f2 0,#0d0b1499 28%,transparent 60%)}
+.art h2{position:relative;z-index:1}
+.art .soon{position:absolute;z-index:1;top:12px;right:12px;font:800 11px Inter,sans-serif;letter-spacing:.5px;text-transform:uppercase;background:#5fd3c4;color:#071615;padding:5px 9px;border-radius:6px}
 .art h2{font-family:"Press Start 2P",monospace;font-size:15px;line-height:1.5;margin:0;text-shadow:0 2px 0 #0009}
 .body{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}
 .body p{margin:0;color:var(--dim);font-size:14px;line-height:1.5;flex:1}
@@ -52,15 +56,15 @@ footer{text-align:center;color:#6d6579;font-size:12px;padding:0 20px 40px}
 
 <main id="games">
   <a class="card" href="after-class/" data-tags="story phone" style="--accent:#ff8fb8;--grad:linear-gradient(160deg,#4a1d4a,#160a1c 70%)">
-    <div class="art"><div class="icon">💌</div><h2>After Class</h2></div>
+    <div class="art"><img src="thumbs/after-class.jpg" alt="" loading="lazy" width="800" height="450"><h2>After Class</h2></div>
     <div class="body">
-      <p>A choose-your-path story from Form 5 to your first real job. School friends, a scheming rival who follows you to work, bribes, office politics, romance and a big showdown. 17 chapters that unlock as you play, 15 endings. English, 中文 and Bahasa Melayu.</p>
+      <p>A choose-your-path story from Form 5 through uni to your first real job. School friends, housemates, a scheming rival who follows you to work, bribes, office politics, romance and a big showdown. Now with a university arc: 22 chapters that unlock as you play, 15 endings. English, 中文 and Bahasa Melayu.</p>
       <div class="meta"><div class="tags"><span class="tag">Story</span><span class="tag">Choices</span><span class="tag">3 languages</span></div><span class="play">Play ▶</span></div>
     </div>
   </a>
 
   <a class="card" href="night-shift/" data-tags="horror phone" style="--accent:#5fd3c4;--grad:linear-gradient(160deg,#0f3b3a,#071615 70%)">
-    <div class="art"><div class="icon">🏥</div><h2>Night Shift</h2></div>
+    <div class="art"><img src="thumbs/night-shift.jpg" alt="" loading="lazy" width="800" height="450"><span class="soon">Coming soon</span><h2>Night Shift</h2></div>
     <div class="body">
       <p>A radiographer on the night shift at a rural hospital with ghost rumours. Find the evidence and escape the imaging department before it catches you.</p>
       <div class="meta"><div class="tags"><span class="tag">Horror</span><span class="tag">First-person</span></div><span class="play">Play ▶</span></div>
@@ -68,7 +72,7 @@ footer{text-align:center;color:#6d6579;font-size:12px;padding:0 20px 40px}
   </a>
 
   <a class="card" href="greasy-night/" data-tags="horror phone" style="--accent:#ffb020;--grad:linear-gradient(160deg,#4a3208,#140d03 70%)">
-    <div class="art"><div class="icon">🍗</div><h2>Night Shift:<br>Greasy Night</h2></div>
+    <div class="art"><img src="thumbs/greasy-night.jpg" alt="" loading="lazy" width="800" height="450"><h2>Night Shift:<br>Greasy Night</h2></div>
     <div class="body">
       <p>Special-edition horror comedy. Survive an on-call night in Imaging by feeding a fat, oily, long-haired Hantu Minyak until he explodes.</p>
       <div class="meta"><div class="tags"><span class="tag">Horror</span><span class="tag">Comedy</span></div><span class="play">Play ▶</span></div>
@@ -76,7 +80,7 @@ footer{text-align:center;color:#6d6579;font-size:12px;padding:0 20px 40px}
   </a>
 
   <a class="card" href="malam-jumaat/" data-tags="horror phone" style="--accent:#c86bff;--grad:linear-gradient(160deg,#2d1240,#0c0612 70%)">
-    <div class="art"><div class="icon">🌙</div><h2>Malam Jumaat</h2></div>
+    <div class="art"><img src="thumbs/malam-jumaat.jpg" alt="" loading="lazy" width="800" height="450"><h2>Malam Jumaat</h2></div>
     <div class="body">
       <p>The original horror game. A Thursday night, a dark place, and something that should not be there. Play with headphones.</p>
       <div class="meta"><div class="tags"><span class="tag">Horror</span><span class="tag">Classic</span></div><span class="play">Play ▶</span></div>
@@ -84,7 +88,7 @@ footer{text-align:center;color:#6d6579;font-size:12px;padding:0 20px 40px}
   </a>
 
   <a class="card" href="hawker-hustle/" data-tags="cooking" style="--accent:#ff6b5a;--grad:linear-gradient(160deg,#5a1f16,#1a0907 70%)">
-    <div class="art"><div class="icon">🍜</div><h2>Hawker Hustle</h2></div>
+    <div class="art"><img src="thumbs/hawker-hustle.jpg" alt="" loading="lazy" width="800" height="450"><h2>Hawker Hustle</h2></div>
     <div class="body">
       <p>Cute co-op cooking chaos, Overcooked style. Run hawker stalls around town with friends and keep the queue moving.</p>
       <div class="meta"><div class="tags"><span class="tag">Cooking</span><span class="tag">Co-op</span><span class="tag">Computer</span></div><span class="play">Play ▶</span></div>
@@ -92,7 +96,7 @@ footer{text-align:center;color:#6d6579;font-size:12px;padding:0 20px 40px}
   </a>
 
   <a class="card" href="hawker-hustle-phone/" data-tags="cooking phone" style="--accent:#ff9a5a;--grad:linear-gradient(160deg,#5a3416,#1a0f07 70%)">
-    <div class="art"><div class="icon">📱</div><h2>Hawker Hustle<br>Phone</h2></div>
+    <div class="art"><img src="thumbs/hawker-hustle-phone.jpg" alt="" loading="lazy" width="800" height="450"><h2>Hawker Hustle<br>Phone</h2></div>
     <div class="body">
       <p>The phone version of Hawker Hustle. Single player with touch controls. Turn your phone sideways to play.</p>
       <div class="meta"><div class="tags"><span class="tag">Cooking</span><span class="tag">Phone</span></div><span class="play">Play ▶</span></div>
@@ -100,7 +104,7 @@ footer{text-align:center;color:#6d6579;font-size:12px;padding:0 20px 40px}
   </a>
 
   <a class="card" href="banner-brawl/" data-tags="strategy phone" style="--accent:#ffcc33;--grad:linear-gradient(160deg,#1d3a6b,#0a1222 70%)">
-    <div class="art"><div class="icon">🏰</div><h2>Banner Brawl</h2></div>
+    <div class="art"><img src="thumbs/banner-brawl.jpg" alt="" loading="lazy" width="800" height="450"><h2>Banner Brawl</h2></div>
     <div class="body">
       <p>Arcade kingdom builder. Pick a realm, grow its farms and walls, then march your army out to conquer every other banner on the map.</p>
       <div class="meta"><div class="tags"><span class="tag">Strategy</span><span class="tag">Kingdom</span></div><span class="play">Play ▶</span></div>
