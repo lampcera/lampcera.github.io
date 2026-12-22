@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Last Single in Tokyo</title>
+<meta name="claude:search" content="Last Single in Tokyo is a 3D anime romantic comedy you play like an episode. Leave high school in Tokyo, pick a life (university, bathhouse job, manga artist or host club) and find a partner before Christmas Eve or dance as a giant radish. Cel-shaded 3D anime characters act, blink and talk with cinematic camera cuts, speed lines, sakura, fireworks and snow. Timed choices, four love stories, a street to walk around at night and many endings. A 3D visual novel and dating sim.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="three"></div>
+  <div id="hudwrap">
+  <div id="grade"></div><div id="bars"><i></i><i></i></div>
+  <div id="hud">
+    <div id="chap"></div>
+    <div id="stressWrap"><div id="stressLbl">Dignity</div><div id="stressBar"><div id="stressFill"></div></div></div>
+    <div id="gems" title="Lucky 5-yen coins"><svg class="gem" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f2b632" stroke="#8a5a00" stroke-width="2"/><circle cx="12" cy="12" r="3.4" fill="#1c1038" stroke="#8a5a00" stroke-width="1.6"/><path d="M5.5 9.5q1.5-3 4-4" stroke="#fff3c4" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><b id="gemN">0</b></div>
+    <button class="hb" id="bPhone" aria-label="Contacts"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="18" r="1.4" fill="#fff"/><path d="M10 5h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <button class="hb" id="bMenu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  </div>
+  <div id="rain"></div><div id="flash"></div><div id="fxl"></div>
+  <div id="duel"><div class="dl"><span>The street</span><span id="crowdN"></span><span>Kamiya Group</span></div><div id="duelBar"><div id="duelFill"></div><div id="duelMark"></div></div></div>
+  <div id="toasts"></div>
+  <div id="walkUI"><div id="stick"><i></i></div><div id="wHint"></div><button id="wGo"></button><button class="opt ghost" id="wList">Pick from a list instead</button></div>
+  <div id="box"><div id="tag"></div><div id="text"></div><div id="more"></div></div>
+  <div id="choices"></div>
+  <div id="card"></div><div id="wipe"></div><div id="loading"><b>One moment...</b></div>
+  </div>
+  <div id="phone"><div id="phead"></div><div id="pbody"></div><div id="pfoot"></div></div>
+  <div id="op"></div>
+
+  <div id="titleScr" class="panel">
+    <div class="logo"><span>Last</span><b>Single</b><span>in Tokyo</span></div>
+    <div class="menuBtns">
+      <button class="opt" id="tNew">New game</button>
+      <button class="opt" id="tContinue">Continue</button>
+      <div class="mrow"><button class="opt ghost" id="tChap">Chapters</button><button class="opt ghost" id="tCast">Cast</button><button class="opt ghost" id="tGal">Endings</button></div>
+    </div>
+    <div class="foot">Find love by Christmas Eve, or dance as a radish. Turn your sound on.</div>
+  </div>
+
+  <div id="setup" class="panel">
+    <h2>Who are you?</h2>
+    <div class="hint">You're about to finish high school in Tokyo. You've never had a girlfriend. You've been told you have a nice forehead.</div>
+    <input id="nameIn" maxlength="14" placeholder="Your name" aria-label="Your name" autocomplete="off">
+    <button class="opt" id="startBtn" style="width:min(320px,84vw);justify-content:center">Start</button>
+    <div class="hint">Watch your Dignity. If it hits zero, you die of embarrassment.</div>
+  </div>
+
+  <div id="menu" class="panel">
+    <button class="opt" id="mMute"></button>
+    <button class="opt" id="mAmb"></button>
+    <button class="opt" id="mBlip"></button>
+    <button class="opt" id="mAnime"></button>
+    <button class="opt" id="mChap">Chapters</button>
+    <button class="opt" id="mLog">Story log</button>
+    <button class="opt" id="mEnd">Endings found</button>
+    <button class="opt" id="mRestart">Restart chapter</button>
+    <button class="opt" id="mTitle">Title screen</button>
+    <button class="opt ghost" id="mClose">Back to game</button>
+  </div>
+  <div id="logView" class="panel"><div id="logBody"></div><button class="opt" id="logClose" style="width:200px;justify-content:center">Close</button></div>
+  <div id="end" class="panel"></div>
+  <div id="chend" class="panel"></div>
+  <div id="chapters" class="panel" style="z-index:45;justify-content:flex-start"></div>
+  <div id="gallery" class="panel" style="z-index:50"></div>
+  <div id="cast" class="panel" style="z-index:50;justify-content:flex-start"></div>
+  <div id="tbc"></div>
+  <div id="boot"><div class="logo"><span>Last</span><b>Single</b><span>in Tokyo</span></div><div class="bar"><div id="bootBar"></div></div><div id="bootTxt">Loading the cast...</div></div>
+</div>
+<!-- Character bodies: VRoid Studio sample models by pixiv Inc., recoloured and reshaped. Idle motion ideas and VRM loading: three-vrm by pixiv (MIT). 3D: three.js (MIT). -->
+<script>
+const LOWGFX = matchMedia('(pointer:coarse)').matches || (navigator.hardwareConcurrency || 8) <= 4;
+const SIZES = {"models/daigo.glb": 993852, "models/genzo.glb": 992628, "models/hero.glb": 1334444, "models/imani.glb": 1571724, "models/kaede.glb": 1350868, "models/kota.glb": 1322792, "models/kuroda.glb": 1427112, "models/natsumi.glb": 1582392, "models/reiji.glb": 1798740, "models/riku.glb": 1295108, "models/romeo.glb": 1845756, "models/safiya.glb": 962572, "models/tetsu.glb": 1335468, "models/yk_imani.glb": 477492, "models/yk_kaede.glb": 497220, "models/yk_kuroda.glb": 446136, "models/yk_natsumi.glb": 489768, "models/yk_safiya.glb": 485556};
+</script>
+<script src="vendor.js"></script>
+<script src="config.js"></script>
+<script src="sfx.js"></script>
+<script src="music.js"></script>
+<script src="env.js"></script>
+<script src="actors.js"></script>
+<script src="stage.js"></script>
+<script src="cast.js"></script>
+<script src="story1.js"></script>
+<script src="story2.js"></script>
+<script src="core.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+Last Single in Tokyo - made by Jon
+
+Character base models: VRoid Studio sample models by pixiv Inc., recoloured and reshaped for this game.
+The model files keep their own terms: do not sell them on their own.
+3D: three.js (MIT). VRM loading: three-vrm by pixiv Inc. (MIT).
+Fonts: Dela Gothic One and M PLUS Rounded 1c (SIL Open Font License), from Google Fonts.
