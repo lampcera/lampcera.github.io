@@ -13,3 +13,11 @@ const CASTINFO = {
   daigo: { name: 'Boss Daigo', color: '#c0392b', age: 46, job: 'Owns the bathhouse. Used to be a sumo wrestler. Soft heart.' },
   kuroda: { name: 'Ms. Kuroda', color: '#444a5e', age: 45, job: 'Comic editor. Everybody is scared of her red pen.' },
 };
+// The girl life has four guys instead. Same ids, so stats and saves work the same way
+const pick4 = o => ['kaede', 'safiya', 'imani', 'natsumi'].reduce((r, k) => (r[k] = { ...o[k] }, r), {}), CAST_M = pick4(CASTINFO);
+const CAST_F = {
+  kaede: { name: 'Kaito', color: '#5f7a2e', age: 21, job: 'Plays violin. Very, very shy. Very scary by text.' },
+  safiya: { name: 'Adam', color: '#d9582f', age: 22, job: 'Builds robots. From Malaysia. Hates losing.' },
+  imani: { name: 'Malik', color: '#b07a12', age: 25, job: 'Tattoo artist from London. Brave, and always teasing you.' },
+  natsumi: { name: 'Haru', color: '#c98a00', age: 22, job: 'Dancer. Deaf. Notices everything. Loves pranks.', signs: true },
+};

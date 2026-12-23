@@ -5,7 +5,9 @@ const store = {
   set(k, v) { try { localStorage.setItem('lastsingle_' + k, JSON.stringify(v)); } catch (e) {} },
 };
 const FRIENDS = ['tetsu', 'reiji', 'romeo', 'daigo', 'genzo'];
-const face = id => `<img src="faces/${id}.webp" alt="" loading="lazy">`;
+const portrait = id => `<img src="faces/${id}.webp" alt="" loading="lazy">`, face = id => portrait(sx(id));
+// play as a guy ('m') or a girl ('f'): words, names, faces, then the bodies on the stage
+const life = v => { v = v === 'f' ? 'f' : 'm'; useStory(v); if (!STAGE.ready) { SEX = v; return Promise.resolve(); } return STAGE.setSex(v); };
 
 const GAME = (() => {
   let S = null, stack = [], mode = 'title', typing = null, timerChoice = null, fast = false;
@@ -16,7 +18,7 @@ const GAME = (() => {
   function fresh(name) {
     const stats = { dig: tune.startDig, path: tune.startPath, street: tune.startStreet, crowd: 0 };
     LOVES.forEach(k => stats[k] = tune.startLove); FRIENDS.forEach(k => stats[k] = tune.startLove);
-    return { name, stats, flags: {}, met: {}, tmp: {}, used: {}, seen: {}, coins: tune.coinStart, chapter: 'c1', path: 'uni', move: 'lean', main: null, rival: null, romance: null, cast: [], acts: [] };
+    return { name, sex: SEX, stats, flags: {}, met: {}, tmp: {}, used: {}, seen: {}, coins: tune.coinStart, chapter: 'c1', path: 'uni', move: 'lean', main: null, rival: null, romance: null, cast: [], acts: [] };
   }
   const nm = id => id === 'you' ? S.name : (CASTINFO[id] ? CASTINFO[id].name : id);
   const sub = t => String(t).replace(/\{name\}/g, S ? S.name : 'you');
@@ -76,7 +78,9 @@ const GAME = (() => {
   const PANELS = ['walkUI', 'op', 'titleScr', 'end', 'gallery', 'chapters', 'chend', 'menu', 'setup', 'cast', 'logView', 'phone', 'card', 'choices', 'box', 'tbc'];
   const hide = (...x) => x.forEach(i => $(i).style.display = 'none');
   function startChapter(id, state) {
-    S = clone(state); Object.assign(S, { chapter: id, ended: false, tmp: {}, picks: [], duel: false, tension: false, mood: '', moodN: 0, close: false, cast: [] });
+    const sex = state.sex || 'm'; if (sex !== SEX && !fast) { hide(...PANELS); mode = 'load'; $('loading').style.display = 'flex'; const tok = ++busy; life(sex).then(() => { $('loading').style.display = 'none'; if (tok === busy) startChapter(id, state); }, () => { $('loading').style.display = 'none'; titleScreen(); }); return; }
+    if (sex !== SEX) { SEX = sex; useStory(sex); }
+    S = clone(state); S.sex = sex; Object.assign(S, { chapter: id, ended: false, tmp: {}, picks: [], duel: false, tension: false, mood: '', moodN: 0, close: false, cast: [] });
     EP.reset(); timerChoice = null; typing = null; S.look = ''; if (STAGE.walkEnd) STAGE.walkEnd(); STAGE.noHero = false; busy = 0;
     const p = prog(); p.snaps[id] = clone(S); p.current = id; p.max = Math.max(p.max, chIdx(id)); saveProg(p);
     hide(...PANELS); drop(); setRain(false); setDark(false); SFX.tension(false);
@@ -85,7 +89,7 @@ const GAME = (() => {
   }
   // quietly fetch the models this chapter will need next
   const warmed = new Set();
-  function warm(id) { if (fast) return; const i = chIdx(id), list = [['tetsu', 'reiji', 'genzo', 'riku', 'kota'], ['romeo', 'tetsu', 'riku', 'kota'], [{ uni: 'reiji', work: 'daigo', manga: 'kuroda', host: 'romeo' }[S.path]], [...LOVES, 'daigo'], [...LOVES], ['daigo', 'safiya', 'romeo', 'imani', 'natsumi', 'reiji'], ['genzo', 'daigo', 'reiji'], [...LOVES.map(l => 'yk_' + l), 'romeo'], [S.main], ['reiji', 'genzo'], ['reiji', 'daigo', ...LOVES], [S.main, 'tetsu', 'genzo'], ['genzo', 'daigo', 'tetsu', S.romance]][i] || []; list.filter(x => x && SIZES['models/' + x + '.glb'] && !warmed.has(x)).reduce((p, x) => p.then(() => { warmed.add(x); return fetch('models/' + x + '.glb').then(r => r.arrayBuffer()).catch(() => {}); }), new Promise(r => setTimeout(r, 2500))); }
+  function warm(id) { if (fast) return; const i = chIdx(id), list = [['tetsu', 'reiji', 'genzo', 'riku', 'kota'], ['romeo', 'tetsu', 'riku', 'kota'], [{ uni: 'reiji', work: 'daigo', manga: 'kuroda', host: 'romeo' }[S.path]], [...LOVES, 'daigo'], [...LOVES], ['daigo', 'safiya', 'romeo', 'imani', 'natsumi', 'reiji'], ['genzo', 'daigo', 'reiji'], [...LOVES.map(l => 'yk_' + sx(l)), 'romeo'], [S.main], ['reiji', 'genzo'], ['reiji', 'daigo', ...LOVES], [S.main, 'tetsu', 'genzo'], ['genzo', 'daigo', 'tetsu', S.romance]][i] || []; list.filter(Boolean).map(x => sx(x)).filter(x => x && SIZES['models/' + x + '.glb'] && !warmed.has(x)).reduce((p, x) => p.then(() => { warmed.add(x); return fetch('models/' + x + '.glb').then(r => r.arrayBuffer()).catch(() => {}); }), new Promise(r => setTimeout(r, 2500))); }
   function chapterDone(cur, next) {
     mode = 'chapterEnd'; stack = [];
     const p = prog(); p.done[cur] = true;
@@ -267,7 +271,7 @@ const GAME = (() => {
   // ---------- evenings ----------
   function evening() {
     mode = 'evening'; S.cast = []; const P = EVENINGS.path[S.path], boss = { uni: 'reiji', work: 'daigo', manga: 'kuroda', host: 'romeo' }[S.path];
-    const acts = [{ t: 'Text someone', sub: 'Get closer to her.', act: textMenu, off: !LOVES.some(id => S.met[id] && nextText(id) >= 0), x: -2.5, z: 1.9, c: '#ff6a9a' }, { ...P, sub: P.d, key: 'path', x: 2.5, z: -1.2, who: S.met[boss] && boss !== 'romeo' && boss !== 'daigo' ? boss : null, c: '#5fb8ff' }, ...EVENINGS.other.map((o, i) => ({ ...o, sub: o.d, key: 'o' + i, ...[{ x: .2, z: -14.6, c: '#6fe0d8' }, { x: -2.5, z: -5.2, who: 'romeo', pose: 'smug', c: '#ffcf4a' }, { x: 2.5, z: -8.6, who: 'daigo', pose: 'hips', c: '#ff9a4a' }][i] }))].filter(o => !o.off);
+    const acts = [{ t: 'Text someone', sub: SEX === 'f' ? 'Get closer to him.' : 'Get closer to her.', act: textMenu, off: !LOVES.some(id => S.met[id] && nextText(id) >= 0), x: -2.5, z: 1.9, c: '#ff6a9a' }, { ...P, sub: P.d, key: 'path', x: 2.5, z: -1.2, who: S.met[boss] && boss !== 'romeo' && boss !== 'daigo' ? boss : null, c: '#5fb8ff' }, ...EVENINGS.other.map((o, i) => ({ ...o, sub: o.d, key: 'o' + i, ...[{ x: .2, z: -14.6, c: '#6fe0d8' }, { x: -2.5, z: -5.2, who: 'romeo', pose: 'smug', c: '#ffcf4a' }, { x: 2.5, z: -8.6, who: 'daigo', pose: 'hips', c: '#ff9a4a' }][i] }))].filter(o => !o.off);
     const go = o => { if (mode !== 'evening' && mode !== 'walk') return; hide('choices', 'walkUI'); if (STAGE.walkEnd) STAGE.walkEnd(); mode = 'evening'; SFX.play('click'); if (o.act) return o.act(); const n = S.seen[o.key] = (S.seen[o.key] || 0) + 1; push([o.bg ? { bg: o.bg, on: o.who ? [o.who] : [] } : { bg: { uni: 'campus', work: 'sento', manga: 'desk', host: 'club' }[S.path], on: [] }, { fx: o.fx }, o.l[(n - 1) % o.l.length]]); mode = 'busy'; run(); };
     const list = () => { hide('walkUI'); if (STAGE.walkEnd) STAGE.walkEnd(); mode = 'evening'; if (!fast) { setBg('room'); STAGE.place([], ''); } showOpts('Night falls. How do you spend it?', acts, go); if (!fast) STAGE.choice(false); };
     if (fast) { list(); return true; }
@@ -298,7 +302,7 @@ const GAME = (() => {
     const k = nextText(id), conv = TEXTS[id][k]; (S.used[id] = S.used[id] || []).push(k); openPhone(id);
     feed(conv.msgs, () => conv.opts.forEach(o => footBtn(o.t, '', () => {
       $('pfoot').innerHTML = ''; addMsg(o.t, true); applyFx(o.fx);
-      feed([o.reply], () => footBtn('Put the phone down', 'done', () => closePhone([o.reply === '...' ? `The dots appear. They vanish. They appear again. She never does finish that message. You fall asleep smiling anyway.` : `You fall asleep with the phone on your chest.`])));
+      feed([o.reply], () => footBtn('Put the phone down', 'done', () => closePhone([o.reply === '...' ? `The dots appear. They vanish. They appear again. ${SEX === 'f' ? 'He' : 'She'} never does finish that message. You fall asleep smiling anyway.` : `You fall asleep with the phone on your chest.`])));
     })));
   }
   const HEART = on => `<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z" fill="${on ? '#ff5a5f' : '#e6dbe4'}" stroke="#33202e" stroke-width="1.4"/></svg>`;
@@ -372,7 +376,7 @@ const GAME = (() => {
   }
   function castList() {
     const c = $('cast');
-    c.innerHTML = `<div class="eh">The cast</div><div class="gg">${Object.keys(CASTINFO).map(id => `<div class="gi on" style="text-align:center">${face(id)}<b>${CASTINFO[id].name}${CASTINFO[id].age ? ', ' + CASTINFO[id].age : ''}</b><small>${CASTINFO[id].job}</small></div>`).join('')}</div><button class="opt ghost" id="caClose" style="width:min(520px,92vw)">Back</button>`;
+    c.innerHTML = `<div class="eh">The cast</div><div class="gg">${[...Object.entries(CAST_M), ...Object.entries(CAST_F).map(([k, v]) => [k + '_f', v]), ...Object.entries(CASTINFO).filter(([k]) => !CAST_M[k])].map(([id, c]) => `<div class="gi on" style="text-align:center">${portrait(id)}<b>${c.name}${c.age ? ', ' + c.age : ''}</b><small>${c.job}</small></div>`).join('')}</div><button class="opt ghost" id="caClose" style="width:min(520px,92vw)">Back</button>`;
     c.style.display = 'flex'; c.scrollTop = 0; $('caClose').onclick = () => hide('cast');
   }
 
@@ -386,12 +390,17 @@ const GAME = (() => {
   }
   function setup() {
     mode = 'setup'; hide('titleScr'); $('setup').style.display = 'flex'; $('nameIn').value = store.get('name') || '';
-    $('startBtn').onclick = () => { const name = $('nameIn').value.trim().slice(0, 14) || 'Jon'; store.set('name', name); start(name); };
+    let v = store.get('sex') || SEX, tok = 0;
+    const show = () => { document.querySelectorAll('#who button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); $('whoTxt').textContent = `You live in Tokyo, Japan. Today is your last day of high school. You've never had a ${v === 'f' ? 'boyfriend' : 'girlfriend'}.`; };
+    const four = c => Object.keys(c).map(k => portrait(k + (c === CAST_F ? '_f' : ''))).join('');
+    $('who').innerHTML = [['m', 'hero', 'Play as a guy', 'Meet four girls', CAST_M], ['f', 'hero_f', 'Play as a girl', 'Meet four guys', CAST_F]].map(([k, h, t, d, c]) => `<button data-v="${k}">${portrait(h)}<b>${t}</b><small>${d}</small><span>${four(c)}</span></button>`).join('');
+    document.querySelectorAll('#who button').forEach(b => b.onclick = () => { v = b.dataset.v; store.set('sex', v); SFX.play('click'); show(); }); show();
+    $('startBtn').onclick = () => { const name = $('nameIn').value.trim().slice(0, 14) || (v === 'f' ? 'Mei' : 'Jon'); store.set('name', name); store.set('sex', v); if (v === SEX) return start(name); hide('setup'); mode = 'load'; $('loading').style.display = 'flex'; life(v).then(() => { $('loading').style.display = 'none'; start(name); }, () => { $('loading').style.display = 'none'; titleScreen(); }); };
   }
   const start = name => opening(() => startChapter('c1', fresh(name)));
   // ---------- the opening, like the first minute and a half of any good series ----------
   function opening(done) {
-    if (fast) return done(); const CUT = [['bridge', 'kaede', 'violin', 'love', 'Kaede', 'too shy to talk', '#ffd36b'], ['workshop', 'safiya', 'hips', 'smile', 'Safiya', 'hates losing', '#ff8a6b'], ['studio', 'imani', 'smug', 'smirk', 'Imani', 'loves to tease', '#c98aff'], ['dance', 'natsumi', 'dance', 'laugh', 'Natsumi', 'notices everything', '#5fe0d8'], ['yatai', 'tetsu', 'cheer', 'laugh', 'Tetsu', 'your best friend', '#ffcf3a'], ['tower', 'reiji', 'cross', 'neutral', 'Reiji', 'rich, perfect, lonely', '#ff5a7a']];
+    if (fast) return done(); const CUT = [['bridge', 'kaede', 'violin', 'love', nm('kaede'), 'too shy to talk', '#ffd36b'], ['workshop', 'safiya', 'hips', 'smile', nm('safiya'), 'hates losing', '#ff8a6b'], ['studio', 'imani', 'smug', 'smirk', nm('imani'), 'loves to tease', '#c98aff'], ['dance', 'natsumi', 'dance', 'laugh', nm('natsumi'), 'notices everything', '#5fe0d8'], ['yatai', 'tetsu', 'cheer', 'laugh', 'Tetsu', 'your best friend', '#ffcf3a'], ['tower', 'reiji', 'cross', 'neutral', 'Reiji', 'rich, perfect, lonely', '#ff5a7a']];
     mode = 'op'; hide('setup', 'box', 'hud'); const el = $('op'); el.style.display = 'block'; el.innerHTML = '<div class="opl"></div><button class="hb" id="opSkip">Skip</button>'; let i = -1, over = false, tm; const end = () => { if (over) return; over = true; clearTimeout(tm); el.style.display = 'none'; STAGE.setBack(''); done(); }; $('opSkip').onclick = e => { e.stopPropagation(); end(); };
     MUSIC.play(null); setTimeout(() => !over && MUSIC.play('op'), 60); const beat = 60 / 152 * 4 * 1000;
     const next = async () => { i++; if (over) return; if (i >= CUT.length) { STAGE.setEnv('title'); STAGE.place([]); STAGE.setShot('crane'); STAGE.fx.flash('soft'); el.querySelector('.opl').innerHTML = $('titleScr').querySelector('.logo').outerHTML; tm = setTimeout(end, beat * 2); return; }
@@ -406,7 +415,7 @@ const GAME = (() => {
     const p = S.stats.dig / 100, f = $('stressFill'); f.style.width = p * 100 + '%'; f.style.background = p < .2 ? '#e5484d' : p < .4 ? '#f0a33a' : '#3fbf7f';
     $('stressLbl').textContent = 'Pride: ' + (p < .2 ? 'almost zero!' : p < .4 ? 'low' : p < .7 ? 'okay' : 'high');
   }
-  const labels = () => { const v = x => x ? 'on' : 'off'; $('mMute').textContent = 'Sound effects: ' + v(SFX.opt.sound); $('mAmb').textContent = 'Background music: ' + v(SFX.opt.amb); $('mBlip').textContent = 'Talking voices: ' + v(SFX.opt.blips); $('mAnime').textContent = 'Movement: ' + (CONFIG.animeFps.value > 30 ? 'smooth, like a game' : 'hand-drawn, like anime'); };
+  const labels = () => { const v = x => x ? 'on' : 'off'; $('mMute').textContent = 'Sound effects: ' + v(SFX.opt.sound); $('mAmb').textContent = 'Background music: ' + v(SFX.opt.amb); $('sTest').textContent = 'Sound test'; $('sSay').textContent = ''; $('mBlip').textContent = 'Talking voices: ' + v(SFX.opt.blips); $('mAnime').textContent = 'Movement: ' + (CONFIG.animeFps.value > 30 ? 'smooth, like a game' : 'hand-drawn, like anime'); };
   const STEP = 1 / 60; let last = 0, acc = 0;
   function stepOnce() { if (mode === 'title') return; if ($('menu').style.display === 'flex' || $('logView').style.display === 'flex') return; tickType(STEP); tickTimer(STEP); }
   function frame(t) { const dt = Math.min(0.1, (t - last) / 1000 || 0); last = t; acc += dt; while (acc >= STEP) { stepOnce(); acc -= STEP; } if (!fast && !(['ending', 'chapterEnd'].includes(mode) && $('tbc').style.display !== 'flex')) { try { STAGE.tick(dt); } catch (e) { if (!frame.bad) { frame.bad = 1; console.error(e); } } if (dt < .1) STAGE.gauge(dt * 1000); } requestAnimationFrame(frame); }
@@ -429,12 +438,14 @@ const GAME = (() => {
     $('mClose').onclick = () => hide('menu'); $('mChap').onclick = () => { hide('menu'); chapterSelect(); }; $('mRestart').onclick = () => { hide('menu'); reload(); }; $('mTitle').onclick = titleScreen; $('mEnd').onclick = gallery;
     $('mLog').onclick = () => { $('logView').style.display = 'flex'; $('logBody').innerHTML = log.map(l => `<p>${l.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</p>`).join(''); $('logBody').scrollTop = 1e6; }; $('logClose').onclick = () => hide('logView');
     $('mAnime').onclick = () => { CONFIG.animeFps.value = CONFIG.animeFps.value > 30 ? 15 : 60; store.set('fps', CONFIG.animeFps.value); labels(); }; const f = store.get('fps'); if (f) CONFIG.animeFps.value = f; labels();
+    [['sTest', 'sSay'], ['tSound', 'tSay']].forEach(([b, s]) => $(b).onclick = () => { SFX.test(t => { $(s).textContent = t; if (b === 'sTest') $('mMute').textContent = 'Sound effects: on'; }); });
     // walking: drag anywhere, or keys
     const W = STAGE.WALK, keys = {}, kset = () => { W.x = (keys.d || keys.arrowright ? -1 : 0) + (keys.a || keys.arrowleft ? 1 : 0); W.y = (keys.w || keys.arrowup ? 1 : 0) - (keys.s || keys.arrowdown ? 1 : 0); }; addEventListener('keydown', e => { if (mode === 'walk') { keys[e.key.toLowerCase()] = 1; kset(); if (e.key.startsWith('Arrow')) e.preventDefault(); } }); addEventListener('keyup', e => { delete keys[e.key.toLowerCase()]; kset(); });
     const ui = $('walkUI'), st = $('stick'); let o = null; ui.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; o = [e.clientX, e.clientY]; ui.setPointerCapture(e.pointerId); st.style.cssText = `display:block;left:${o[0]}px;top:${o[1]}px`; $('wHint').style.opacity = 0; }); ui.addEventListener('pointermove', e => { if (!o) return; let x = e.clientX - o[0], y = e.clientY - o[1]; const d = Math.hypot(x, y), m = Math.min(1, 52 / (d || 1)); x *= m; y *= m; W.x = -x / 52; W.y = -y / 52; st.firstElementChild.style.transform = `translate(${x}px,${y}px)`; }); const up = () => { o = null; W.x = W.y = 0; st.style.display = 'none'; st.firstElementChild.style.transform = ''; }; ui.addEventListener('pointerup', up); ui.addEventListener('pointercancel', up);
     // first load, with real progress
+    life((prog().snaps[prog().current] || {}).sex || store.get('sex') || 'm');
     try { STAGE.init($('three')); } catch (e) { $('boot').innerHTML = '<p>This game needs 3D graphics (WebGL), and this browser has it switched off. Try another browser, or update this one.</p>'; return; }
-    const first = ['kaede', 'imani', 'natsumi', 'safiya', 'hero'].map(x => SIZES['models/' + x + '.glb']).reduce((a, b) => a + b, 0); let got = 0; STAGE.setProg(n => { got += n; const p = Math.min(100, Math.round(got / first * 100)); $('bootBar').style.width = p + '%'; $('bootTxt').textContent = p < 100 ? 'Loading the cast: ' + p + '%' : 'Places, everyone...'; });
+    const first = ['kaede', 'imani', 'natsumi', 'safiya', 'hero'].map(x => SIZES['models/' + sx(x) + '.glb']).reduce((a, b) => a + b, 0); let got = 0; STAGE.setProg(n => { got += n; const p = Math.min(100, Math.round(got / first * 100)); $('bootBar').style.width = p + '%'; $('bootTxt').textContent = p < 100 ? 'Loading the cast: ' + p + '%' : 'Places, everyone...'; });
     Promise.all([titleScreen(), STAGE.load('hero')]).then(() => { STAGE.setProg(null); requestAnimationFrame(frame); setTimeout(() => { $('boot').classList.add('out'); setTimeout(() => $('boot').remove(), 600); }, 200); }, e => { console.error(e); $('bootTxt').innerHTML = 'The characters didn\'t load. Check your internet and <button class="opt" onclick="location.reload()" style="display:inline-flex;width:auto">try again</button>'; });
   }
   return { init, press, startChapter, fresh, applyFx, prog, nm, titleScreen, evening, get mode() { return mode; }, get state() { return S; }, cur: () => typing ? typing.full : '', set fast(v) { fast = v; }, step(n = 1) { for (let i = 0; i < n; i++) stepOnce(); } };

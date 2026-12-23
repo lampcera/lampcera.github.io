@@ -72,6 +72,29 @@ const WEAR = {
     const L = []; for (let i = 0; i < 40; i++) { const a = i / 40 * 6.2832, f = Math.abs(a > Math.PI ? 6.2832 - a : a), e = f < .85 ? .20 : f < 1.35 ? .02 : -.30, k = .014 + (i % 2) * .004; lock(L, [skull(a, 1.5, .012, S), skull(a, 1.05, k + .006, S), skull(a, .62, k + .010, S), skull(a, (.62 + e) / 2, k + .010, S), skull(a, e, k + .003, S)], .0135, .008, col, tip, { shine, at: .42, blunt: 1, n: 11 }); } hairOut(g, L);
     const cap = new THREE.Mesh(new THREE.SphereGeometry(1, 26, 14, 0, 6.2832, 0, 1.25), toon(col)); cap.scale.set(.104, .116, .118); cap.position.y = .092; g.add(cap);
   },
+  gogglesM(g) { const q = new THREE.Group(); WEAR.goggles(q); q.children.filter(c => c.geometry && c.geometry.type === 'TorusGeometry').forEach(c => q.remove(c)); q.scale.set(.90, .92, .93); q.position.set(0, .020, -.004); g.add(q); },
+  // Adam: short sides, neat quiff
+  quiff(g, col = '#17100f', tip = '#2a1c18', shine = '#6a4a40') {
+    const L = []; for (let i = 0; i < 34; i++) { const a = i / 34 * 6.2832, f = Math.abs(a > Math.PI ? 6.2832 - a : a), e = f < .9 ? .34 : f < 1.35 ? .06 : -.24; if (f > .7) lock(L, [skull(a, .95, .006), skull(a, .5, .010), skull(a, e, .005)], .017, .007, col, tip, { blunt: 1, n: 7 }); }
+    for (let r = 0; r < 3; r++) for (let i = 0; i < 9; i++) { const u = (i + (r % 2) * .5) / 8 * 2 - 1, a = u * .95, h = .34 + r * .26 + Math.abs(u) * .05, up = .046 - r * .008 - Math.abs(u) * .014; lock(L, [skull(a, h, .000), skull(a * .95 + .06, h + .20, up * .75 + hsh(i + r * 9) * .008), skull(a * .8 + .18, h + .50, up), skull(a * .7 + .30, h + .86, up * .55 + .006)], .0215, .012, col, tip, { shine, at: .38, n: 9, root: .3 }); } hairOut(g, L);
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(1, 26, 14, 0, 6.2832, 0, 1.2), toon(col)); cap.scale.set(.097, .110, .112); cap.position.set(0, .092, -.004); cap.rotation.x = -.16; g.add(cap);
+  },
+  // Haru: a messy copper mop with teal ends
+  fluffy(g, col = '#c2481c', tip = '#f08a4a', shine = '#ffc79a') {
+    const L = []; for (let r = 0; r < 3; r++) for (let i = 0; i < 26; i++) { const a = (i + r * .33) / 26 * 6.2832, f = Math.abs(a > Math.PI ? 6.2832 - a : a), k = i + r * 31, e = (f < .8 ? .02 + hsh(k) * .16 : f < 1.35 ? -.20 + hsh(k) * .14 : -.52 + hsh(k) * .16) + (2 - r) * .13, w = (hsh(k + 5) - .5) * .5, o = .016 + r * .006; lock(L, [skull(a - w * .5, 1.46 - r * .1, .034 - r * .004), skull(a, .98, .030 + r * .003), skull(a + w * .4, .50, .020 + r * .003 + hsh(k + 9) * .006), skull(a + w, e, .008 + hsh(k + 2) * .010)], .0215, .010, col, r === 0 && k % 3 === 0 ? '#3fd0c8' : tip, { shine, at: .36, n: 10, root: .5 }); } hairOut(g, L);
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(1, 26, 14, 0, 6.2832, 0, 1.12), toon(col)); cap.scale.set(.102, .116, .117); cap.position.y = .094; g.add(cap);
+    const T = []; for (let i = 0; i < 22; i++) { const a = i / 22 * 6.2832 + hsh(i + 60) * .3, e = .72 + hsh(i + 70) * .55; lock(T, [skull(a, e + .25, .014), skull(a + .06, e + .08, .036), skull(a + .16, e - .16, .044 + hsh(i + 80) * .010)], .0185, .010, col, i % 4 === 1 ? '#3fd0c8' : tip, { shine, at: .5, n: 8, root: .8 }); } hairOut(g, T);
+  },
+  // Malik: locs, half tied up
+  locs(g, col = '#1c1214', tip = '#3a241c', shine = '#8a5a3a') {
+    const L = []; for (let r = 0; r < 2; r++) for (let i = 0; i < 24; i++) { const a = .95 + (i + r * .5) / 23 * (6.2832 - 1.9), k = i + r * 40, l = .10 + hsh(k) * .05, p = skull(a, .05, .014 + r * .006); lock(L, [skull(a, .95, .008), skull(a, .5, .014 + r * .006), p, [p[0] * 1.10, p[1] - l * .6, p[2] * 1.08 - .008], [p[0] * 1.06 + (hsh(k + 3) - .5) * .02, p[1] - l * 1.2, p[2] * 1.06 - .006]], .0088, .0088, col, k % 11 === 3 ? '#d9a13c' : tip, { blunt: 1, n: 12, root: .8 }); }
+    for (let i = 0; i < 13; i++) { const a = (i / 12 * 2 - 1) * 1.05; lock(L, [skull(a, .42 - Math.abs(a) * .16, .007), skull(a * .9, .86, .018), skull(a * .5, 1.3, .020), [0, .222, -.045]], .0115, .009, col, col, { blunt: 1, n: 10, root: .4, shine, at: .45 }); }
+    for (let i = 0; i < 16; i++) { const a = i / 16 * 6.2832, q = .030 + hsh(i) * .016; lock(L, [[Math.cos(a) * .008, .216, -.045 + Math.sin(a) * .008], [Math.cos(a) * q * .7, .262 + hsh(i + 5) * .012, -.045 + Math.sin(a) * q * .7], [Math.cos(a) * q * 1.5, .252, -.045 + Math.sin(a) * q * 1.5], [Math.cos(a) * q * 1.8, .222 - hsh(i + 8) * .02, -.045 + Math.sin(a) * q * 1.8]], .0085, .0085, col, i % 4 ? tip : '#d9a13c', { blunt: 1, n: 9, root: .9, c: [0, .2, -.045] }); }
+    hairOut(g, L); const cap = new THREE.Mesh(new THREE.SphereGeometry(1, 26, 14, 0, 6.2832, 0, 1.24), toon(col)); cap.scale.set(.1015, .117, .1185); cap.position.set(0, .092, -.002); cap.rotation.x = -.20; g.add(cap); { // wide cloth band across the hairline
+      const P = [], I = [], C = [], n = 48, c1 = new THREE.Color('#f2b632'), c2 = new THREE.Color('#c23a2a'); for (let r = 0; r < 5; r++) for (let i = 0; i <= n; i++) { const a = i / n * 6.2832, f = Math.cos(a), e = .30 + .20 * f + (r / 4 - .5) * .36 - .06 * f; P.push(...skull(a, e, .0165 - Math.abs(r - 2) * .0024)); const c = r === 1 || r === 3 ? c2 : c1; C.push(c.r, c.g, c.b); } for (let r = 0; r < 4; r++) for (let i = 0; i < n; i++) { const q = r * (n + 1) + i; I.push(q, q + 1, q + n + 1, q + 1, q + n + 2, q + n + 1); }
+      const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); G.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); G.setIndex(I); G.computeVertexNormals(); const m = toon('#ffffff'); m.vertexColors = true; m.side = THREE.DoubleSide; const q = new THREE.Mesh(G, m); g.add(q); q.add(new THREE.Mesh(G, INK)); }
+    const b = new THREE.Mesh(new THREE.TorusGeometry(.017, .006, 8, 18), toon('#f2b632')); b.position.set(0, .216, -.045); b.rotation.x = 1.57; g.add(b);
+  },
   // short spiky fringe that shows under a cap
   fringe(g, col = '#2a1a12', tip = '#5a3a26') { const L = []; for (let i = 0; i < 26; i++) { const a = i / 26 * 6.2832, f = Math.abs(a > Math.PI ? 6.2832 - a : a), e = f < .8 ? .20 + hsh(i) * .14 : f < 1.4 ? .16 : -.18 + hsh(i) * .1; lock(L, [skull(a, 1.0, .006), skull(a, .6, .014), skull(a + (hsh(i) - .5) * .2, e, .012)], .017, .008, col, tip); } hairOut(g, L); },
   // what is left at 82: white tufts round the ears, a few brave hairs on top, eyebrows like caterpillars, a thin beard
@@ -105,7 +128,10 @@ const WEAR = {
     for (let i = 0; i < 7; i++) { const a = i / 7 * 6.28, l = part(new THREE.SphereGeometry(.09, 12, 8), i % 2 ? '#4fae4a' : '#74cc5c', Math.cos(a) * .1, hy + .50, Math.sin(a) * .1); l.scale.set(.55, 2.7, .22); l.rotation.set(Math.sin(a) * .5, -a, -Math.cos(a) * .5); g.add(l); }
   },
 };
+// which life is being played: 'm' or 'f'. In the female life the four love interests and the hero use their _f bodies
+let SEX = 'm'; const SEXED = ['kaede', 'safiya', 'imani', 'natsumi', 'hero']; const sx = id => SEX === 'f' && SEXED.includes(id) ? id + '_f' : id, LK = id => LOOKS[sx(id)] || LOOKS[id] || {};
 const LOOKS = {
+  hero_f: { scale: 1.0 }, kaede_f: { scale: .985 }, safiya_f: { wear: ['quiff', 'gogglesM'], scale: 1.01 }, imani_f: { wear: ['locs', 'lolly'], neck: ['chain'], scale: 1.02 }, natsumi_f: { wear: ['hearing'], mute: true, scale: 1.0 },
   kaede: { wear: ['headphones'], scale: .97 }, safiya: { wear: ['hijab', 'goggles'], chest: ['hijabCape'] }, imani: { wear: ['lolly'], scale: 1.09 }, natsumi: { wear: ['hearing'], mute: true, scale: .99 }, tetsu: { wear: ['plaster'], scale: .985 }, reiji: { wear: ['glasses'], scale: 1.0 },
   hero: {}, romeo: { wear: [['slick', { col: '#3a2118', tip: '#5a3424', shine: '#c08a62', temple: '#a9a4b0', lift: .046, line: .46, drop: .32, n: 13, th: .012, root: .16, w: .021, wild: .11, to: [0, .0, -.112] }]], neck: ['chain'] },
   genzo: { wear: ['oldhair'], right: ['broom'], stoop: .34 },
@@ -113,7 +139,7 @@ const LOOKS = {
   riku: { wear: ['fringe', 'cap'] }, kota: { wear: ['bowl', 'specs'], hold: ['tablet'] },
   kuroda: { wear: [['slick', { col: '#16161f', shine: '#7a82b0', line: .40, drop: .34, n: 23, w: .0125, th: .007, to: [0, .19, -.085], spread: .012, streak: 9, bun: 1 }], ['glasses', '#e0304c', false]], body: 'yk_kuroda', scale: 1.06 },
 };
-const SCARF = { kaede: '#93283c', imani: '#f2a52e', natsumi: '#1fa3a0', reiji: '#8c1f3a', romeo: '#ffcf3a', kuroda: '#c0203c' }; // everyone else has a hood or a hijab
+const SCARF = { kaede: '#93283c', imani: '#f2a52e', natsumi: '#1fa3a0', reiji: '#8c1f3a', romeo: '#ffcf3a', kuroda: '#c0203c', kaede_f: '#93283c', safiya_f: '#f2c14a', imani_f: '#f2a52e', natsumi_f: '#1fa3a0' }; // everyone else has a hood or a hijab
 
 // ---------- poses. Hands: [outward, up, forward] from the shoulder in arm lengths; P = elbow direction ----------
 const REST = { h: [.20, -.955, .07], p: [.55, -.1, -1], f: 'relax' };
@@ -194,7 +220,7 @@ class Actor {
     this.morph = []; vrm.scene.traverse(o => { if (o.morphTargetDictionary) { const d = {}; for (const k in o.morphTargetDictionary) { const q = k.split('Fcl_')[1]; if (q) d[q] = o.morphTargetDictionary[k]; } this.morph.push([o, d]); } });
     this.eyesMat = []; vrm.scene.traverse(o => { if (o.isMesh) [].concat(o.material).forEach(m => { if (/EyeIris/.test(m.name)) this.eyesMat.push(m); }); });
     this.face = {}; this.expr = 'neutral'; this.cur = {}; this.vel = {}; this.poseName = 'idle'; this.pose = POSES.idle; this.count = 0; this.talkT = 0; this.blinkT = 1 + Math.random() * 3; this.tilt = 0; this.acc = [];
-    const L = LOOKS[id] || {}; this.stoop = L.stoop || 0; if (L.scale) this.root.scale.setScalar(L.scale);
+    const L = this.L = LK(id); this.stoop = L.stoop || 0; if (L.scale) this.root.scale.setScalar(L.scale);
     const hang = (bone, list, rig = 0) => { const n = this.rigs[rig].humanoid.getRawBoneNode(bone); const g = new THREE.Group(); g.rotation.y = Math.PI; n.add(g); (list || []).forEach(w => { const [k, ...a] = [].concat(w), s = new THREE.Group(); s.name = k; WEAR[k](s, ...a); g.add(s); this.acc.push(s); }); return g; };
     this.head = hang('head', L.wear); this.neck = hang('neck', L.neck, body ? 1 : 0); this.chest = hang(this.rigs[0].humanoid.getRawBoneNode('upperChest') ? 'upperChest' : 'chest', [], body ? 1 : 0);
     if (L.chest) { const s = new THREE.Group(); this.chest.add(s); this.root.updateMatrixWorld(true); WEAR[L.chest[0]](s, body || vrm); }
@@ -210,6 +236,7 @@ class Actor {
   wear(k, on, ...a) { let s = this.neck.getObjectByName(k); if (on && !s) { s = new THREE.Group(); s.name = k; WEAR[k](s, ...a); this.neck.add(s); } if (s) s.visible = on; }
   // the hero's black school jacket with its five brass buttons (graduation day)
   school(on) {
+    if (SEX === 'f') { this.vrm.scene.traverse(o => { if (!o.isMesh) return; const n = [].concat(o.material).map(m => m.name).join(); if (/Blazer/.test(n)) o.visible = !!on; if (/Hoodie/.test(n)) o.visible = !on; }); return; }
     const ms = this.mats = this.mats || (() => { const l = new Set(); this.vrm.scene.traverse(o => { if (o.isMesh) [].concat(o.material).forEach(m => { if (/Tops|Bottoms/.test(m.name) && m.color) l.add(m); }); }); return [...l].map(m => [m, m.color.clone(), m.shadeColorFactor && m.shadeColorFactor.clone()]); })();
     ms.forEach(([m, c, sh]) => { m.color.copy(c); if (sh) m.shadeColorFactor.copy(sh); if (on) { m.color.multiply(new THREE.Color(/Tops/.test(m.name) ? '#4d5068' : '#555970')); if (sh) m.shadeColorFactor.multiply(new THREE.Color('#4d5068')); } });
     if (on && !this.btn) { const g = this.btn = new THREE.Group(), v = new THREE.Vector3(), ch = this.chest.getWorldPosition(new THREE.Vector3()), rest = this.vrm.humanoid.getRawBoneNode('neck'); const P = []; this.vrm.scene.traverse(o => { if (!o.isSkinnedMesh) return; const p = o.geometry.attributes.position; for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); if (Math.abs(v.x) < .05 && v.y > .8 && v.y < 1.4) P.push([-v.x, v.y, -v.z]); } });
@@ -293,7 +320,7 @@ class Actor {
     const F = { ...FACES[this.expr] }; this.blinkT -= dt; let bl = 0; if (this.blinkT < .14) { bl = this.blinkT < .05 ? .5 : 1; if (this.blinkT < 0) this.blinkT = 1.6 + Math.random() * 3.6 + (Math.random() < .15 ? -1.5 : 0); }
     if (this.expr !== 'laugh' && this.expr !== 'dead' && this.expr !== 'closed') F.EYE_Close = Math.max(F.EYE_Close || 0, bl);
     if (this.eyesShut) F.EYE_Close = 1;
-    const V = ['A', 'I', 'U', 'E', 'O']; if (talk && !LOOKS[this.id].mute) { // three-drawing lip flap
+    const V = ['A', 'I', 'U', 'E', 'O']; if (talk && !this.L.mute) { // three-drawing lip flap
       const k = Math.floor(this.t * 9), m = k % 3, amt = [.05, .55, 1][m] * (TALK[this.expr] || .6); const vo = V[Math.floor(Math.abs(Math.sin(k * 4.7)) * 4.99)]; ['MTH_Fun', 'MTH_Joy', 'MTH_Sorrow', 'MTH_Angry', 'MTH_Surprised'].forEach(q => { if (F[q]) F[q] *= m ? .35 : .8; }); F['MTH_' + vo] = amt * .9; F._snap = 1;
     }
     const keys = new Set([...Object.keys(this.face), ...Object.keys(F)]); keys.forEach(q => { const tgt = F[q] || 0, c = this.face[q] || 0, sn = q.startsWith('EYE_Close') || (q.startsWith('MTH') && F._snap); this.face[q] = dt === 0 || sn ? tgt : c + (tgt - c) * Math.min(1, dt * 16); });

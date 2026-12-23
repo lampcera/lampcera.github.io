@@ -17,7 +17,9 @@ const MUSIC = (() => {
     tense: { bpm: 132, ch: ['Am', 'Am', 'F', 'F', 'Dm', 'Dm', 'E', 'E'], pulse: 1, bass: 1, drums: .5, vol: .8 },
     party: { bpm: 140, ch: ['F', 'G', 'Em', 'Am', 'F', 'G', 'Am', 'G'], tune: .7, drums: 1, bass: 1, arp: .6, vol: .85 },
   };
-  let cur = null, timer = null, next = 0, step = 0, out = null, want = null;
+  // measured, so every mood is loud enough for a phone speaker
+  const EVEN = { title: 1.9, day: 4.2, funny: 3.4, love: 1.25, night: 5, sad: 1.8, tense: 1.9, party: 1.4, op: 1.1 };
+  let gen = 0, cur = null, timer = null, next = 0, step = 0, out = null, want = null;
   const T = (f, d, o) => SFX.tone(f, d, { bus: out, ...o });
   function sched() {
     const c = SFX.ctx; if (!c || !cur || !SFX.opt.amb || !SFX.opt.sound || document.hidden) return; const P = PLAY[cur], b = 60 / P.bpm;
@@ -33,7 +35,7 @@ const MUSIC = (() => {
       if (P.tune) TUNE.forEach(([t, n, l]) => { if (Math.abs(t * 4 - s) < .01) { const d = l * b; if (P.piano) { T(N(n), d * 1.8, { type: 'triangle', vol: .06 * v * P.tune, at }); T(N(n + 12), d * 1.2, { type: 'sine', vol: .018 * v, at }); } else { T(N(n), d * 1.05, { type: 'square', vol: .03 * v * P.tune, at, filter: 3400, attack: .012 }); T(N(n) * 1.004, d * 1.05, { type: 'sawtooth', vol: .015 * v * P.tune, at, filter: 3000, attack: .02 }); } } });
       step++; next += b / 4; }
   }
-  function play(id) { want = id; if (id === cur) return; const c = SFX.ctx; if (!c) return; if (out) { const o = out; o.gain.setTargetAtTime(0, c.currentTime, .25); setTimeout(() => o.disconnect(), 1500); } out = null; cur = id; if (!id) return; out = c.createGain(); out.gain.value = 0; out.gain.setTargetAtTime(1, c.currentTime, .3); out.connect(SFX.bus); step = 0; next = c.currentTime + .08; if (!timer) timer = setInterval(() => { try { sched(); } catch (e) {} }, 90); }
-  const poke = () => { if (want && want !== cur) play(want); else if (SFX.ctx && next < SFX.ctx.currentTime - 1) next = SFX.ctx.currentTime + .05; }; ['pointerdown', 'keydown', 'touchend'].forEach(e => addEventListener(e, () => setTimeout(poke, 60), { passive: true })); document.addEventListener('visibilitychange', () => setTimeout(poke, 300));
+  function play(id) { want = id; if (id === cur) return; const c = SFX.ctx; if (!c) return; if (gen !== SFX.gen) { gen = SFX.gen; out = null; } if (out) { const o = out; o.gain.setTargetAtTime(0, c.currentTime, .25); setTimeout(() => o.disconnect(), 1500); } out = null; cur = id; if (!id) return; out = c.createGain(); out.gain.value = 0; out.gain.setTargetAtTime(EVEN[id] || 1, c.currentTime, .3); out.connect(SFX.bus); step = 0; next = c.currentTime + .08; if (!timer) timer = setInterval(() => { try { sched(); } catch (e) {} }, 90); }
+  const poke = () => { if (SFX.gen !== gen) { gen = SFX.gen; out = null; cur = null; if (want) return play(want); } if (want && want !== cur) play(want); else if (SFX.ctx && next < SFX.ctx.currentTime - 1) next = SFX.ctx.currentTime + .05; }; ['touchend', 'pointerup', 'click', 'keydown'].forEach(e => addEventListener(e, () => setTimeout(poke, 60), { passive: true, capture: true })); document.addEventListener('visibilitychange', () => setTimeout(poke, 300));
   return { play, get cur() { return want; } };
 })();
