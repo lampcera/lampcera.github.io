@@ -35,9 +35,9 @@ const GAME = (() => {
         const n = nm(k), col = CASTINFO[k].color;
         if (d >= 10) toast(`${n} loved that.`, col); else if (d >= 5) toast(`${n} liked that.`, col);
         else if (d <= -10) toast(`${n} is really hurt.`, col, true); else if (d <= -3) toast(`${n} didn't like that.`, col, true);
-      } else if (k === 'dig') { if (d <= -10) toast('Your dignity just left the building.', '#e5484d', true); else if (d <= -4) toast('Dignity down.', '#e5484d', true); else if (d >= 10) toast('Dignity restored!', '#3fbf7f'); else if (d >= 4) toast('Dignity up.', '#3fbf7f'); }
-      else if (k === 'path') { if (d >= 5) toast(`${PATHS[S.path].t}: going well.`, '#4f8fd6'); else if (d <= -5) toast(`${PATHS[S.path].t}: a step back.`, '#4f8fd6', true); }
-      else if (k === 'street') { if (d >= 5) toast('Hidamari Street is with you.', '#ff7a4a'); else if (d <= -5) toast('The street heard about that.', '#ff7a4a', true); }
+      } else if (k === 'dig') { if (d <= -10) toast('So malu! Pride way down!', '#e5484d', true); else if (d <= -4) toast('Pride down.', '#e5484d', true); else if (d >= 10) toast('Pride way up!', '#3fbf7f'); else if (d >= 4) toast('Pride up.', '#3fbf7f'); }
+      else if (k === 'path') { if (d >= 5) toast(`${PATHS[S.path].t}: going well.`, '#4f8fd6'); else if (d <= -5) toast(`${PATHS[S.path].t}: not so good.`, '#4f8fd6', true); }
+      else if (k === 'street') { if (d >= 5) toast('Sunny Street likes you more.', '#ff7a4a'); else if (d <= -5) toast('Sunny Street didn\'t like that.', '#ff7a4a', true); }
       else if (k === 'crowd') toast(d >= 12 ? 'The whole street roars!' : d > 0 ? 'The crowd warms up.' : 'The crowd goes cold.', d > 0 ? '#3fbf7f' : '#e5484d', d < 0);
     }
     if (worst <= -4 && -worst >= best) SFX.play('bad'); else if (best >= 10) SFX.play('great'); else if (best >= 4) SFX.play('good');
@@ -134,7 +134,7 @@ const GAME = (() => {
       if (exec(it)) return;
     }
   }
-  function netFail() { mode = 'net'; showOpts('A character got stuck on the train. Check your internet, then try again.', [{ t: 'Try again' }], () => { hide('choices'); mode = 'busy'; run(); }); }
+  function netFail() { mode = 'net'; showOpts('One character didn\'t load. Check your internet, then try again.', [{ t: 'Try again' }], () => { hide('choices'); mode = 'busy'; run(); }); }
   function exec(it) {
     if (!it) return false;
     if (typeof it === 'string') {
@@ -307,7 +307,7 @@ const GAME = (() => {
     const prev = mode, held = timerChoice; timerChoice = null; mode = 'phone'; $('phone').style.display = 'flex';
     $('phead').innerHTML = '<b>Contacts</b>'; const body = $('pbody'); body.innerHTML = ''; body.scrollTop = 0;
     const ids = [...LOVES, ...FRIENDS, 'riku', 'kota', 'kuroda'].filter(id => S.met[id]);
-    if (!ids.length) body.innerHTML = '<div class="msg">Nobody. This is a sad screen.</div>';
+    if (!ids.length) body.innerHTML = '<div class="msg">Nobody yet. So sad.</div>';
     ids.forEach(id => {
       const v = S.stats[id], r = document.createElement('div'); r.className = 'contact';
       const st = v == null ? '' : LOVES.includes(id) ? (v >= 75 ? "Can't stop smiling at you" : v >= 50 ? 'Something is there' : v >= 30 ? 'Likes having you around' : v >= 15 ? 'Curious about you' : 'Has met you') : id === 'reiji' ? (v >= 26 ? 'Your friend. Will deny it' : v >= 12 ? 'Doesn\'t know what to make of you' : 'Rival') : (v >= 25 ? 'Would fight for you' : 'On your side');
@@ -391,7 +391,7 @@ const GAME = (() => {
   const start = name => opening(() => startChapter('c1', fresh(name)));
   // ---------- the opening, like the first minute and a half of any good series ----------
   function opening(done) {
-    if (fast) return done(); const CUT = [['bridge', 'kaede', 'violin', 'love', 'Kaede', 'plays for a bridge', '#ffd36b'], ['workshop', 'safiya', 'hips', 'smile', 'Safiya', 'has never lost', '#ff8a6b'], ['studio', 'imani', 'smug', 'smirk', 'Imani', 'never stays', '#c98aff'], ['dance', 'natsumi', 'dance', 'laugh', 'Natsumi', 'sees everything', '#5fe0d8'], ['yatai', 'tetsu', 'cheer', 'laugh', 'Tetsu', 'your best friend, sorry', '#ffcf3a'], ['tower', 'reiji', 'cross', 'neutral', 'Reiji', 'has everything. Has nothing', '#ff5a7a']];
+    if (fast) return done(); const CUT = [['bridge', 'kaede', 'violin', 'love', 'Kaede', 'too shy to talk', '#ffd36b'], ['workshop', 'safiya', 'hips', 'smile', 'Safiya', 'hates losing', '#ff8a6b'], ['studio', 'imani', 'smug', 'smirk', 'Imani', 'loves to tease', '#c98aff'], ['dance', 'natsumi', 'dance', 'laugh', 'Natsumi', 'notices everything', '#5fe0d8'], ['yatai', 'tetsu', 'cheer', 'laugh', 'Tetsu', 'your best friend', '#ffcf3a'], ['tower', 'reiji', 'cross', 'neutral', 'Reiji', 'rich, perfect, lonely', '#ff5a7a']];
     mode = 'op'; hide('setup', 'box', 'hud'); const el = $('op'); el.style.display = 'block'; el.innerHTML = '<div class="opl"></div><button class="hb" id="opSkip">Skip</button>'; let i = -1, over = false, tm; const end = () => { if (over) return; over = true; clearTimeout(tm); el.style.display = 'none'; STAGE.setBack(''); done(); }; $('opSkip').onclick = e => { e.stopPropagation(); end(); };
     MUSIC.play(null); setTimeout(() => !over && MUSIC.play('op'), 60); const beat = 60 / 152 * 4 * 1000;
     const next = async () => { i++; if (over) return; if (i >= CUT.length) { STAGE.setEnv('title'); STAGE.place([]); STAGE.setShot('crane'); STAGE.fx.flash('soft'); el.querySelector('.opl').innerHTML = $('titleScr').querySelector('.logo').outerHTML; tm = setTimeout(end, beat * 2); return; }
@@ -404,7 +404,7 @@ const GAME = (() => {
     $('gemN').textContent = S.coins;
     const du = $('duel'); if (S.duel) { du.style.display = 'block'; const c = Math.round(S.stats.crowd); $('duelFill').style.width = c + '%'; $('duelMark').style.left = tune.winCrowd + '%'; $('crowdN').textContent = c + ' / ' + tune.winCrowd; } else du.style.display = 'none';
     const p = S.stats.dig / 100, f = $('stressFill'); f.style.width = p * 100 + '%'; f.style.background = p < .2 ? '#e5484d' : p < .4 ? '#f0a33a' : '#3fbf7f';
-    $('stressLbl').textContent = 'Dignity: ' + (p < .2 ? 'almost gone' : p < .4 ? 'wobbling' : p < .7 ? 'okay' : 'high');
+    $('stressLbl').textContent = 'Pride: ' + (p < .2 ? 'almost zero!' : p < .4 ? 'low' : p < .7 ? 'okay' : 'high');
   }
   const labels = () => { const v = x => x ? 'on' : 'off'; $('mMute').textContent = 'Sound effects: ' + v(SFX.opt.sound); $('mAmb').textContent = 'Background music: ' + v(SFX.opt.amb); $('mBlip').textContent = 'Talking voices: ' + v(SFX.opt.blips); $('mAnime').textContent = 'Movement: ' + (CONFIG.animeFps.value > 30 ? 'smooth, like a game' : 'hand-drawn, like anime'); };
   const STEP = 1 / 60; let last = 0, acc = 0;
@@ -435,7 +435,7 @@ const GAME = (() => {
     // first load, with real progress
     try { STAGE.init($('three')); } catch (e) { $('boot').innerHTML = '<p>This game needs 3D graphics (WebGL), and this browser has it switched off. Try another browser, or update this one.</p>'; return; }
     const first = ['kaede', 'imani', 'natsumi', 'safiya', 'hero'].map(x => SIZES['models/' + x + '.glb']).reduce((a, b) => a + b, 0); let got = 0; STAGE.setProg(n => { got += n; const p = Math.min(100, Math.round(got / first * 100)); $('bootBar').style.width = p + '%'; $('bootTxt').textContent = p < 100 ? 'Loading the cast: ' + p + '%' : 'Places, everyone...'; });
-    Promise.all([titleScreen(), STAGE.load('hero')]).then(() => { STAGE.setProg(null); requestAnimationFrame(frame); setTimeout(() => { $('boot').classList.add('out'); setTimeout(() => $('boot').remove(), 600); }, 200); }, e => { console.error(e); $('bootTxt').innerHTML = 'The cast missed their train. Check your internet and <button class="opt" onclick="location.reload()" style="display:inline-flex;width:auto">try again</button>'; });
+    Promise.all([titleScreen(), STAGE.load('hero')]).then(() => { STAGE.setProg(null); requestAnimationFrame(frame); setTimeout(() => { $('boot').classList.add('out'); setTimeout(() => $('boot').remove(), 600); }, 200); }, e => { console.error(e); $('bootTxt').innerHTML = 'The characters didn\'t load. Check your internet and <button class="opt" onclick="location.reload()" style="display:inline-flex;width:auto">try again</button>'; });
   }
   return { init, press, startChapter, fresh, applyFx, prog, nm, titleScreen, evening, get mode() { return mode; }, get state() { return S; }, cur: () => typing ? typing.full : '', set fast(v) { fast = v; }, step(n = 1) { for (let i = 0; i < n; i++) stepOnce(); } };
 })();
