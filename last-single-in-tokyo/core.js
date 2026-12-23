@@ -35,7 +35,7 @@ const GAME = (() => {
         const n = nm(k), col = CASTINFO[k].color;
         if (d >= 10) toast(`${n} loved that.`, col); else if (d >= 5) toast(`${n} liked that.`, col);
         else if (d <= -10) toast(`${n} is really hurt.`, col, true); else if (d <= -3) toast(`${n} didn't like that.`, col, true);
-      } else if (k === 'dig') { if (d <= -10) toast('So malu! Pride way down!', '#e5484d', true); else if (d <= -4) toast('Pride down.', '#e5484d', true); else if (d >= 10) toast('Pride way up!', '#3fbf7f'); else if (d >= 4) toast('Pride up.', '#3fbf7f'); }
+      } else if (k === 'dig') { if (d <= -10) toast('So embarrassing! Pride way down!', '#e5484d', true); else if (d <= -4) toast('Pride down.', '#e5484d', true); else if (d >= 10) toast('Pride way up!', '#3fbf7f'); else if (d >= 4) toast('Pride up.', '#3fbf7f'); }
       else if (k === 'path') { if (d >= 5) toast(`${PATHS[S.path].t}: going well.`, '#4f8fd6'); else if (d <= -5) toast(`${PATHS[S.path].t}: not so good.`, '#4f8fd6', true); }
       else if (k === 'street') { if (d >= 5) toast('Sunny Street likes you more.', '#ff7a4a'); else if (d <= -5) toast('Sunny Street didn\'t like that.', '#ff7a4a', true); }
       else if (k === 'crowd') toast(d >= 12 ? 'The whole street roars!' : d > 0 ? 'The crowd warms up.' : 'The crowd goes cold.', d > 0 ? '#3fbf7f' : '#e5484d', d < 0);

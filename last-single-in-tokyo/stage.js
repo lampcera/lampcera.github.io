@@ -80,6 +80,7 @@ const STAGE = (() => {
   const fit = (h, w, fov) => { const t = Math.tan(fov * Math.PI / 360); return Math.max(h / 2 / t, w / 2 / t / (W / H)); };
   function setShot(name, a, o = {}) {
     if (!kit) return; if (name === 'side' && a && a.id === 'genzo') name = 'mid'; const tall = W < H, n = cast.length; if (noHero && (name === 'hero' || name === 'ots' || name === 'meet')) { name = 'two'; a = cast[0]; } if (name === 'meet' && tall) name = 'ots'; if (!cast.length && ['two', 'ots', 'mid', 'side', 'close'].includes(name)) name = 'solo'; const f = V(0, 0, 1), s = V(1, 0, 0), side = o.side ?? (Math.random() < .5 ? -1 : 1); a = a || cast[0] || hero; f.applyQuaternion(a.root.quaternion); s.applyQuaternion(a.root.quaternion); const hd = a.headPos(V(0, 0, 0), .05), kid = a.id === 'riku' || a.id === 'kota';
+    if (name === 'crane' && ['bridge', 'station', 'illum'].includes(kit.id)) name = 'solo'; // a wall or roof is in the way up there
     if (a.rad && !['solo', 'crane', 'high'].includes(name)) name = 'rad';
     const S = { name, t: 0, len: o.len || 7, fov: 30, from: V(0, 0, 0), look: V(0, 0, 0), push: 0, pan: 0, dof: 0, roll: 0, back: o.back || '' }; const dn = tall ? .16 : .06; // room for the text box
     const big = a.id === 'daigo' ? 1.25 : 1;

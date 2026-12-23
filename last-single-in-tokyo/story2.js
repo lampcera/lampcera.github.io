@@ -9,8 +9,8 @@ STORY.c7 = [
   `Everybody meets in the bathhouse. Boss Daigo is crying into a towel.`,
   `genzo.neutral|There's one way. If enough people vote for it, our street becomes a heritage street. Then nobody can touch it. The vote is on the twenty-third of December, one day before.`,
   { on: ['kota', 'riku'] },
-  `kota.neutral|It's like George Town in Penang. Protected. But last time they had a vote, only four people came. One of them was lost.`,
-  `riku.smile|So we make a FESTIVAL! Same night! Like the biggest night market EVER!`,
+  `kota.neutral|A heritage street is protected by law. But last time they had a vote, only four people came. One of them was lost.`,
+  `riku.smile|So we make a FESTIVAL! On the same night! Food, music, lights! The biggest one EVER!`,
   { ch: { q: `Everybody looks at you. Why you?`, opts: [
     { t: `Stand on a chair. "Let's give them the best night of their lives!"`, fx: { street: 12, dig: 4 }, then: [`The chair breaks. But the speech was good.`, { on: ['imani', 'safiya'] }, `imani.smile|I'm in.`, `safiya.love|I'm SO in! I'm going to build something ILLEGAL!`] },
     { t: `"First, let's find out why they want our street so badly."`, fx: { street: 8, reiji: 4 }, then: [`genzo.smile|Hm. Think first, then shout. You're growing up, boy.`] },
@@ -54,7 +54,7 @@ STORY.c7_manga = [
   `kuroda.shock|These women feel real. I love them. I'm scared of them.`,
   `kuroda.smirk|I'll print it in September. They know that they're in your comic, right?`,
   { ch: { q: `They don't know.`, timer: 10, timeout: 2, opts: [
-    { t: `"Give me one day. I have to ask them first."`, fx: { path: 8, kaede: 6, safiya: 6, imani: 6, natsumi: 6, dig: -3 }, set: 'asked_manga', then: [`You ask all four of them. It's the scariest day of your life.`, `Kaede wants more swearing. Safiya wants to win more. Imani wants nicer boots. Natsumi fixes all the hands, because you drew the signs wrong.`, `The new pages are two times better.`] },
+    { t: `"Give me one day. I have to ask them first."`, fx: { path: 8, kaede: 6, safiya: 6, imani: 6, natsumi: 6, dig: -3 }, set: 'asked_manga', then: [`You ask all four of them. It's the scariest day of your life.`, `Kaede wants more swearing. Safiya wants to win more. Imani wants nicer boots. Natsumi fixes all the hands, because you drew the signs wrong.`, `The new pages are twice as good.`] },
     { t: `Change their names and their hair.`, fx: { path: 8 }, then: [`You change the names and the hair. Everybody still knows in four seconds. At least you tried.`] },
     { t: `"...Yes. Of course they know." (Lie)`, fx: { path: 14, dig: -6 }, set: 'secret_manga', then: [`kuroda.neutral|Good.`, `She looks at you like she can smell the lie.`] },
   ] } },
@@ -74,7 +74,7 @@ STORY.c7_host = [
 
 STORY.c8 = [
   { title: 8, sub: 'Fireworks', era: 'year', bg: 'streetn', look: 'yukata' },
-  `Story so far: everybody is planning a big festival to save the street.`, `August. Tonight is the summer fireworks night. Like Merdeka fireworks, but for one whole hour. A million people sit by the river.`, `Everybody wears a yukata, a thin cotton kimono for summer. You're wearing yours inside out.`,
+  `Story so far: everybody is planning a big festival to save the street.`, `August. Tonight is the summer fireworks night. One whole hour of fireworks, and a million people sitting by the river.`, `Everybody wears a yukata, a thin cotton kimono for summer. You're wearing yours inside out.`,
   { on: ['romeo'] },
   `romeo.neutral|Listen, kid. In Japan, who you watch the fireworks with means something. It means you like that person. So choose with your heart.`,
   { ch: { q: `Who will you watch the fireworks with?`, big: true, optsFn: s => [
@@ -90,7 +90,7 @@ STORY.c8 = [
   `tetsu.sad|I didn't know how to tell you! You were so lonely! I didn't want to be happy in front of you!`,
   { ch: { q: `Your best friend was hiding a girlfriend for six months.`, opts: [
     { t: `Hug him. "You idiot. I'm so happy for you!"`, fx: { tetsu: 14, dig: 5 }, then: [`He cries. Minami cries. You cry. A small kid walks past and gives you a tissue.`] },
-    { t: `"So who's wearing the radish now, huh?"`, fx: { tetsu: 8 }, then: [`tetsu.shock|Eh, I'm not single at Christmas! That means I already WON!`, `Minami is writing something in her police book. You're a bit scared.`] },
+    { t: `"So who's wearing the radish now, huh?"`, fx: { tetsu: 8 }, then: [`tetsu.shock|Wait, I'm not single at Christmas! That means I already WON!`, `Minami is writing something in her police book. You're a bit scared.`] },
     { t: `Take his candy apple and walk away without a word.`, fx: { tetsu: 5, dig: 2 }, then: [`You walk ten steps. Then you come back, and give him half. That's what friends do.`] },
   ] } },
   { on: [] },
@@ -135,17 +135,17 @@ STORY.fw_kaede = [
 ];
 STORY.fw_safiya = [
   { bg: 'river', on: ['safiya'] },
-  `You two sit one metre apart by the river. Faiz is watching on video call. This time he brought his mum, two aunties and a neighbour. They have snacks.`,
-  `safiya.smile|In Penang, we watch fireworks from the ferry, remember? Smells like diesel and pisang goreng. I miss it.`,
+  `You two sit one metre apart by the river. Faiz is watching on video call. This time he brought his mum, two aunts and a neighbour. They have snacks.`,
+  `safiya.smile|Back home, we watch fireworks from the ferry. It smells like diesel and fried bananas. I miss it.`,
   { ch: { q: `There's one metre between you, and no touching. What do you do?`, opts: [
-    { t: `Hold out the end of your sleeve to her.`, fx: { safiya: 14 }, then: [`She looks at your sleeve. She looks at the phone. Slowly, the phone turns away to face the river. You hear an auntie say, "GIVE THEM PRIVACY LAH, FAIZ!"`, { near: 'safiya' }, `Safiya holds the very end of your sleeve, with two fingers.`, `safiya.blush|...This is the naughtiest thing I've ever done.`, `You watch the whole show like that. Only a sleeve. But your heart is so loud.`, { sfx: 'heart' }] },
-    { t: `"One day, let's go back to Penang together."`, fx: { safiya: 12 }, then: [`safiya.shock|...You know what it means, right? If I bring a boy home?`, `you|It means all your aunties will check me.`, `safiya.love|ALL of them! Even Auntie Zaharah! And she's not even my real auntie!`, { sfx: 'heart' }] },
+    { t: `Hold out the end of your sleeve to her.`, fx: { safiya: 14 }, then: [`She looks at your sleeve. She looks at the phone. Slowly, the phone turns away to face the river. You hear one of the aunts say, "GIVE THEM SOME PRIVACY, FAIZ!"`, { near: 'safiya' }, `Safiya holds the very end of your sleeve, with two fingers.`, `safiya.blush|...This is the naughtiest thing I've ever done.`, `You watch the whole show like that. Only a sleeve. But your heart is so loud.`, { sfx: 'heart' }] },
+    { t: `"Will you take me there one day? To your home?"`, fx: { safiya: 12 }, then: [`safiya.shock|...You know what it means, right? If I bring a boy home?`, `you|It means your whole family will check me.`, `safiya.love|ALL of them! Even Auntie Zaharah! And she's not even my real aunt!`, { sfx: 'heart' }] },
   ] } },
 ];
 STORY.fw_imani = [
   { bg: 'river', on: ['imani'] },
   `Imani found a rooftop. The lock is broken. Don't ask how. She has two beers, and no shoes.`,
-  `imani.smile|Best seat in Tokyo. If anybody asks, we're here to fix the Astro dish.`,
+  `imani.smile|Best seat in Tokyo. If anybody asks, we're here to fix the TV antenna.`,
   `Red light, blue light. The flowers on her shoulders look like they're moving.`,
   { ch: { q: `She saw you looking. She turns around, so you can look properly.`, opts: [
     { t: `"Which one hurt the most?"`, fx: { imani: 12 }, then: [`imani.neutral|...Nobody ever asks me that. They only ask how much it cost.`, `She points at a small one, near her neck. It's a key.`, `imani.neutral|The key to my old home in London. I got this the day I left. Sometimes I want to cover it up. I never do.`, `You touch it softly, with one finger. She closes her eyes.`, { sfx: 'heart' }] },
@@ -166,7 +166,7 @@ STORY.fw_natsumi = [
 ];
 STORY.fw_none = [
   { bg: 'river', on: ['tetsu'] },
-  `So you watch the fireworks with your best friend and his girlfriend. You're the lamp post. You're holding everybody's bags.`,
+  `So you watch the fireworks with your best friend and his girlfriend. You're the third wheel. You're holding everybody's bags.`,
   `tetsu.neutral|You okay, bro?`,
   { ch: { q: `The sky is so beautiful tonight.`, opts: [
     { t: `"Yeah. You know what? I'm okay."`, fx: { dig: 10, tetsu: 6 }, then: [`This year you came out to look for one person. But when you turn around, half the street is here. And they saved you a seat.`] },
@@ -192,7 +192,7 @@ STORY.manga_blow = [
   { ch: { q: `They trusted you. And you never asked them. What do you say?`, timer: 12, timeout: 2, opts: [
     { t: `"I was wrong. No excuse. I'll stop the comic tonight."`, fx: { kaede: -4, safiya: -4, imani: -4, natsumi: -4, path: -10, dig: 5 }, then: [`You call Ms. Kuroda in front of them, and cancel it. Your voice is shaking.`, `safiya.neutral|...But that was your dream. You just...`, `natsumi.neutral|Good. NOW you can ask us properly.`, `They let you wait for one week. Then they say yes, you can draw them. But they have rules. So many rules.`] },
     { t: `"But it's the best thing I ever made!"`, fx: { kaede: -14, safiya: -12, imani: -14, natsumi: -12, path: 6, dig: -6 }, then: [`imani.neutral|Yeah. It really is. That's why it hurts.`, `They leave the magazine on the table, and walk out quietly. You wish they would shout at you.`] },
-    { t: `Say nothing.`, fx: { kaede: -12, safiya: -12, imani: -12, natsumi: -12, dig: -10 }, then: [`You say nothing. They also say nothing. It's a very long night.`] },
+    { t: `Say nothing.`, fx: { kaede: -12, safiya: -12, imani: -12, natsumi: -12, dig: -10 }, then: [`You say nothing. They say nothing. It's a very long night.`] },
   ] } },
 ];
 STORY.c9_kaede = [
@@ -204,7 +204,7 @@ STORY.c9_kaede = [
   ] } },
   { bg: 'concert', on: ['kaede'], tension: true },
   { cue: ['violin', 'kaede'], shot: 'low' }, `The big day. A huge hall. Two thousand empty seats, and six judges. She walks out. She lifts her violin.`,
-  `Then one judge whispers, too loudly: "Eh, isn't that the girl from the video?"`,
+  `Then one judge whispers, too loudly: "Wait, isn't that the girl from the video?"`,
   { sfx: 'heartbeat' },
   `She stops. Ten seconds. Twenty seconds. She can't move. It's happening again.`,
   { ch: { q: `You're standing at the side of the stage, next to the light switches. Do something!`, timer: 10, timeout: 2, opts: [
@@ -221,18 +221,18 @@ STORY.c9_safiya = [
   `you|Here in Japan?`,
   `safiya.dead|Here behind you.`,
   { bg: 'street', on: ['safiya'], tension: true },
-  `Encik Rahman, her father. He used to be an engineer on big ships. He shakes your hand so hard that it makes a sound. Faiz came too. He brought the phone stand, out of habit.`,
-  `He flew seven hours from Penang to ask you one question. He asks it at dinner, in front of the whole street.`,
+  `Mr. Rahman, her father. He used to be an engineer on big ships. He shakes your hand so hard that it makes a sound. Faiz came too. He brought the phone stand, out of habit.`,
+  `He flew seven hours from Malaysia to ask you one question. He asks it at dinner, in front of the whole street.`,
   `"What are your plans with my daughter?"`,
   { ch: { q: `Everybody stops eating. How do you answer?`, timer: 12, timeout: 3, opts: [
-    { t: `"Uncle, I want to lose to her at everything, for the rest of my life."`, fx: { safiya: 22, dig: 6 }, set: 'dad_ok', then: [`Silence. Somebody drops a spoon.`, `Then his moustache starts to shake. He's laughing! No sound, just like Safiya when she tries not to laugh.`, `"This one can stay," he tells Faiz. "Did you record that?"`] },
-    { t: `"I don't know everything about your religion yet, Uncle. But I'm reading. I have some questions."`, fx: { safiya: 24 }, set: 'dad_ok', then: [`You take out your notebook. It's full of notes. He turns the pages very slowly.`, `"This is a good question," he says. "This is a very good question. This one is about chicken."`, { sfx: 'heart' }, `safiya.sad|You never told me you were doing that.`, `you|If I told you, you'd turn it into a competition.`] },
-    { t: `"Uncle, please have some fried chicken. It's halal. I checked four times."`, fx: { safiya: 14 }, set: 'dad_ok', then: [`He eats one piece. Then he eats eleven pieces. He doesn't say yes. But he asks for the recipe. Faiz says that in their family, it's the same thing.`] },
+    { t: `"Sir, I want to lose to her at everything, for the rest of my life."`, fx: { safiya: 22, dig: 6 }, set: 'dad_ok', then: [`Silence. Somebody drops a spoon.`, `Then his moustache starts to shake. He's laughing! No sound, just like Safiya when she tries not to laugh.`, `"This one can stay," he tells Faiz. "Did you record that?"`] },
+    { t: `"I don't know everything about your religion yet, sir. But I'm reading. I have some questions."`, fx: { safiya: 24 }, set: 'dad_ok', then: [`You take out your notebook. It's full of notes. He turns the pages very slowly.`, `"This is a good question," he says. "This is a very good question. This one is about chicken."`, { sfx: 'heart' }, `safiya.sad|You never told me you were doing that.`, `you|If I told you, you'd turn it into a competition.`] },
+    { t: `"Sir, please have some fried chicken. It's halal. I checked four times."`, fx: { safiya: 14 }, set: 'dad_ok', then: [`He eats one piece. Then he eats eleven pieces. He doesn't say yes. But he asks for the recipe. Faiz says that in their family, it's the same thing.`] },
     { t: `Hide under the table.`, fx: { safiya: -10, dig: -14 }, then: [`He lifts the tablecloth and looks at you. You're holding somebody's leg. It's his leg.`, `safiya.sad|...Four minutes and ten seconds. I really thought you'd make it to five.`] },
   ] } },
   { tension: false, bg: 'workshop', on: ['safiya'] },
   `Later, in her workshop. The robot is charging in the corner.`,
-  `safiya.neutral|My dad wants me to come home, and run his company in Penang.`,
+  `safiya.neutral|My dad wants me to come home to Malaysia, and run his company.`,
   `safiya.neutral|And one more thing. Don't change yourself just to keep me. If you change, you must really mean it, from your own heart. If you don't, I'll know.`,
   { ch: { q: `She means every word. What do you say?`, opts: [
     { t: `"Then I'll take my time, and I'll be sincere. And about the job, you decide. It's your life."`, fx: { safiya: 14 }, then: [`safiya.sad|Everybody tells me what to do. Everybody. You're the first person who didn't.`, `She pulls her goggles down. She's crying inside them.`, { sfx: 'heart' }] },
@@ -274,7 +274,7 @@ STORY.c9_natsumi = [
   `Her hands are too fast. You're crying. You try to sign "I'll miss you", but you get it wrong.`,
   `natsumi.shock|You'll... you'll HAUNT me? Like a ghost?`,
   { ch: { q: `She's staring at your hands.`, opts: [
-    { t: `"...Yes. That also."`, fx: { natsumi: 16 }, set: 'nat_true', then: [`She laughs. She doesn't want to, but she can't stop.`, `natsumi.laugh|You'll be my GHOST! In GERMANY!`, `You both end up on the floor, laughing and crying together. She puts her head on your chest, so she can feel you laugh.`, `natsumi.blush|Okay. Now say it properly. I'll wait.`, `You try again, slowly. She waits until you get it right.`, { sfx: 'heart' }] },
+    { t: `"...Yes. That too."`, fx: { natsumi: 16 }, set: 'nat_true', then: [`She laughs. She doesn't want to, but she can't stop.`, `natsumi.laugh|You'll be my GHOST! In GERMANY!`, `You both end up on the floor, laughing and crying together. She puts her head on your chest, so she can feel you laugh.`, `natsumi.blush|Okay. Now say it properly. I'll wait.`, `You try again, slowly. She waits until you get it right.`, { sfx: 'heart' }] },
     { t: `Stamp on the floor. The beat of your first dance together.`, fx: { natsumi: 18, dig: -4 }, set: 'nat_true', then: [`You stamp like an angry horse. She feels it through the floor. Her lips start to shake.`, `She stamps back. One, two. You don't know what it means. But it's not goodbye.`, { sfx: 'heart' }] },
     { t: `"Go to Berlin. I'll be fine."`, fx: { natsumi: -4 }, then: [`natsumi.neutral|See? So "nice".`, `She takes her bag. She squeezes your hand one time, and walks out.`] },
   ] } },
@@ -283,12 +283,12 @@ STORY.c9_none = [
   { on: ['genzo'] },
   `You're sitting alone on the temple steps with a can of coffee. After a while you notice that the old man is sitting right next to you. How long has he been there?`,
   `genzo.neutral|No girl.`,
-  `you|No girl, Uncle.`,
+  `you|No girl.`,
   `genzo.neutral|When I was twenty, I looked for a wife for one year. I looked everywhere. Found nobody.`,
   `genzo.smile|Then I stopped looking. One day I helped a lady carry some flower pots. I carried her flower pots for forty-one years.`,
   { ch: { q: `A leaf falls on his head. He doesn't notice.`, opts: [
     { t: `"So I should stop looking?"`, fx: { genzo: 8, dig: 8 }, then: [`genzo.neutral|No. You should help somebody carry something.`, `He gives you his broom. You sweep the whole hill. When you're done, you feel better than you've felt all year.`] },
-    { t: `"What was she like, Uncle?"`, fx: { genzo: 12 }, then: [`genzo.smile|Loud.`, `He's quiet for a long time. Then he laughs by himself, at something that happened fifty years ago.`] },
+    { t: `"What was she like?"`, fx: { genzo: 12 }, then: [`genzo.smile|Loud.`, `He's quiet for a long time. Then he laughs by himself, at something that happened fifty years ago.`] },
   ] } },
   { on: ['tetsu', 'romeo'], bg: 'yatai' },
   `When you get home, the guys are waiting with a cake. It says SORRY ABOUT WOMEN.`,
@@ -333,7 +333,7 @@ STORY.c10 = [
   `genzo.neutral|My wife, Hana. She had the flower shop. In 1962 she took my button. She said, "Don't be happy. My coat needs one."`,
   `genzo.neutral|She passed away eleven years ago. But the street is still here. So when I sweep in the morning, I feel like she's still inside the shop. I just can't see her from outside.`,
   { ch: { q: `You hold his hand. It's as light as paper.`, opts: [
-    { t: `"Nobody will knock down that street, Uncle."`, fx: { street: 12, genzo: 14 }, then: [`genzo.smile|...No. I don't think they will.`, `genzo.neutral|Now go away. You're breathing on my jelly.`] },
+    { t: `"Nobody will knock down that street. I promise."`, fx: { street: 12, genzo: 14 }, then: [`genzo.smile|...No. I don't think they will.`, `genzo.neutral|Now go away. You're breathing on my jelly.`] },
     { t: `Hold his hand until he falls asleep again.`, fx: { genzo: 16, dig: 6, street: 6 }, then: [`It takes four seconds. He's a champion.`] },
   ] } },
   { evening: true },
@@ -343,7 +343,7 @@ STORY.c10 = [
 const has = (s, id, n) => (s.stats[id] || 0) >= n;
 STORY.c11 = [
   { title: 11, sub: 'Save Sunny Street', era: 'year', bg: 'festival', look: 'winter' },
-  `Tonight is the night. Twenty-third of December. Very cold. The whole street is full of lights, like the biggest night market you've ever seen.`,
+  `Tonight is the night. Twenty-third of December. Very cold. The whole street is full of lights, food and music. It's the biggest festival you've ever seen.`,
   `At nine o'clock, everybody votes. If we lose, they knock down the street tomorrow morning.`,
   { fn: s => { s.stats.crowd = Math.round(Math.max(8, Math.min(40, 6 + s.stats.street * 0.4))); s.duel = true; s.acts = []; } },
   { on: ['kota', 'riku'], tension: true },
@@ -362,7 +362,7 @@ STORY.c11 = [
   `"Good evening," says the giant face. "This street is old and dirty. I'll give you a shopping mall, a car park and fourteen coffee shops. Vote for me. Then go home. It's cold."`,
   `People look at each other. Some of them are nodding. Oh no.`,
   { ch: { q: `You're holding the microphone. Two thousand people are looking at you.`, timer: 12, timeout: 2, opts: [
-    { t: `"Put up your hand if you ever felt lonely in this city."`, fx: { crowd: 14, dig: 4 }, then: [`Nobody moves. Then one hand goes up. Then ten. Then everybody.`, `you|Me too. My family went home, and I stayed here alone. This street gave me a room, a job, friends, and a raccoon. Please don't turn it into a car park.`, { sfx: 'applause' }] },
+    { t: `"Put up your hand if you ever felt lonely in this city."`, fx: { crowd: 14, dig: 4 }, then: [`Nobody moves. Then one hand goes up. Then ten. Then everybody.`, `you|Me too. My family moved away, and I stayed here alone. This street gave me a room, a job, friends, and a raccoon. Please don't turn it into a car park.`, { sfx: 'applause' }] },
     { t: `"That cat is our MAYOR! Show some RESPECT!"`, fx: { crowd: 11, dig: -2 }, then: [`The cat walks out at the perfect moment. He sits down. He looks at the giant face. He yawns.`, `The crowd goes crazy.`, { sfx: 'applause' }] },
     { t: `Drop the microphone, like a rapper.`, fx: { crowd: -5, dig: -8 }, then: [`It lands on your foot. Everybody hears you scream, through forty loudspeakers.`] },
   ] } },
@@ -372,7 +372,7 @@ STORY.c11 = [
     uni: good ? [{ on: ['reiji'] }, `Then your professor walks up with your report. "This young man proved it," he tells everybody.`, `"This street makes MORE money if we keep it! I checked his maths. I was hoping to find a mistake!"`, { fx: { crowd: 14 } }] : [`You show your report on the big screen. By mistake, slide four is still "WHY AM I STILL SINGLE?" Everybody cheers.`, { fx: { crowd: 5 } }],
     work: good ? [{ on: ['daigo'] }, `Then you open the bathhouse doors. Free for everybody, all night! Hot steam rolls down the street. Two thousand cold people say "Ohhh".`, `daigo.sad|...It's full. Last time it was full, my father was alive.`, { fx: { crowd: 14 } }] : [`You open the bathhouse for free. The hot water lasts for twenty minutes. But it's a very good twenty minutes.`, { fx: { crowd: 5 } }],
     manga: good ? [{ on: ['kuroda'] }, `A bus arrives. Then nine more buses! Ms. Kuroda gets out. "Your readers," she says. "They love your comic, so they came to see the real street. Maybe I printed a map."`, { fx: { crowd: 14 } }] : [`You sell your comic from a small table. Eleven people buy it. One of them is crying. It's Tetsu.`, { fx: { crowd: 5 } }],
-    host: good ? [{ on: ['romeo'] }, `A black car stops. Mrs. Tanaka gets out. Your auntie from the club, every Thursday! She walks to the big screen, and shouts: "KENJI! TAKE YOUR ELBOWS OFF THE TABLE!"`, `The giant face turns white. "...Mother?"`, `romeo.shock|Your THURSDAY AUNTIE is the big boss's MOTHER?!`, { fx: { crowd: 16 } }] : [`You and Romeo build a champagne tower. But with paper cups and hot Milo. It's a bit crooked. People love it.`, { fx: { crowd: 5 } }],
+    host: good ? [{ on: ['romeo'] }, `A black car stops. Mrs. Tanaka gets out. Your guest from the club, every Thursday! She walks to the big screen, and shouts: "KENJI! TAKE YOUR ELBOWS OFF THE TABLE!"`, `The giant face turns white. "...Mother?"`, `romeo.shock|Your THURSDAY LADY is the big boss's MOTHER?!`, { fx: { crowd: 16 } }] : [`You and Romeo build a champagne tower. But with paper cups and hot chocolate. It's a bit crooked. People love it.`, { fx: { crowd: 5 } }],
   }[s.path]; } },
   { on: [], sfx: 'alarm', shake: true, flash: 'red' },
   `Ten minutes before the vote. Bright lights at the end of the street. Three bulldozers, and twelve big men in black suits. Reiji's father isn't waiting for tomorrow!`,
@@ -402,7 +402,7 @@ STORY.c11 = [
 STORY.c11_act = [{ ch: { q: `Who goes on stage next?`, optsFn: s => {
   const A = [
     { id: 'kaede', t: `Kaede. Playing her violin on the roof.`, ok: s2 => has(s2, 'kaede', 40) || s2.flags.kaede_played, win: [{ cue: ['violin', 'kaede'], shot: 'low' }, `She walks to the edge of the roof. Two thousand people look up at her. Everybody is holding up a phone.`, `She looks for one face. She finds you. She lifts her violin.`, `After one minute, nobody is taking videos any more. They forgot. They're just listening.`, `kaede.love|...I looked at them! I looked at ALL of them!`], lose: [`She climbs up, but she's too scared. She plays from behind the water tank, where nobody can see her. It's beautiful. But only the front row can hear it.`] },
-    { id: 'safiya', t: `Safiya. With Mochi the robot. Now two times bigger!`, ok: s2 => has(s2, 'safiya', 40), win: [`Mochi rolls out, three metres tall. She gives a hot towel to every cold person on the street. "ENOUGH. TOWELS. FOR. EVERYBODY."`, `One big man hugs his towel and cries. Now everybody wants one.`, `safiya.love|TWO THOUSAND TOWELS! THAT'S A WORLD RECORD! I THINK!`], lose: [`Mochi rolls out. She sees two thousand people wearing scarves. She thinks the scarves are towels. Oh no. RUN!`] },
+    { id: 'safiya', t: `Safiya. With Mochi the robot. Now twice as big!`, ok: s2 => has(s2, 'safiya', 40), win: [`Mochi rolls out, three metres tall. She gives a hot towel to every cold person on the street. "ENOUGH. TOWELS. FOR. EVERYBODY."`, `One big man hugs his towel and cries. Now everybody wants one.`, `safiya.love|TWO THOUSAND TOWELS! THAT'S A WORLD RECORD! I THINK!`], lose: [`Mochi rolls out. She sees two thousand people wearing scarves. She thinks the scarves are towels. Oh no. RUN!`] },
     { id: 'imani', t: `Imani. Painting a giant picture on the wall.`, ok: s2 => has(s2, 'imani', 40), win: [`She paints the whole street in twenty minutes. Every shop, every face, even the cat. But she leaves one empty white space at the bottom.`, `imani.smile|That space is for all of you. Sign your name. If your name is on it, it's yours. And nobody can knock down what's yours.`, `The line to sign goes all the way around the corner.`], lose: [`She paints fast, and she paints well. But her suitcase is standing next to the ladder. People see it, and they feel sad.`] },
     { id: 'natsumi', t: `Natsumi. The whole street will dance with no music.`, ok: s2 => has(s2, 'natsumi', 40), win: [`She turns the music OFF. Everybody is confused. Then she stamps her foot. Once. She points at the crowd.`, { cue: ['dance', 'natsumi'], shot: 'low' }, `Two thousand people stamp back. BOOM. The windows shake. On the big screen, even the big boss's teacup is moving.`, `natsumi.love|THERE! NOW YOU CAN ALL HEAR ME!`], lose: [`It's beautiful. But half of the people think the speaker is broken. They go and buy noodles.`] },
     { id: 'romeo', t: `Romeo. He says he wants to "give a speech".`, ok: s2 => has(s2, 'romeo', 24), win: [`He opens his mouth. For the first time, he doesn't make a joke.`, `romeo.neutral|Girls rejected me 1,205 times. And every time, I came back to this street, and somebody gave me a drink. They laughed at me. But they gave me the drink first.`, `romeo.sad|If you build a car park, where do I go when I'm sad?`, `Two thousand people go "Awwww". A woman at the back shouts, "I'LL HAVE DINNER WITH YOU!" Romeo falls off the stage.`], lose: [`He starts with his famous Lean. There's no wall on the stage. He falls over.`] },
@@ -434,7 +434,7 @@ STORY.c11_reiji = [
 
 STORY.c12 = [
   { title: 12, sub: 'Christmas Eve', era: 'year', bg: 'streetn', look: 'winter' },
-  `Story so far: the vote is over. Tomorrow is Christmas, and tonight is your deadline.`, `Christmas Eve. In Japan, tonight is for couples. Like Valentine's Day. Everybody also eats fried chicken from KFC. Nobody knows why.`,
+  `Story so far: the vote is over. Tomorrow is Christmas, and tonight is your deadline.`, `Christmas Eve. In Japan, tonight is for couples. Like Valentine's Day. And everybody eats fried chicken. Nobody knows why.`,
   `Nine at night. It starts to snow.`,
   { on: ['tetsu', 'riku', 'kota'] },
   `riku.love|THREE HOURS LEFT! THE RADISH COSTUME IS WASHED AND READY!`,
@@ -460,8 +460,8 @@ STORY.run = [
   { bg: 'station', on: [], sfx: 'riser' },
   `You run! Past the fish shop, past the flower shop, past the cat. You run up an escalator that's going down. You say sorry to nineteen people.`,
   { ch: { q: `You reach the station gate. Your train card has no money. BEEP. Red light.`, timer: 7, timeout: 2, opts: [
-    { t: `"PLEASE! IT'S FOR LOVE!"`, fx: { dig: -6 }, then: [`Everybody in the line moves aside for you. The guard salutes. An old uncle gives you his own ticket.`] },
-    { t: `Top up the card, like a normal person.`, fx: { dig: 4 }, then: [`Your hands are shaking. You drop all your coins. Four strangers help you pick them up. One of them says, "Go get her, boy."`] },
+    { t: `"PLEASE! IT'S FOR LOVE!"`, fx: { dig: -6 }, then: [`Everybody in the line moves aside for you. The guard salutes. An old man gives you his own ticket.`] },
+    { t: `Add money to the card, like a normal person.`, fx: { dig: 4 }, then: [`Your hands are shaking. You drop all your coins. Four strangers help you pick them up. One of them says, "Go get her, boy."`] },
     { t: `Jump over the gate!`, fx: { dig: -10 }, then: [`You don't make it over. You get stuck on top. A student takes a video. Then a very small policewoman lifts you down.`, `It's Minami. "Go!" she says. "I didn't see anything."`] },
   ] } },
 ];
@@ -470,7 +470,7 @@ const confess = (id, open, right, yes, wrong, no) => [
   { chFn: s => { const o = [
     { t: right, fx: { [id]: 20 }, then: [...yes, { romance: id }] },
     { t: wrong, fx: { [id]: -10 }, then: [...no, { romance: 'friend' }] },
-    { t: `"You're one of the best friends I ever had."`, then: [`${id}.sad|...Oh. Okay.`, `${id}.smile|...Yeah. You too. Come, you're freezing. I'll buy you hot Milo.`, { romance: 'friend' }] },
+    { t: `"You're one of the best friends I ever had."`, then: [`${id}.sad|...Oh. Okay.`, `${id}.smile|...Yeah. You too. Come on, you're freezing. I'll buy you a hot chocolate.`, { romance: 'friend' }] },
   ]; const k = (s.stats[id] + s.stats.dig) % 3 | 0; const r = [...o.slice(k), ...o.slice(0, k)]; return { q: `The button is in your hand. Your heart is going crazy. What do you say?`, timer: 18, timeout: r.indexOf(o[1]), opts: r }; } },
 ];
 STORY.cf_kaede = confess('kaede', [
@@ -492,7 +492,7 @@ STORY.cf_kaede = confess('kaede', [
 ]);
 STORY.cf_safiya = confess('safiya', [
   { bg: 'station', on: ['safiya'] },
-  `Platform two. Safiya has a suitcase, a robot, and a flight to Penang. She's looking at her watch.`,
+  `Platform two. Safiya has a suitcase, a robot, and a flight home to Malaysia. She's looking at her watch.`,
   `safiya.neutral|I told myself, I'll wait five minutes. Just to see if anybody comes.`,
   `safiya.neutral|It's been four minutes and fifty seconds.`,
 ], `"Then I'll stay for minute five. And every minute after that." Give her the button.`, [
@@ -502,8 +502,8 @@ STORY.cf_safiya = confess('safiya', [
   `safiya.love|FIVE! NOBODY EVER MADE IT TO FIVE! I DON'T HAVE A PLAN FOR FIVE!`,
   { near: 'safiya' }, `She holds out her hand. You drop the button into it. You don't touch. But you've never felt so close to anybody.`,
   { sfx: 'heart' },
-  `From inside her suitcase, a phone shouts: "HE MADE IT? AYAH, HE MADE IT! MAK! COOK THE RICE!"`,
-  `safiya.blush|I'm only going home for two weeks, you know. ...I have a second ticket. To Penang. I bought it in October. I was too scared to tell you.`,
+  `From inside her suitcase, a phone shouts: "HE MADE IT? DAD, HE MADE IT! MUM! COOK THE RICE!"`,
+  `safiya.blush|I'm only going home for two weeks, you know. ...I have a second ticket. For you. I bought it in October. I was too scared to tell you.`,
 ], `"Please don't leave me!"`, [
   `safiya.sad|I'm not leaving YOU. I just...`,
   `The train doors open. She looks at you one more time.`,
@@ -565,7 +565,7 @@ STORY.c12_caught = [
 STORY.c12_single = [
   { on: ['genzo'] },
   `You look at the button in your hand. You think about this whole crazy year.`,
-  `you|There's nobody waiting for me, Uncle.`,
+  `you|There's nobody waiting for me, sir.`,
   `genzo.neutral|Hm. Turn around.`,
   { on: ['tetsu', 'daigo', 'romeo'] },
   `There's a table in the snow. A huge bucket of fried chicken. All your friends. And one empty chair.`,
@@ -588,7 +588,7 @@ STORY.radish_you = [
   `The sign on your neck says STILL SINGLE. The traffic light turns green.`,
   { ch: { q: `Ten thousand people are looking at one radish. What do you do?`, opts: [
     { t: `Dance like nobody is watching!`, fx: { dig: 20 }, then: [{ cue: ['dance', 'you'], shot: 'hero' }, `You give it everything. You spin. You shake. Your leaves are flying.`, { sfx: 'applause' }, `After one minute, half the crossing is dancing with you. By morning, forty million people have watched the video. Now schools are doing the radish dance.`, `kota.shock|His pride went UP? That's not possible. Calculating again.`] },
-    { t: `Just stand there. Let the snow fall on your leaves.`, fx: { dig: 6 }, then: [`A small girl walks up and pats you. "It's okay, Mr. Radish," she says. "My auntie is also single. She has a boat."`, `Somehow, you feel better.`] },
+    { t: `Just stand there. Let the snow fall on your leaves.`, fx: { dig: 6 }, then: [`A small girl walks up and pats you. "It's okay, Mr. Radish," she says. "My aunt is single too. She has a boat."`, `Somehow, you feel better.`] },
   ] } },
   { on: ['tetsu'] },
   `tetsu.love|I love you, bro. You're the best radish I know.`,
@@ -599,17 +599,17 @@ STORY.c13 = [
   `Five years later. Spring. You're twenty-five now. The coffee machine is making its funny noise. This is your life.`,
   { gen: s => { const w = s.stats.path >= tune.pathWin; s.life = s.path + (w ? '_win' : '_ok'); return ({
     uni_win: [`You finished university. Now you're the youngest city planner in Tokyo. Your job is to stop people from knocking down old streets. You're very good at it.`],
-    uni_ok: [`You finished university. Just barely. Now you teach geography at a tuition centre. The kids make fun of your haircut graph. But all of them pass.`],
+    uni_ok: [`You finished university. Just barely. Now you teach geography at an after-school class. The kids make fun of your haircut graph. But all of them pass.`],
     work_win: [`Boss Daigo gave you the key to the bathhouse. He cried for a week. Now there are three Sunny Baths.`, `On TV they call you the Prince of Baths. You say you hate it. You recorded every episode.`],
     work_ok: [`You still open the bathhouse at six every morning. You scrub four thousand tiles, and you sing. People come just to hear you sing. They act like they came for the hot water.`],
     manga_win: [`Book eleven of your comic came out today. There's an anime. There's even a café! Ms. Kuroda keeps your very first page in a frame at home. She thinks you don't know.`],
-    manga_ok: [`The magazine cancelled your comic. So now you print it yourself. Every year forty people wait for it, like it's Hari Raya. Only forty. But you know all their names.`],
+    manga_ok: [`The magazine cancelled your comic. So now you print it yourself. Every year forty people wait for it, like it's Christmas. Only forty. But you know all their names.`],
     host_win: [`You bought Romeo's club, and threw out the champagne. Now it's a tea house for lonely people.`, `You ask them a question. Then you keep quiet and listen. People book four months early.`],
-    host_ok: [`Prince Nasi Lemak has retired. But every Thursday you sit at the quiet table in Romeo's club, and pour tea for lonely people. That table is always full.`],
+    host_ok: [`Prince Rice Ball has retired. But every Thursday you sit at the quiet table in Romeo's club, and pour tea for lonely people. That table is always full.`],
   })[s.life]; } },
   { bg: 'street', on: ['genzo', 'daigo'] },
   W(s => s.saved, [
-    `Outside, Sunny Street is still here. The old cinema is open again. So is the flower shop.`, `There's a sign that says HERITAGE STREET. The Mayor is sleeping on top of it. He got fatter.`,
+    `Outside, Sunny Street is still here. The old cinema is open again. So is the flower shop.`, `There's a sign that says HERITAGE STREET. The Mayor is sleeping on top of it. He's fatter now.`,
     `genzo.smile|Eighty-seven years old. Still sweeping. You're standing on the clean part.`,
   ], [
     `In the end, they built the shopping mall. It's okay. It has fourteen coffee shops.`,
@@ -622,8 +622,8 @@ STORY.c13 = [
   `tetsu.sad|Bro, I can't find the rings! I LOST the RINGS! I...`,
   { on: ['tetsu', 'riku', 'kota'] },
   `Two sixteen-year-old boys in suits hold up a small box. It's Riku and Kota. They have a real company now.`,
-  `kota.smile|That will be twenty ringgit.`,
-  `riku.laugh|Price went up!`,
+  `kota.smile|That will be five hundred yen.`,
+  `riku.laugh|The price went up!`,
   { gen: s => LOVES.includes(s.romance) ? [{ go: 'life_' + s.romance }] : [{ go: 'life_solo' }] },
   { bg: 'streetn', on: [] },
   `Evening. The lights come on, one by one, all the way down the street. Somewhere, you hear a broom.`,
@@ -640,9 +640,9 @@ STORY.life_kaede = [
 ];
 STORY.life_safiya = [
   { on: ['safiya'], look: 'yukata' },
-  `You married Safiya last year, on the Penang ferry! You took two years to learn, to ask questions, and to be sure in your own heart.`, `Her father cried into his moustache. Auntie Zaharah gave you nine out of ten.`,
+  `You married Safiya last year, on the ferry back in her hometown! You took two years to learn, to ask questions, and to be sure in your own heart.`, `Her father cried into his moustache. Auntie Zaharah gave you nine out of ten.`,
   `safiya.smirk|Our wedding was better.`,
-  `you|It's not a competition, sayang.`,
+  `you|It's not a competition, my love.`,
   `safiya.laugh|We had a FERRY.`,
   `She runs her dad's company here in Tokyo now. Her robot is carrying the wedding cake. You hold her hand the whole time, because now you can. You still can't believe it.`,
   { ch: { q: `She leans close to you. She has a secret. You know that face.`, opts: [
@@ -665,11 +665,11 @@ STORY.life_natsumi = [
 STORY.life_solo = [
   { on: ['romeo', 'tetsu'], look: 'yukata' },
   `You're the best man. In your speech, you tell the story of Tetsu and the vending machine. Everybody laughs until they cry.`,
-  `romeo.smile|I have a girlfriend now, you know. The lady from the festival, the one who shouted. Three years already. I stopped counting.`,
+  `romeo.smile|I have a girlfriend now, you know. The lady from the festival, the one who shouted. It's been three years. I stopped counting.`,
   `romeo.neutral|How about you, kid? Still looking?`,
   { ch: { q: `Pink flowers are falling everywhere. You check your heart. It feels okay. It feels good, actually.`, opts: [
-    { t: `"No. I'm busy carrying flower pots."`, then: [`Romeo doesn't understand. But near the gate, a very old man laughs in his sleep.`, `On your way out, a woman walks right into you. Her arms are full of plants. You catch two of the pots.`, `"Sorry!" says a voice behind the leaves. "Oh, thank you. Eh, is this your button? It just fell off."`, `You look down at your jacket. One button is missing.`, `you|...Yeah. It does that.`] },
-    { t: `"I have a street, a raccoon and a best friend. I'm rich already."`, then: [`tetsu.love|I HEARD THAT! I'M PRINTING IT ON A T-SHIRT!`, `He really prints it on a T-shirt. It sells better than his noodles.`] },
+    { t: `"No. I'm busy carrying flower pots."`, then: [`Romeo doesn't understand. But near the gate, a very old man laughs in his sleep.`, `On your way out, a woman walks right into you. Her arms are full of plants. You catch two of the pots.`, `"Sorry!" says a voice behind the leaves. "Oh, thank you. Wait, is this your button? It just fell off."`, `You look down at your jacket. One button is missing.`, `you|...Yeah. It does that.`] },
+    { t: `"I have a street, a raccoon and a best friend. I'm already rich."`, then: [`tetsu.love|I HEARD THAT! I'M PRINTING IT ON A T-SHIRT!`, `He really prints it on a T-shirt. It sells better than his noodles.`] },
   ] } },
 ];
 
@@ -683,10 +683,10 @@ const ENDINGS = {
     manga_ok: { t: 'Forty Readers', d: 'The magazine cancelled you. Your forty fans never did.' },
     host_win: { t: 'The Third S', d: 'Smile, Sparkle, Shut up and listen. The last one made you rich.' },
     host_ok: { t: 'The Thursday Table', d: 'Warm tea, one candle, and somebody who really listens.' },
-    dignity: { t: 'Died of Malu', d: 'Your body is fine. Your pride is dead.' },
+    dignity: { t: 'Died of Shame', d: 'Your body is fine. Your pride is dead.' },
   },
   love: {
-    kaede: { t: 'Kaede', d: 'She used to play for a bridge. Now she plays for the world. She still scolds you by text.' },
+    kaede: { t: 'Kaede', d: 'She used to play for a bridge. Now she plays for the world. She still shouts at you by text.' },
     safiya: { t: 'Safiya', d: 'You made it to minute five. Now you lose to her every day, and you love it.' },
     imani: { t: 'Imani', d: 'The suitcase is full of onions now. She is never leaving.' },
     natsumi: { t: 'Natsumi', d: 'Every day you tell her with your hands. Every day she waits until you get it right.' },
@@ -714,18 +714,18 @@ const TEXTS = {
       { t: `Lol`, fx: { kaede: -3 }, reply: `"lol". okay. i'll tell the pigeon you said lol` },
     ] },
     { msgs: [`do you think people can change`, `like really change. not just buy a new jacket`], opts: [
-      { t: `You talked to the noodle man today. Out loud. I saw it.`, fx: { kaede: 10 }, reply: `i said "big one please". best three words of my life. i'm not crying YOU'RE crying` },
+      { t: `You talked to the noodle man today. Out loud. I saw it.`, fx: { kaede: 10 }, reply: `i said "large one, please". best three words of my life. i'm not crying YOU'RE crying` },
       { t: `Your new jacket is nice though.`, fx: { kaede: 6 }, reply: `it IS nice. thank you. IT HAS POCKETS` },
     ] },
   ],
   safiya: [
-    { msgs: [`QUICK QUESTION`, `If my robot learns to make roti canai but it throws the roti at people, is that good or bad`], opts: [
+    { msgs: [`QUICK QUESTION`, `If my robot learns to make pancakes but it throws them at people, is that good or bad`], opts: [
       { t: `Good. Bring it to my house.`, fx: { safiya: 8 }, reply: `ON MY WAY. Wear a helmet` },
       { t: `How far can it throw?`, fx: { safiya: 9 }, reply: `ELEVEN METRES!!! See, you ask the RIGHT questions` },
     ] },
-    { msgs: [`Can't sleep. I miss Penang`, `Nobody here asks "have you eaten?" when they mean "I care about you"`], opts: [
+    { msgs: [`Can't sleep. I miss home`, `Nobody here asks "have you eaten?" when they mean "I care about you"`], opts: [
       { t: `Have you eaten?`, fx: { safiya: 12 }, reply: `...` },
-      { t: `If you were home now, what would you eat?`, fx: { safiya: 8 }, reply: `Char kuey teow. From the uncle who is angry with everybody. He gives me extra egg. That's how I know he likes me` },
+      { t: `If you were home now, what would you eat?`, fx: { safiya: 8 }, reply: `Fried noodles. From an old man who is angry with everybody. He gives me extra egg. That's how I know he likes me` },
     ] },
     { msgs: [`My robot wrote a poem`, `"Towel. Towel. Towel. You are warm. Towel."`], opts: [
       { t: `I like it. Very deep.`, fx: { safiya: 8 }, reply: `Now she wants to publish a book` },
@@ -743,7 +743,7 @@ const TEXTS = {
     ] },
     { msgs: [`I called my mum today. First time in one year`, `She asked if I'm eating well. I said a boy here keeps drawing bananas for me`], opts: [
       { t: `What did she say?`, fx: { imani: 10 }, reply: `She said, "Keep that one." She doesn't even know your name` },
-      { t: `I can draw other fruits also.`, fx: { imani: 7 }, reply: `Don't you dare` },
+      { t: `I can draw other fruits too.`, fx: { imani: 7 }, reply: `Don't you dare` },
     ] },
   ],
   natsumi: [
@@ -766,11 +766,11 @@ const EVENINGS = {
     uni: { t: 'Study until the library closes', d: 'Good for your career. Bad for your sleep.', l: [`The library, eleven at night. Reiji is sleeping on a law book, and drooling a little. You put your jacket on him.`, `You finally understand chapter six! But there's nobody to tell. So you tell the vending machine. It gives you a free coffee.`, `You work until you can't see straight. But your report is getting good. Really good.`], fx: { path: 9, dig: -3, reiji: 2 } },
     work: { t: 'Work the late shift', d: 'Good for your career. Bad for your back.', l: [`You fix the fridge. You fix the fan. You stop a fight between two grandfathers. Boss Daigo nods at you. Wow. A nod.`, `You invent a new drink: orange milk. It's sold out by closing time.`, `You sing in the empty bathhouse at midnight. Then you hear clapping from the women's side. It wasn't empty.`], fx: { path: 9, dig: -3, daigo: 2 } },
     manga: { t: 'Draw all night', d: 'Good for your career. Bad for your hands.', l: [`You draw twelve pages. On page nine, the girl in your comic laughs. You can almost hear it.`, `You can't draw hands. You draw two hundred hands. You dream about hands.`, `Four in the morning. The raccoon is sitting on your finished pages. He looks touched. Maybe he's just hungry.`], fx: { path: 9, dig: -3 } },
-    host: { t: 'Take an extra shift at the club', d: 'Good for your career. Very tiring.', l: [`A tired nurse sits at your table. She doesn't talk for one hour. You also don't talk. Before she goes, she says, "Best night ever."`, `You learn how to fold a tissue into a rose. It looks like a cabbage. Now all the guests want a cabbage.`, `Romeo falls into the fountain again. The club doesn't HAVE a fountain. Nobody understands how.`], fx: { path: 9, dig: -3, romeo: 2 } },
+    host: { t: 'Take an extra shift at the club', d: 'Good for your career. Very tiring.', l: [`A tired nurse sits at your table. She doesn't talk for one hour. You don't talk either. Before she goes, she says, "Best night ever."`, `You learn how to fold a tissue into a rose. It looks like a cabbage. Now all the guests want a cabbage.`, `Romeo falls into the fountain again. The club doesn't HAVE a fountain. Nobody understands how.`], fx: { path: 9, dig: -3, romeo: 2 } },
   },
   other: [
-    { t: 'Relax in a hot bath', d: 'Get your Pride back.', bg: 'bath', l: [`Hot water up to your chin. You think about all your mistakes, and slowly they float away.`, `You sit next to Boss Daigo in the big bath. The water goes up by thirty centimetres. Nobody talks. It's perfect.`, `After your bath, you drink cold coffee milk, with one hand on your hip, like all the uncles here. You feel a hundred years old. You feel great.`], fx: { dig: 13 } },
-    { t: "Romeo's love lesson", d: 'Costs a little Pride. Gives you coins.', bg: 'club', who: 'romeo', l: [`romeo.smirk|Tonight's lesson: how to wink. One eye only! No, not both! That's a BLINK! You're just BLINKING!`, `romeo.neutral|Lesson four. When she talks, don't think about what to say next. Just look at her, and listen. ...Eh, that's quite good. Write it down!`, `romeo.love|Lesson nine! Always bring an extra sock! No questions!`], fx: { dig: -5, romeo: 8, coins: 3 } },
-    { t: 'Help the neighbours', d: 'The street will like you more.', bg: 'streetn', who: 'daigo', l: [`daigo.smile|...You carried forty boxes. ...Good boy. ...Eat.`, `You help the flower shop auntie to close up. She gives you flowers "for your girlfriend". You don't have one. You give the flowers to the cat.`, `You and Tetsu fix the old light outside the cinema. It turns on! You both just stand there and look at it for a while.`], fx: { street: 9, dig: 3, daigo: 3, tetsu: 2 } },
+    { t: 'Relax in a hot bath', d: 'Get your Pride back.', bg: 'bath', l: [`Hot water up to your chin. You think about all your mistakes, and slowly they float away.`, `You sit next to Boss Daigo in the big bath. The water goes up by thirty centimetres. Nobody talks. It's perfect.`, `After your bath, you drink cold coffee milk, with one hand on your hip, like all the old men here. You feel a hundred years old. You feel great.`], fx: { dig: 13 } },
+    { t: "Romeo's love lesson", d: 'Costs a little Pride. Gives you coins.', bg: 'club', who: 'romeo', l: [`romeo.smirk|Tonight's lesson: how to wink. One eye only! No, not both! That's a BLINK! You're just BLINKING!`, `romeo.neutral|Lesson four. When she talks, don't think about what to say next. Just look at her, and listen. ...Hey, that's quite good. Write it down!`, `romeo.love|Lesson nine! Always bring an extra sock! No questions!`], fx: { dig: -5, romeo: 8, coins: 3 } },
+    { t: 'Help the neighbours', d: 'The street will like you more.', bg: 'streetn', who: 'daigo', l: [`daigo.smile|...You carried forty boxes. ...Good boy. ...Eat.`, `You help the lady at the flower shop to close up. She gives you flowers "for your girlfriend". You don't have one. You give the flowers to the cat.`, `You and Tetsu fix the old light outside the cinema. It turns on! You both just stand there and look at it for a while.`], fx: { street: 9, dig: 3, daigo: 3, tetsu: 2 } },
   ],
 };

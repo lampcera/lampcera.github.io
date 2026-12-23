@@ -1,7 +1,7 @@
 // Who's who. Ages are during the main story.
 const CASTINFO = {
-  kaede: { name: 'Kaede', color: '#6f8f3a', age: 21, job: 'Plays violin. Very, very shy. Very fierce by text.' },
-  safiya: { name: 'Safiya', color: '#e2604a', age: 22, job: 'Builds robots. From Penang. Hates losing.' },
+  kaede: { name: 'Kaede', color: '#6f8f3a', age: 21, job: 'Plays violin. Very, very shy. Very scary by text.' },
+  safiya: { name: 'Safiya', color: '#e2604a', age: 22, job: 'Builds robots. From Malaysia. Hates losing.' },
   imani: { name: 'Imani', color: '#c9762b', age: 25, job: 'Tattoo artist from London. Brave, and always teasing you.' },
   natsumi: { name: 'Natsumi', color: '#d99a00', age: 22, job: 'Dancer. Deaf. Notices everything. Loves pranks.', signs: true },
   tetsu: { name: 'Tetsu', color: '#7a45b8', age: 20, job: 'Your best friend. Sells fried noodles. Cries easily.' },

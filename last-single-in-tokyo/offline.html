@@ -420,10 +420,10 @@ html,body{background:var(--plum);font-family:"M PLUS Rounded 1c","Hiragino Maru 
 
   <div id="setup" class="panel">
     <h2>Who are you?</h2>
-    <div class="hint">You're from Penang, but you live in Tokyo, Japan. Today is your last day of high school. You've never had a girlfriend.</div>
+    <div class="hint">You live in Tokyo, Japan. Today is your last day of high school. You've never had a girlfriend.</div>
     <input id="nameIn" maxlength="14" placeholder="Your name" aria-label="Your name" autocomplete="off">
     <button class="opt" id="startBtn" style="width:min(320px,84vw);justify-content:center">Start</button>
-    <div class="hint">Watch your Pride. If it drops to zero, you die of malu. Lucky coins unlock the bravest choices.</div>
+    <div class="hint">Watch your Pride. If it drops to zero, you die of shame. Lucky coins unlock the bravest choices.</div>
   </div>
 
   <div id="menu" class="panel">
@@ -5610,7 +5610,7 @@ const ENV = (() => {
   const viewCity = night => (x, W, H) => { const g = x.createLinearGradient(0, 0, 0, H); (night ? ['#0b1034', '#3b3a86', '#a8649c'] : ['#4f9fe0', '#9fd4f5', '#e8f5fc']).forEach((c, i) => g.addColorStop(i / 2, c)); x.fillStyle = g; x.fillRect(0, 0, W, H); if (night) { x.fillStyle = '#fffbe0'; x.beginPath(); x.arc(W * .75, H * .2, H * .07, 0, 7); x.fill(); for (let i = 0; i < 60; i++) { x.globalAlpha = rnd(i); x.fillRect(rnd(i * 3) * W, rnd(i * 5) * H * .5, 2, 2); } x.globalAlpha = 1; } else { x.fillStyle = '#fff'; for (let i = 0; i < 16; i++) { x.beginPath(); x.arc(W * (.15 + rnd(i) * .7), H * (.28 + rnd(i * 3) * .12), H * (.03 + rnd(i * 7) * .06), 0, 7); x.fill(); } } for (let i = 0; i < 14; i++) { const w = W / 11, h = H * (.18 + rnd(i * 3) * .32), X = i * W / 14 - 5; x.fillStyle = night ? '#1f2250' : ['#8fa8c8', '#a4bbd6', '#7d97bb'][i % 3]; x.fillRect(X, H - h, w, h); for (let a = 0; a < 3; a++) for (let b = 0; b < h / 16; b++) if (rnd(i * 9 + a * 5 + b) > .45) { x.fillStyle = night ? '#ffd98a' : '#cfe2f0'; x.fillRect(X + 5 + a * w / 3.3, H - h + 7 + b * 16, w / 7, 7); } } };
 
   // ---------- the street: everything happens here ----------
-  const SHOPS = [['FLOWERS', '#e8607a', '#fff3e6', 'flower'], ['OLD BOOKS', '#2f7d6b', '#f7ecd0', 'books'], ['FRESH FISH', '#2f6fc0', '#e8f4fa', 'fish'], ['INK & IVY', '#22202c', '#ff8a5c', 'ink'], ['ROBOT LAB', '#e2604a', '#fff', 'robot'], ['LUNA CAFE', '#8a5230', '#ffe9c4', 'cafe'], ['Club Versailles', '#7a1f4a', '#ffd978', 'club'], ['CINEMA', '#a8323a', '#fff0c4', 'cinema'], ['DANCE HALL', '#f2a52e', '#3a2030', 'dance'], ['TANAKA RICE', '#5a8a3f', '#fffbe8', 'rice']];
+  const SHOPS = [['FLOWERS', '#e8607a', '#fff3e6', 'flower'], ['OLD BOOKS', '#2f7d6b', '#f7ecd0', 'books'], ['FRESH FISH', '#2f6fc0', '#e8f4fa', 'fish'], ['INK & IVY', '#22202c', '#ff8a5c', 'ink'], ['ROBOT LAB', '#e2604a', '#fff', 'robot'], ['LUNA CAFE', '#8a5230', '#ffe9c4', 'cafe'], ['Club Diamond', '#7a1f4a', '#ffd978', 'club'], ['CINEMA', '#a8323a', '#fff0c4', 'cinema'], ['DANCE HALL', '#f2a52e', '#3a2030', 'dance'], ['TANAKA RICE', '#5a8a3f', '#fffbe8', 'rice']];
   function shop(k, side, z, i) {
     const s = SHOPS[i % SHOPS.length], x0 = side * 3.6, w = 4.2, n = k.P.night, ry = side > 0 ? -Math.PI / 2 : Math.PI / 2, H = 4.6 + rnd(i * 3) * 1.6, wall = ['#e9d3b4', '#d9c0a0', '#c9d2d6', '#e6c4b0', '#cdbfa8'][i % 5];
     k.box(3, H, w - .12, side * 5.15, 0, z, wall); k.box(3.3, .22, w + .1, side * 5.1, H, z, ['#54607a', '#7a4a44', '#4a5a54'][i % 3]);
@@ -5638,7 +5638,7 @@ const ENV = (() => {
     if (o.cart) cart(k, 1.55, -.9, -.35);
     k.skyline(-40, 14, 70, 16, P.night ? ['#2f3568', '#3b4078', '#282d5c'] : ['#a8bcd8', '#b8cae2', '#98aecd']); k.skyline(32, 14, 70, 14, P.night ? ['#2f3568', '#3b4078'] : ['#a8bcd8', '#b8cae2'], -1); return k;
   }
-  function cart(k, x, z, ry) { const c = Math.cos(ry), s = Math.sin(ry), B = (w, h, d, a, y, b, col, o = {}) => k.box(w, h, d, x + a * c + b * s, y, z - a * s + b * c, col, { ry, ...o }); B(1.9, .85, .85, 0, 0, 0, '#a85a30'); B(2.1, .07, 1.05, 0, .85, 0, '#d98f55'); [-.95, .95].forEach(a => [-.4, .4].forEach(b => B(.06, 1.35, .06, a, .9, b, '#6b3a20'))); B(2.5, .12, 1.6, 0, 2.25, 0, '#d9432f'); B(2.1, .22, 1.2, 0, 2.37, 0, '#b8321f'); for (let i = 0; i < 4; i++) k.card(.52, .42, x + (-.8 + i * .53) * c + .82 * s, 1.83, z - (-.8 + i * .53) * s + .82 * c, (q, W, h) => { q.fillStyle = i % 2 ? '#fff3dc' : '#d9432f'; q.fillRect(0, 0, W, h); q.fillStyle = i % 2 ? '#d9432f' : '#fff'; q.font = `900 ${h * .8}px ${JP}`; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText('THUNDER NOODLES'[i], W / 2, h / 2); }, { ry, glow: 1, two: 1 }); B(1.1, .05, .5, -.2, .92, 0, '#2a2a34'); k.lantern(x - 1.15 * c + .7 * s, 1.75, z + 1.15 * s + .7 * c, .17); k.lantern(x + 1.15 * c + .7 * s, 1.75, z - 1.15 * s + .7 * c, .17); k.steam = [...(k.steam || []), [x, 1.0, z]]; [-.6, .1].forEach(a => { k.cyl(.17, .17, .05, x + a * c + .95 * s, .48, z - a * s + .95 * c, '#d9432f'); k.cyl(.03, .03, .48, x + a * c + .95 * s, 0, z - a * s + .95 * c, '#555'); }); }
+  function cart(k, x, z, ry) { const c = Math.cos(ry), s = Math.sin(ry), B = (w, h, d, a, y, b, col, o = {}) => k.box(w, h, d, x + a * c + b * s, y, z - a * s + b * c, col, { ry, ...o }); B(1.9, .85, .85, 0, 0, 0, '#a85a30'); B(2.1, .07, 1.05, 0, .85, 0, '#d98f55'); [-.95, .95].forEach(a => [-.4, .4].forEach(b => B(.06, 1.35, .06, a, .9, b, '#6b3a20'))); B(2.5, .12, 1.6, 0, 2.25, 0, '#d9432f'); B(2.1, .22, 1.2, 0, 2.37, 0, '#b8321f'); for (let i = 0; i < 4; i++) k.card(.52, .42, x + (-.8 + i * .53) * c + .82 * s, 1.83, z - (-.8 + i * .53) * s + .82 * c, (q, W, h) => { q.fillStyle = i % 2 ? '#fff3dc' : '#d9432f'; q.fillRect(0, 0, W, h); q.fillStyle = i % 2 ? '#d9432f' : '#fff'; q.font = `900 ${W * .56}px ${JP}`; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(['NO', 'OD', 'LE', 'S!'][i], W / 2, h / 2); }, { ry, glow: 1, two: 1 }); B(1.1, .05, .5, -.2, .92, 0, '#2a2a34'); k.lantern(x - 1.15 * c + .7 * s, 1.75, z + 1.15 * s + .7 * c, .17); k.lantern(x + 1.15 * c + .7 * s, 1.75, z - 1.15 * s + .7 * c, .17); k.steam = [...(k.steam || []), [x, 1.0, z]]; [-.6, .1].forEach(a => { k.cyl(.17, .17, .05, x + a * c + .95 * s, .48, z - a * s + .95 * c, '#d9432f'); k.cyl(.03, .03, .48, x + a * c + .95 * s, 0, z - a * s + .95 * c, '#555'); }); }
   const rail = (k, z, n = 16, c = '#8f95b8') => { k.box(n, .07, .07, 0, 1.05, z, c); k.box(n, .05, .05, 0, .55, z, c); for (let i = 0; i <= n; i++) k.box(.05, 1.05, .05, -n / 2 + i, 0, z, c); };
   const sofa = (k, x, z, ry, c, w = 2) => { const s = Math.sin(ry), q = Math.cos(ry), B = (W, h, d, a, y, b, col) => k.box(W, h, d, x + a * q + b * s, y, z - a * s + b * q, col, { ry }); B(w, .42, .8, 0, 0, 0, c); B(w, .5, .22, 0, .42, -.32, c); [-1, 1].forEach(e => B(.2, .62, .8, e * w / 2, 0, 0, c)); };
 
@@ -5650,7 +5650,7 @@ const ENV = (() => {
     konbini: () => { const k = new Kit(NIGHT); k.ground('#4d5272'); k.lines([[-5, .01, 1.5, 5, .01, 1.5], [-2, .01, -1, -2, .01, 1.5], [2, .01, -1, 2, .01, 1.5]]); k.box(11, 3.8, 6, 0, 0, -6.2, '#eef2f4'); k.box(11.3, .8, .3, 0, 3.0, -3.1, '#fdfdfd'); k.glowBox(11.3, .16, .06, 0, 3.55, -2.92, '#2fae62'); k.glowBox(11.3, .12, .06, 0, 3.36, -2.92, '#ff9a3c'); k.glowBox(11.3, .16, .06, 0, 3.1, -2.92, '#2f7fe0'); k.sign('Hi-Mart', 2.6, .72, 0, 3.05, -2.86, '#ffffff', '#1f9c52', { glow: 1 }); k.card(9.8, 2.7, 0, .1, -3.17, (c, W, H) => { c.fillStyle = '#fff9dc'; c.fillRect(0, 0, W, H); for (let s = 0; s < 4; s++) { const X = [.02, .2, .62, .81][s] * W; c.fillStyle = '#e8f2f4'; c.fillRect(X, H * .12, W * .16, H * .84); for (let r = 0; r < 5; r++) for (let j = 0; j < 9; j++) { c.fillStyle = ['#e2604a', '#ffd23f', '#5aa869', '#4f8fd6', '#ff9fc0', '#fff'][Math.floor(rnd(s * 9 + r * 5 + j * 3) * 6)]; c.fillRect(X + 5 + j * W * .017, H * (.16 + r * .16), W * .014, H * .1); } } c.fillStyle = '#d9f0f5'; c.fillRect(W * .39, H * .06, W * .2, H * .94); c.strokeStyle = '#8a98a8'; c.lineWidth = 5; for (const u of [.39, .49, .59]) { c.beginPath(); c.moveTo(W * u, 0); c.lineTo(W * u, H); c.stroke(); } }, { glow: 1, res: 90 }); k.card(9, 4, 0, .012, -1, (c, W, H) => { const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(255,240,180,.5)'); g.addColorStop(1, 'rgba(255,240,180,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H); }, { rx: -Math.PI / 2, alpha: 1, glow: 1, res: 30 }).position.y = .012; [[-4.2, '#d9432f'], [4.3, '#3a7fc4']].forEach(([x, c]) => { k.box(.95, 1.85, .75, x, 0, -2.5, c); k.glowBox(.75, .9, .02, x, .8, -2.11, '#eafcff'); }); [-1.4, 1.5].forEach(x => { k.cyl(.2, .17, .75, x * 1.6, 0, -2.6, '#7a8898'); }); k.skyline(-16, 14, 60, 14, ['#2f3568', '#3b4078']); k.skyline(24, 14, 60, 12, ['#2f3568', '#3b4078'], -1); [-6, 6].forEach(x => { k.cyl(.06, .08, 5, x, 0, 1, '#6d7294'); k.glowBox(.7, .1, .25, x * .95, 5, 1, '#fff3c4'); k.halo(x * .95, 5, 1, 2.4, '#ffe9a8'); }); return k; },
     bridge: () => { const k = new Kit({ ...NIGHT, moon: [.27, .24, 20] }); k.ground('#4b4a72'); k.box(60, .02, 22, 0, .01, -15, '#26356e', { flat: true }); const L = []; for (let i = 0; i < 70; i++) { const x = rnd(i) * 40 - 20, z = -5 - rnd(i * 3) * 18; L.push([x, .04, z, x + 1 + rnd(i * 5), .04, z]); k.glowBox(.05 + rnd(i) * .1, .01, .5 + rnd(i * 7), rnd(i * 9) * 36 - 18, .03, -6 - rnd(i * 3) * 17, rnd(i) > .4 ? '#ffcf7a' : '#8fc8ff'); } k.lines(L); k.box(60, .4, .5, 0, 0, -3.8, '#6a6a94'); rail(k, -3.6, 18); [-6.5, 6.5].forEach(x => [-7, 3].forEach(z => { k.box(1.1, 5.2, 1.1, x, 0, z, '#54587f'); k.box(1.5, .4, 1.5, x, 4.8, z, '#6a6e98'); })); k.box(40, 1, 5.4, 0, 5.2, -2, '#4a4e78'); for (let i = 0; i < 20; i++) { k.box(.12, 1.25, .12, -19 + i * 2, 4.9, .75, '#6a6e98', { rz: i % 2 ? .7 : -.7 }); } k.train = k.root.children.length; const tr = new Kit(NIGHT); for (let c = 0; c < 4; c++) { tr.box(7.6, 2.1, 2.2, c * 8, 0, 0, '#dfe8f0'); tr.box(7.62, .22, 2.24, c * 8, .45, 0, '#3fae6b'); for (let i = 0; i < 6; i++) tr.glowBox(.85, .75, 2.26, c * 8 - 3.1 + i * 1.24, 1.05, 0, '#ffeeb0'); } tr.finish(); tr.root.position.set(-60, 6.3, -2); k.root.add(tr.root); k.ticks.push(t => { tr.root.position.x = -70 + (t * 15) % 190; }); k.cyl(.06, .08, 3.5, -1.9, 0, -2.6, '#2d3054'); k.glowBox(.3, .34, .3, -1.9, 3.5, -2.6, '#fff0b8'); k.halo(-1.9, 3.7, -2.6, 3.6, '#ffdf9a', .75); k.skyline(-30, 22, 80, 16, ['#2b3166', '#363c74', '#242a5a']); k.box(40, 3.6, .5, 0, 0, 6, '#5a5c86'); for (let i = 0; i < 5; i++) k.card(2.4, 1.6, -5 + i * 2.6, .8, 5.7, (c, W, H) => { c.font = `900 ${H * .55}px ${JP}`; c.fillStyle = ['#ff6aa0', '#5fd8ff', '#ffd23f', '#a8ff7a', '#c79aff'][i]; c.translate(W / 2, H / 2); c.rotate(-.12 + i * .05); c.textAlign = 'center'; c.fillText(['夜', 'LOVE', '音', '猫', '夢'][i], 0, H * .15); }, { alpha: 1, ry: Math.PI }); return k; },
     room: () => { const k = new Kit(LATE); k.room(6.4, 2.8, 7, '#ead9b8', '#cfc07a', '#b0905f', { trim: '#8a6a44' }); const L = []; [[-3.2, -1.1], [-1.1, 1.1], [1.1, 3.2]].forEach(([a, b]) => { L.push([a, .006, -3.5, a, .006, 3.5]); }); [-1.75, 0, 1.75].forEach(z => L.push([-3.2, .006, z, 3.2, .006, z])); k.lines(L); k.window(2.5, 1.45, .3, .95, -3.42, viewCity(1), '#7a5836', 0, 4); [-3.05, 2.2].forEach((x, i) => { if (i) return; k.box(.4, 1.9, 1.6, -2.95, 0, -1.6, '#a87a48'); for (let r = 0; r < 4; r++) for (let j = 0; j < 9; j++) k.box(.24, .3 + rnd(r + j) * .08, .12, -2.84, .1 + r * .46, -2.25 + j * .15, ['#d9556b', '#4f8fd6', '#e8b23a', '#5aa869', '#f2ead8'][Math.floor(rnd(r * 7 + j * 3) * 5)], { ink: false }); }); k.card(1.7, 1.95, 3.13, .1, -1.2, (c, W, H) => { c.fillStyle = '#fbf3dd'; c.fillRect(0, 0, W, H); c.strokeStyle = '#8a6a44'; c.lineWidth = 7; for (let i = 0; i <= 4; i++) { c.beginPath(); c.moveTo(i * W / 4, 0); c.lineTo(i * W / 4, H); c.stroke(); } for (let i = 0; i <= 6; i++) { c.beginPath(); c.moveTo(0, i * H / 6); c.lineTo(W, i * H / 6); c.stroke(); } }, { ry: -Math.PI / 2, glow: 1 }); k.cyl(.62, .62, .06, -1.25, .32, -2.1, '#8a5a34', { n: 26 }); k.cyl(.72, .8, .26, -1.25, .04, -2.1, '#d9556b', { n: 26, ink: false }); [[-1.4, .43], [-1.2, .43], [-1.3, .52]].forEach(([x, y], i) => k.ball(.065, x, y, -2.05 + i * .02, '#ff9a2e')); k.box(1.5, .16, 2, 2.1, 0, 1.6, '#f4f0ea'); k.box(1.52, .14, 1.3, 2.1, .16, 1.9, '#5f86c4'); k.cyl(.005, .005, .5, 0, 2.3, -.8, '#444'); k.lamp(new THREE.CylinderGeometry(.18, .32, .18, 18), '#fff0c4', k.M(0, 2.22, -.8)); k.halo(0, 2.15, -.8, 2.2, '#ffdf9a', .5); k.box(1.3, 2, .08, -1.5, 0, 3.42, '#8a5a34'); k.cyl(.16, .13, .3, 2.6, 0, -3, '#b8653f'); k.ball(.3, 2.6, .6, -3, '#4f9a5a'); return k; },
-    sento: () => { const k = new Kit({ ...ROOM, night: 1, key: ['#fff0d8', 2.6], bloom: .34 }); k.room(9, 3.4, 8, '#f0ddb6', '#b8834c', '#8a5a34', { board: .45, trim: '#6b4226' }); for (let i = 0; i < 5; i++) k.box(.22, .22, 8, -4 + i * 2, 3.1, 0, '#6b4226'); [[-2.7, '#2747a0', 'MEN'], [2.7, '#c0342b', 'WOMEN']].forEach(([x, c, t]) => { k.box(2.2, 2.5, .2, x, 0, -3.95, '#4a2c1a'); k.box(1.9, 2.3, .06, x, 0, -3.84, '#2a180f'); for (let i = 0; i < 4; i++) k.card(.47, 1.15, x - .72 + i * .48, 1.15, -3.76, (q, W, H) => { q.fillStyle = c; q.fillRect(0, 0, W, H); q.fillStyle = 'rgba(0,0,0,.12)'; q.fillRect(0, 0, W * .15, H); }, { raw: 1 }); k.card(.95, .95, x, 1.3, -3.73, (q, W) => { q.font = `900 ${W * .9}px ${JP}`; q.fillStyle = '#fff'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(t, W / 2, W / 2); }, { alpha: 1, glow: 1 }); }); k.card(2.5, 1.25, 0, 1.75, -3.93, (c, W, H) => { c.fillStyle = '#fff8e6'; c.fillRect(0, 0, W, H); c.strokeStyle = '#7a4f2e'; c.lineWidth = 12; c.strokeRect(6, 6, W - 12, H - 12); c.textAlign = 'center'; c.fillStyle = '#c0392b'; c.font = `900 ${H * .27}px ${JP}`; c.fillText('SUNNY BATH', W / 2, H * .36); c.fillStyle = '#4a2f1c'; c.font = `700 ${H * .13}px ${JP}`; c.fillText('RM 15 ・ TATTOOS OK', W / 2, H * .6); c.fillText('No running. No drama.', W / 2, H * .8); }); k.box(2.9, 1.0, .8, 0, 0, -3.1, '#9a6438'); k.box(3.1, .08, 1, 0, 1, -3.1, '#c08850'); k.box(.75, .5, .3, -.95, 1.08, -3.1, '#dff2f8'); for (let i = 0; i < 4; i++) k.cyl(.045, .05, .24, -1.2 + i * .16, 1.12, -2.92, ['#fff', '#d9a066', '#ffb8cc', '#fff3a8'][i], { n: 10 }); k.ball(.1, .9, 1.18, -2.95, '#ffcf3f'); k.box(1.1, 1.9, .7, 4, 0, -1.6, '#4aa3c4'); k.glowBox(.02, 1.3, .5, 3.44, .35, -1.6, '#eafcff'); [-3.8, 3.9].forEach(x => k.box(.7, .42, 2.2, x, 0, 1.3, '#a8713f')); [-2, 2].forEach(x => { k.lamp(new THREE.SphereGeometry(.2, 14, 10), '#fff3cc', k.M(x, 2.75, -1.5)); k.halo(x, 2.75, -1.5, 1.8, '#ffe0a0', .45); }); for (let i = 0; i < 24; i++) k.box(.3, .3, .32, -3.4 + (i % 8) * .33, .2 + Math.floor(i / 8) * .34, 3.75, '#c99a64'); return k; },
+    sento: () => { const k = new Kit({ ...ROOM, night: 1, key: ['#fff0d8', 2.6], bloom: .34 }); k.room(9, 3.4, 8, '#f0ddb6', '#b8834c', '#8a5a34', { board: .45, trim: '#6b4226' }); for (let i = 0; i < 5; i++) k.box(.22, .22, 8, -4 + i * 2, 3.1, 0, '#6b4226'); [[-2.7, '#2747a0', 'MEN'], [2.7, '#c0342b', 'WOMEN']].forEach(([x, c, t]) => { k.box(2.2, 2.5, .2, x, 0, -3.95, '#4a2c1a'); k.box(1.9, 2.3, .06, x, 0, -3.84, '#2a180f'); for (let i = 0; i < 4; i++) k.card(.47, 1.15, x - .72 + i * .48, 1.15, -3.76, (q, W, H) => { q.fillStyle = c; q.fillRect(0, 0, W, H); q.fillStyle = 'rgba(0,0,0,.12)'; q.fillRect(0, 0, W * .15, H); }, { raw: 1 }); k.card(1.7, .95, x, 1.3, -3.73, (q, W, H) => { q.font = `900 ${W * .25}px ${JP}`; q.fillStyle = '#fff'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(t, W / 2, H / 2); }, { alpha: 1, glow: 1 }); }); k.card(2.5, 1.25, 0, 1.75, -3.93, (c, W, H) => { c.fillStyle = '#fff8e6'; c.fillRect(0, 0, W, H); c.strokeStyle = '#7a4f2e'; c.lineWidth = 12; c.strokeRect(6, 6, W - 12, H - 12); c.textAlign = 'center'; c.fillStyle = '#c0392b'; c.font = `900 ${H * .27}px ${JP}`; c.fillText('SUNNY BATH', W / 2, H * .36); c.fillStyle = '#4a2f1c'; c.font = `700 ${H * .13}px ${JP}`; c.fillText('520 YEN ・ TATTOOS OK', W / 2, H * .6); c.fillText('No running. No drama.', W / 2, H * .8); }); k.box(2.9, 1.0, .8, 0, 0, -3.1, '#9a6438'); k.box(3.1, .08, 1, 0, 1, -3.1, '#c08850'); k.box(.75, .5, .3, -.95, 1.08, -3.1, '#dff2f8'); for (let i = 0; i < 4; i++) k.cyl(.045, .05, .24, -1.2 + i * .16, 1.12, -2.92, ['#fff', '#d9a066', '#ffb8cc', '#fff3a8'][i], { n: 10 }); k.ball(.1, .9, 1.18, -2.95, '#ffcf3f'); k.box(1.1, 1.9, .7, 4, 0, -1.6, '#4aa3c4'); k.glowBox(.02, 1.3, .5, 3.44, .35, -1.6, '#eafcff'); [-3.8, 3.9].forEach(x => k.box(.7, .42, 2.2, x, 0, 1.3, '#a8713f')); [-2, 2].forEach(x => { k.lamp(new THREE.SphereGeometry(.2, 14, 10), '#fff3cc', k.M(x, 2.75, -1.5)); k.halo(x, 2.75, -1.5, 1.8, '#ffe0a0', .45); }); for (let i = 0; i < 24; i++) k.box(.3, .3, .32, -3.4 + (i % 8) * .33, .2 + Math.floor(i / 8) * .34, 3.75, '#c99a64'); return k; },
     bath: () => { const k = new Kit({ ...ROOM, lit: '#fbffff', shade: '#a0c0d8', key: ['#fff6ec', 2.6], amb: ['#c8ecff', .6], bloom: .5 }); k.room(9, 4.4, 9, '#dbeef2', '#9fc4cc', '#f4f8f8'); k.card(8.9, 2.9, 0, 1.45, -4.42, (c, W, H) => { const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#3f9fe6'); g.addColorStop(1, '#dff4fd'); c.fillStyle = g; c.fillRect(0, 0, W, H); c.fillStyle = '#ff6b4a'; c.beginPath(); c.arc(W * .8, H * .24, H * .1, 0, 7); c.fill(); c.fillStyle = '#4477c0'; c.beginPath(); c.moveTo(W * .1, H); c.quadraticCurveTo(W * .36, H * .6, W * .45, H * .16); c.lineTo(W * .55, H * .16); c.quadraticCurveTo(W * .64, H * .6, W * .9, H); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.moveTo(W * .45, H * .16); c.lineTo(W * .55, H * .16); c.lineTo(W * .605, H * .46); c.lineTo(W * .57, H * .37); c.lineTo(W * .54, H * .5); c.lineTo(W * .505, H * .36); c.lineTo(W * .47, H * .52); c.lineTo(W * .44, H * .38); c.lineTo(W * .4, H * .46); c.fill(); for (let i = 0; i < 26; i++) { c.beginPath(); c.arc(W * rnd(i), H * (.2 + rnd(i * 3) * .3), H * .03 + rnd(i * 5) * H * .05, 0, 7); c.fill(); } c.fillStyle = '#3f8f5c'; for (let i = 0; i < 24; i++) { c.beginPath(); c.arc(W * i / 23, H * 1.02, H * (.09 + rnd(i) * .09), 0, 7); c.fill(); } }, { raw: 1, res: 90 }); k.box(7.6, .5, .3, 0, 0, -1.4, '#bfe0e6'); k.box(7.8, .4, 2.9, 0, 0, -2.95, '#4fc0cc', { flat: true }); const L = []; for (let i = 0; i < 30; i++) L.push([rnd(i) * 7 - 3.5, .405, -1.7 - rnd(i * 3) * 2.5, rnd(i) * 7 - 3.1, .405, -1.7 - rnd(i * 3) * 2.5]); k.lines(L); k.box(.2, 3.2, 5, 4.2, 0, -2, '#c9a068'); for (let i = 0; i < 10; i++) k.box(.24, 3.2, .04, 4.18, 0, -4.4 + i * .5, '#a87c48', { ink: false }); [-1, 1].forEach(s => k.box(.06, 3.4, .06, 3.75, 0, -1.5 + s * .22, '#8a5a30', { rz: -.12 })); for (let i = 0; i < 8; i++) k.box(.05, .05, .44, 3.95 - i * .045, .35 + i * .4, -1.5, '#8a5a30', { ink: false }); [-3, -2.3].forEach((x, i) => k.cyl(.16, .13, .2, x, 0, .2, '#ffd86b')); k.steam = [[-2, .5, -2.5], [0, .5, -3], [2, .5, -2.4], [-1, .5, -1.8], [1.4, .5, -3.4]]; return k; },
     workshop: () => { const k = new Kit({ ...ROOM, lit: '#eef6ff', shade: '#8a92b4', key: ['#fff4e4', 2.6], bloom: .3 }); k.room(8, 3.4, 8, '#5f7690', '#8f9aa8', '#46586e', { board: 1 }); k.window(2.2, 1.3, 2.3, 1.3, -3.92, viewCity(0), '#33424f', 0, 3); k.box(3, 1.7, .08, -1.6, 1.0, -3.9, '#48607a'); for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) k.box(.07, .2 + rnd(i + j) * .14, .05, -2.85 + i * .5, 1.12 + j * .4, -3.83, ['#e8b23a', '#d9556b', '#dfe4ea', '#5fb0d6'][(i + j) % 4], { ink: false }); k.box(3.2, .09, .95, -1, .85, -3.1, '#d3a468'); [-2.4, .4].forEach(x => k.box(.1, .85, .8, x, 0, -3.1, '#8a6a40')); // Mochi
       k.box(.62, .5, .5, 1.9, .55, -2.6, '#f7f8fa'); k.box(.5, .42, .44, 1.9, .12, -2.6, '#e8604a'); k.box(.44, .2, .03, 1.9, .72, -2.34, '#1f2536'); k.glowBox(.07, .09, .02, 1.8, .78, -2.32, '#7dffd0'); k.glowBox(.07, .09, .02, 2.0, .78, -2.32, '#7dffd0'); k.cyl(.012, .012, .18, 1.9, 1.05, -2.6, '#aab'); k.ball(.045, 1.9, 1.26, -2.6, '#e8604a'); [-.4, .4].forEach(x => k.box(.1, .42, .1, 1.9 + x, .4, -2.55, '#aeb6c2')); k.box(.5, .32, .05, -1.7, .94, -3.15, '#22283a'); k.glowBox(.44, .26, .02, -1.7, .97, -3.11, '#7fd0f2'); [-3.4].forEach(x => { for (let r = 0; r < 4; r++) { k.box(.8, .05, 1.8, x, .5 + r * .6, -.6, '#3a4a5c'); for (let j = 0; j < 3; j++) k.box(.5, .35, .42, x, .55 + r * .6, -1.2 + j * .58, ['#e2604a', '#23a4a4', '#e8b23a', '#8fa3b5'][(r + j) % 4]); } }); for (let i = 0; i < 3; i++) k.glowBox(1.6, .06, .16, -2 + i * 2, 3.3, -1, '#f4fbff'); return k; },
@@ -5662,7 +5662,7 @@ const ENV = (() => {
     station: () => { const k = new Kit({ ...NIGHT, bloom: .55 }); k.box(40, .1, 7, 0, -.1, 1, '#a4a8bc', { flat: true }); k.box(40, .012, .42, 0, 0, -1.7, '#f5cb3f', { flat: true }); k.box(40, 1, 6, 0, -1.6, -5, '#4a4e68'); const L = []; for (let i = 0; i < 28; i++) L.push([-20 + i * 1.5, .004, 4.4, -20 + i * 1.5, .004, -2.4]); k.lines(L); k.box(40, .16, 6, 0, 3.6, 1, '#5a607c'); for (let i = 0; i < 7; i++) { k.cyl(.09, .09, 3.6, -12 + i * 4, 0, 1.6, '#7a82a4'); k.glowBox(1.7, .07, .2, -12 + i * 4 + 2, 3.5, -.3, '#fffbe0'); k.halo(-12 + i * 4 + 2, 3.45, -.3, 2.2, '#fff3c4', .35); } const tr = new Kit(NIGHT); for (let c = -2; c < 3; c++) { tr.box(7.8, 2.6, 2.6, c * 8, 0, 0, '#e4ebf2'); tr.box(7.82, .26, 2.64, c * 8, .75, 0, '#2fae62'); for (let i = 0; i < 4; i++) { tr.glowBox(1.1, .85, 2.66, c * 8 - 2.9 + i * 1.94, 1.25, 0, '#fff0b8'); } [-1.95, 0, 1.95].forEach(x => tr.box(.75, 2.1, 2.67, c * 8 + x, .1, 0, '#c3cedb')); } tr.finish(); tr.root.position.set(0, -.25, -3.9); k.root.add(tr.root); k.sign('SUNNY STREET', 2.5, .55, 0, 2.55, -.9, '#ffffff', '#1c1c26', { glow: 1, two: 1 }); k.box(2.5, .1, .06, 0, 2.52, -.9, '#2fae62'); k.box(40, 3.6, .2, 0, 0, 4.4, '#8f96b4'); for (let i = 0; i < 6; i++) k.card(1.3, 1.7, -8 + i * 3.2, 1, 4.27, (c, W, H) => { c.fillStyle = ['#ff7a9c', '#5fc4f0', '#ffd23f', '#a88aff', '#7fdc9a', '#ff9a4a'][i]; c.fillRect(0, 0, W, H); c.fillStyle = '#fff'; c.font = `900 ${W * .3}px ${JP}`; c.textAlign = 'center'; c.fillText(['夏祭り', '温泉', '花火', '映画', '旅', '恋'][i], W / 2, H * .55); }, { ry: Math.PI }); [-2.6, 2.6].forEach(x => k.box(1.6, .42, .5, x, 0, 3.6, '#4f7fc4')); k.skyline(-18, 18, 70, 15, ['#2b3166', '#363c74']); return k; },
     shrine: () => { const k = new Kit({ ...DUSK, sky: ['#6a6ac0', '#f08a7a', '#ffc07a', '#ffe3a8'], key: ['#ffe2bc', 2.7] }); k.ground('#a8947a'); k.box(3, .05, 40, 0, 0, 0, '#d3c3a8', { flat: true }); const L = []; for (let i = 0; i < 24; i++) L.push([-1.5, .056, 10 - i * 1.1, 1.5, .056, 10 - i * 1.1]); k.lines(L); const torii = (z, s) => { [-1, 1].forEach(q => k.cyl(.15 * s, .18 * s, 4.1 * s, q * 1.9 * s, 0, z, '#d9402c')); k.box(4.8 * s, .26 * s, .28 * s, 0, 3.3 * s, z, '#d9402c'); k.box(5.8 * s, .3 * s, .34 * s, 0, 4.05 * s, z, '#d9402c'); k.box(6.2 * s, .16 * s, .42 * s, 0, 4.35 * s, z, '#2a2434'); k.sign('日', .5 * s, .6 * s, 0, 3.5 * s, z + .17 * s, '#2a2434', '#ffd978'); }; torii(-3.2, 1); torii(-8, 1.05); k.box(7, .6, 5, 0, 0, -15, '#8f8478'); k.box(5.4, 2.8, 3.6, 0, .6, -15, '#8a3f2c'); k.box(1.6, 2.1, .1, 0, .6, -13.15, '#2a1612'); k.add(new THREE.CylinderGeometry(.6, 5.4, 2.4, 4), '#42566e', k.M(0, 4.6, -15, Math.PI / 4, 0, 0, 1.1, 1, .85)); k.cyl(.09, .09, 2.6, 0, 2.7, -13.1, '#f2e3bd', { rz: Math.PI / 2 }); for (let i = 0; i < 3; i++) k.box(.16, .36, .02, -.6 + i * .6, 2.32, -13.0, '#fff'); [-1, 1].forEach(s => [-1.6, -6].forEach(z => { k.box(.4, .9, .4, s * 2.2, 0, z, '#9a938c'); k.glowBox(.38, .32, .38, s * 2.2, .9, z, '#ffd98a'); k.add(new THREE.ConeGeometry(.46, .3, 4), '#7d766e', k.M(s * 2.2, 1.37, z, .785)); })); [[-4.6, -3], [4.8, -4.5], [-5.4, -9], [5.6, -10.5], [-4.4, 3.5], [4.8, 4.5], [-8, -14], [8.4, -15], [-8, -1], [8.5, 0]].forEach(([x, z], i) => k.tree(x, z, 1.7 + (i % 3) * .25, i % 2 ? '#ff9a3c' : '#ff6a45', i % 2 ? '#c4491f' : '#9c2430')); k.petals = '#f0702e'; return k; },
     river: () => { const k = new Kit({ ...NIGHT, sky: ['#05071f', '#141a4e', '#3a2f78', '#6a4488'], bloom: .75, clouds: 4 }); k.ground('#33503f'); k.box(80, .02, 30, 0, .02, -20, '#1c2660', { flat: true }); for (let i = 0; i < 130; i++) k.glowBox(.05 + rnd(i) * .1, .01, .6 + rnd(i * 7) * 1.2, rnd(i * 9) * 50 - 25, .05, -7 - rnd(i * 3) * 24, ['#ff7ab0', '#ffd23f', '#6fdcff', '#ffb36b'][i % 4]); rail(k, -4.6, 26, '#5a6290'); k.skyline(-37, 24, 90, 13, ['#20265a', '#2a3068', '#1a2050']); [[-1, 0], [1, 0]].forEach(([s]) => { for (let i = 0; i < 4; i++) k.lantern(s * 3.2, 2.6, 2 - i * 3.4, .17); }); for (let i = 0; i < 42; i++) { const x = (i % 2 ? 1 : -1) * (1.7 + rnd(i) * 7); k.person(x, -3.8 + rnd(i * 3) * 1.4, i, Math.PI); } for (let i = 0; i < 16; i++) k.person((i % 2 ? 1 : -1) * (2 + rnd(i * 5) * 6), 4 + rnd(i * 7) * 3, i + 60, Math.PI); k.skyline(24, 14, 70, 10, ['#20265a', '#2a3068'], -1); k.fireworks = 1; return k; },
-    club: () => { const k = new Kit({ ...NEON, lit: '#ffc4a8', shade: '#7a3458', key: ['#ffe0c0', 2.5], amb: ['#e08ab8', .6], bloom: .7 }); k.room(9, 4, 8, '#5a1a3c', '#3a1230', '#2a0a20', { board: 1 }); for (let i = 0; i < 14; i++) k.box(.34, 4, .12, -4.4 + i * .68, 0, -3.9, i % 2 ? '#8c2456' : '#741c48', { ink: false }); k.card(3.4, .9, 0, 2.5, -3.78, (c, W, H) => { c.font = `italic 900 ${H * .7}px Georgia,serif`; c.textAlign = 'center'; c.shadowColor = '#ff9a3c'; c.shadowBlur = 20; c.fillStyle = '#ffe39a'; for (let i = 0; i < 3; i++) c.fillText('Versailles', W / 2, H * .7); }, { alpha: 1, glow: 1 }); [[-3.2, -2.6, .5], [3.2, -2.6, -.5]].forEach(([x, z, r]) => sofa(k, x, z, r, '#c02a58', 2.2)); k.cyl(.55, .55, .05, 0, .55, -2.6, '#f7ecd4'); k.cyl(.06, .2, .55, 0, 0, -2.6, '#d9b45a'); for (let r = 0; r < 4; r++) for (let i = 0; i < 4 - r; i++) for (let j = 0; j < 4 - r; j++) k.lamp(new THREE.CylinderGeometry(.055, .02, .11, 8), '#ffeeb4', k.M((i - (3 - r) / 2) * .13, .68 + r * .135, -2.6 + (j - (3 - r) / 2) * .13)); k.halo(0, 1, -2.6, 2, '#ffe09a', .5); for (let r = 0; r < 3; r++) for (let i = 0; i < 12 - r * 2; i++) { const a = i / (12 - r * 2) * 6.28; k.lamp(new THREE.OctahedronGeometry(.055), '#fff3cc', k.M(Math.cos(a) * (.7 - r * .18), 3.2 - r * .17, -1.2 + Math.sin(a) * (.7 - r * .18), 0, 0, 0, .7, 1.4, .7)); } k.halo(0, 3.1, -1.2, 3.4, '#ffdf9a', .6); [-4.2, 4.2].forEach(x => [-1, 1.6].forEach(z => { k.lamp(new THREE.SphereGeometry(.12, 10, 8), '#ffd98a', k.M(x, 2.3, z)); k.halo(x * .97, 2.3, z, 1.5, '#ffb86b', .4); })); return k; },
+    club: () => { const k = new Kit({ ...NEON, lit: '#ffc4a8', shade: '#7a3458', key: ['#ffe0c0', 2.5], amb: ['#e08ab8', .6], bloom: .7 }); k.room(9, 4, 8, '#5a1a3c', '#3a1230', '#2a0a20', { board: 1 }); for (let i = 0; i < 14; i++) k.box(.34, 4, .12, -4.4 + i * .68, 0, -3.9, i % 2 ? '#8c2456' : '#741c48', { ink: false }); k.card(3.4, .9, 0, 2.5, -3.78, (c, W, H) => { c.font = `italic 900 ${H * .7}px Georgia,serif`; c.textAlign = 'center'; c.shadowColor = '#ff9a3c'; c.shadowBlur = 20; c.fillStyle = '#ffe39a'; for (let i = 0; i < 3; i++) c.fillText('Diamond', W / 2, H * .7); }, { alpha: 1, glow: 1 }); [[-3.2, -2.6, .5], [3.2, -2.6, -.5]].forEach(([x, z, r]) => sofa(k, x, z, r, '#c02a58', 2.2)); k.cyl(.55, .55, .05, 0, .55, -2.6, '#f7ecd4'); k.cyl(.06, .2, .55, 0, 0, -2.6, '#d9b45a'); for (let r = 0; r < 4; r++) for (let i = 0; i < 4 - r; i++) for (let j = 0; j < 4 - r; j++) k.lamp(new THREE.CylinderGeometry(.055, .02, .11, 8), '#ffeeb4', k.M((i - (3 - r) / 2) * .13, .68 + r * .135, -2.6 + (j - (3 - r) / 2) * .13)); k.halo(0, 1, -2.6, 2, '#ffe09a', .5); for (let r = 0; r < 3; r++) for (let i = 0; i < 12 - r * 2; i++) { const a = i / (12 - r * 2) * 6.28; k.lamp(new THREE.OctahedronGeometry(.055), '#fff3cc', k.M(Math.cos(a) * (.7 - r * .18), 3.2 - r * .17, -1.2 + Math.sin(a) * (.7 - r * .18), 0, 0, 0, .7, 1.4, .7)); } k.halo(0, 3.1, -1.2, 3.4, '#ffdf9a', .6); [-4.2, 4.2].forEach(x => [-1, 1.6].forEach(z => { k.lamp(new THREE.SphereGeometry(.12, 10, 8), '#ffd98a', k.M(x, 2.3, z)); k.halo(x * .97, 2.3, z, 1.5, '#ffb86b', .4); })); return k; },
     desk: () => { const k = new Kit({ ...LATE }); k.room(6.4, 2.9, 6.4, '#d8c59c', '#a8774a', '#c4b08a', { board: .5 }); for (let i = 0; i < 20; i++) k.card(.42, .58, -2.5 + (i % 7) * .78 + rnd(i) * .1, .85 + Math.floor(i / 7) * .66, -3.12 + rnd(i) * .01, (c, W, H) => { c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.strokeStyle = '#333'; c.lineWidth = 2; c.strokeRect(3, 3, W - 6, H * .4); c.strokeRect(3, H * .44, W * .5, H * .52); c.strokeRect(W * .56, H * .44, W * .4, H * .52); c.fillStyle = '#555'; c.beginPath(); c.arc(W * .3, H * .24, W * .14, 0, 7); c.arc(W * .74, H * .66, W * .11, 0, 7); c.fill(); }, { raw: 1 }); k.box(2.6, .08, 1, 0, .78, -2.4, '#b07a48'); [-1.2, 1.2].forEach(x => k.box(.1, .78, .9, x, 0, -2.4, '#7a5230')); k.box(.62, .01, .46, 0, .865, -2.35, '#fff'); k.cyl(.06, .05, .16, .75, .86, -2.6, '#3b82a0'); for (let i = 0; i < 5; i++) k.cyl(.008, .008, .2, .72 + i * .015, .98, -2.6, ['#d9556b', '#333', '#e8b23a', '#4f8fd6', '#5aa869'][i], { rz: (i - 2) * .12, n: 5, ink: false }); for (let i = 0; i < 6; i++) k.cyl(.08, .065, .12, -.85 + (i % 2) * .05, .86 + i * .1, -2.6, '#f6f0e4', { n: 12 }); k.cyl(.012, .012, .5, -.45, .86, -2.7, '#555'); k.lamp(new THREE.ConeGeometry(.13, .16, 14), '#fff0b0', k.M(-.35, 1.34, -2.6, 0, .4)); k.halo(-.32, 1.25, -2.5, 1.9, '#ffe09a', .6); k.window(1.4, 1.2, -3.12, 1.1, -.5, viewCity(1), '#7a5836', Math.PI / 2, 2); for (let i = 0; i < 9; i++) k.box(.5, .06 + rnd(i) * .05, .38, 2.7, i * .09, -2.5, ['#e8604a', '#4f8fd6', '#ffd23f', '#fff'][i % 4], { ry: rnd(i) * .4 }); sofa(k, 2.6, 1, -Math.PI / 2, '#5f7f9c', 1.8); return k; },
     crossing: () => { const k = new Kit({ ...NEON, sky: ['#090a2c', '#241f5c', '#6a3f86', '#b8649c'], bloom: .85, lit: '#d0b8f0', shade: '#5a4a90', key: ['#ffe4e8', 2.5] }); k.ground('#6d7096', null, 80, 80); for (let i = 0; i < 9; i++) k.box(.7, .02, 9, -5.6 + i * 1.4, .01, 0, '#eef0fa', { flat: true, ink: false, ry: 0 }); for (let i = 0; i < 9; i++) k.box(9, .02, .7, 0, .008, -12 - i * 1.3, '#d8dcee', { flat: true, ink: false }); [[-10, -13, 6, 15], [-4.5, -20, 5, 19], [4.5, -20, 5, 17], [10, -13, 6, 18], [-15, -6, 6, 13], [15, -6, 6, 14]].forEach(([x, z, w, h]) => k.building(x, z, w, h, 5, '#5a4f8c')); [[-10, 5, -10.4, 5, 3.4, '#ff4f8b', '#fff', 'FALL IN LOVE'], [-4.5, 9, -17.4, 4, 3, '#29b8ff', '#fff', 'KARAOKE'], [4.5, 8, -17.4, 4, 3.4, '#ffd23f', '#a8324a', 'SHIBUYA'], [10, 6, -10.4, 5, 4, '#7a4bff', '#fff', "X'MAS"], [-10, 10, -10.4, 5, 2, '#2fd48a', '#0c2a1c', 'SING!'], [10, 12, -10.4, 5, 2.2, '#ff8a3c', '#fff', 'RAMEN']].forEach(([x, y, z, w, h, a, b, t]) => { k.sign(t, w, h, x, y, z, a, b, { glow: 1, res: 60 }); k.halo(x, y + h / 2, z + .6, w * 1.7, a, .3); }); k.cyl(.2, .26, 1, 0, 0, -8, '#6b4630'); for (let i = 0; i < 5; i++) k.add(new THREE.ConeGeometry(2.2 - i * .4, 1.9, 14), i % 2 ? '#2f8f62' : '#277a54', k.M(0, 1.7 + i * 1.1, -8), { ink: false }); for (let i = 0; i < 90; i++) { const u = i / 90, a = i * 2.4, r = (1 - u) * 2.15 + .1; k.lamp(new THREE.SphereGeometry(.075, 6, 5), ['#ffd23f', '#ff5d93', '#7fe6ff', '#fff'][i % 4], k.M(Math.cos(a) * r, .95 + u * 6, -8 + Math.sin(a) * r)); } k.lamp(new THREE.OctahedronGeometry(.42), '#ffe68a', k.M(0, 7.5, -8)); k.halo(0, 7.5, -8, 4, '#ffe68a', .8); k.halo(0, 3.5, -7, 8, '#ffd98a', .3); for (let i = 0; i < 46; i++) { const s = i % 2 ? 1 : -1; k.person(s * (2.2 + rnd(i) * 6), -7 + rnd(i * 3) * 6, i, rnd(i) * 6); } for (let i = 0; i < 26; i++) k.person((i % 2 ? 1 : -1) * (2.2 + rnd(i * 5) * 5), 3.5 + rnd(i * 7) * 5, i + 70, rnd(i) * 6); k.skyline(24, 14, 70, 16, ['#4a4484', '#5a5294'], -1); k.snow = 1; return k; },
     illum: () => { const k = new Kit({ ...NIGHT, bloom: .85, key: ['#ffe6c4', 2.4] }); k.box(12, .3, 10, 0, -.3, 0, '#6a6c94', { flat: true }); rail(k, -3.4, 12, '#9aa0c8'); k.box(1.2, 1, .8, 3.6, 0, -1.6, '#7a7ea8'); k.cyl(.5, .5, .9, 4.2, 0, .8, '#8f94bc'); k.box(12, 3, .3, 0, 0, 4.9, '#5c608c'); k.box(1, 2.1, .1, -1.5, 0, 4.7, '#8a4a44'); for (let i = 0; i < 26; i++) k.lamp(new THREE.SphereGeometry(.045, 6, 5), ['#ffe9a8', '#ff9ac0', '#8fe0ff'][i % 3], k.M(-6 + i * .48, 1.16 + Math.sin(i * .8) * .09, -3.36)); k.root.add((() => { const q = new Kit({ ...NIGHT }); q.skyline(-14, 20, 60, 13, ['#2b3166', '#363c74', '#242a5a']); q.skyline(-26, 20, 90, 20, ['#23295c', '#2c3268']); q.add(new THREE.ConeGeometry(2.2, 20, 4), '#ff6a45', q.M(3.4, 10, -20, .785)); for (let i = 0; i < 5; i++) q.glowBox(3 - i * .5, .3, .2, 3.4, 3 + i * 3.2, -18.4, '#fff0c8'); q.lamp(new THREE.SphereGeometry(.3, 8, 6), '#fff', q.M(3.4, 20, -20)); q.finish(); q.root.position.y = -9; return q.root; })()); k.halo(3.4, 3, -18, 16, '#ff9a5a', .35); k.snow = 1; return k; },
@@ -6075,6 +6075,7 @@ const STAGE = (() => {
   const fit = (h, w, fov) => { const t = Math.tan(fov * Math.PI / 360); return Math.max(h / 2 / t, w / 2 / t / (W / H)); };
   function setShot(name, a, o = {}) {
     if (!kit) return; if (name === 'side' && a && a.id === 'genzo') name = 'mid'; const tall = W < H, n = cast.length; if (noHero && (name === 'hero' || name === 'ots' || name === 'meet')) { name = 'two'; a = cast[0]; } if (name === 'meet' && tall) name = 'ots'; if (!cast.length && ['two', 'ots', 'mid', 'side', 'close'].includes(name)) name = 'solo'; const f = V(0, 0, 1), s = V(1, 0, 0), side = o.side ?? (Math.random() < .5 ? -1 : 1); a = a || cast[0] || hero; f.applyQuaternion(a.root.quaternion); s.applyQuaternion(a.root.quaternion); const hd = a.headPos(V(0, 0, 0), .05), kid = a.id === 'riku' || a.id === 'kota';
+    if (name === 'crane' && ['bridge', 'station', 'illum'].includes(kit.id)) name = 'solo'; // a wall or roof is in the way up there
     if (a.rad && !['solo', 'crane', 'high'].includes(name)) name = 'rad';
     const S = { name, t: 0, len: o.len || 7, fov: 30, from: V(0, 0, 0), look: V(0, 0, 0), push: 0, pan: 0, dof: 0, roll: 0, back: o.back || '' }; const dn = tall ? .16 : .06; // room for the text box
     const big = a.id === 'daigo' ? 1.25 : 1;
@@ -6187,8 +6188,8 @@ const STAGE = (() => {
 </script>
 <script>// Who's who. Ages are during the main story.
 const CASTINFO = {
-  kaede: { name: 'Kaede', color: '#6f8f3a', age: 21, job: 'Plays violin. Very, very shy. Very fierce by text.' },
-  safiya: { name: 'Safiya', color: '#e2604a', age: 22, job: 'Builds robots. From Penang. Hates losing.' },
+  kaede: { name: 'Kaede', color: '#6f8f3a', age: 21, job: 'Plays violin. Very, very shy. Very scary by text.' },
+  safiya: { name: 'Safiya', color: '#e2604a', age: 22, job: 'Builds robots. From Malaysia. Hates losing.' },
   imani: { name: 'Imani', color: '#c9762b', age: 25, job: 'Tattoo artist from London. Brave, and always teasing you.' },
   natsumi: { name: 'Natsumi', color: '#d99a00', age: 22, job: 'Dancer. Deaf. Notices everything. Loves pranks.', signs: true },
   tetsu: { name: 'Tetsu', color: '#7a45b8', age: 20, job: 'Your best friend. Sells fried noodles. Cries easily.' },
@@ -6232,13 +6233,13 @@ const TEASE = {
 
 STORY.c1 = [
   { title: 1, sub: 'The Last Button', era: 'school', bg: 'gate', look: 'school' },
-  `Tokyo, Japan. Your last day of high school. Same feeling as the last day after SPM.`, `You're from Penang. Your family moved to Tokyo for your dad's work when you were seven.`, `Last month your parents moved back to Malaysia. You stayed. Now you're on your own.`,
+  `Tokyo, Japan. Today is your last day of high school.`, `Last month your parents moved to another city for work. You stayed here. Now you're on your own.`,
   `Japan has a funny custom. On the last day of school, if a girl likes you, she asks for a button from your school jacket.`, `So no buttons left means you're popular. All buttons left means nobody likes you.`,
   `You've been standing at the school gate for three hours, waiting.`,
   `You still have all five buttons.`,
   { on: ['tetsu'] },
-  `tetsu.neutral|Bro. They're locking the gate already.`,
-  `you|Five more minutes lah.`,
+  `tetsu.neutral|Bro. They're locking the gate.`,
+  `you|Five more minutes.`,
   `tetsu.sad|You said that at lunch, bro. Even the flowers gave up and fell off the tree.`,
   `This is Tetsu. Your best friend since primary school.`, `His jacket has no buttons at all. Not because girls like him. He fought a vending machine that ate his money. The machine won.`,
   { ch: { q: `Five buttons. No girl. What do you do?`, opts: [
@@ -6261,24 +6262,24 @@ STORY.c1 = [
   `genzo.neutral|Boy. That button. You still using it?`,
   `An old man with a broom. Eighty years old at least.`, `He has been sweeping outside this school for three years. You always thought he was sleeping while standing.`,
   { ch: { q: `The old man puts out his hand.`, opts: [
-    { t: `Give him the button. "Take it, Uncle. Nobody else wants it."`, fx: { genzo: 10 }, set: 'gave_button', then: [`He holds it up to the light, like it's gold.`, `genzo.smile|Sixty-four years ago, I had the same button. I'll take good care of it.`, `genzo.neutral|Also, my pyjamas lost one.`] },
-    { t: `"Sorry, Uncle. I'm keeping it for a special girl."`, fx: { genzo: 6, dig: 4 }, then: [`genzo.laugh|Ho ho! Good. Then I'll keep it for you until you find her. You'll only lose it.`, `You look down. The button is already gone. You didn't even see him take it.`] },
+    { t: `Give him the button. "Take it, sir. Nobody else wants it."`, fx: { genzo: 10 }, set: 'gave_button', then: [`He holds it up to the light, like it's gold.`, `genzo.smile|Sixty-four years ago, I had the same button. I'll take good care of it.`, `genzo.neutral|And my pyjamas are missing one.`] },
+    { t: `"Sorry, sir. I'm keeping it for a special girl."`, fx: { genzo: 6, dig: 4 }, then: [`genzo.laugh|Ho ho! Good. Then I'll keep it for you until you find her. You'll only lose it.`, `You look down. The button is already gone. You didn't even see him take it.`] },
   ] } },
-  `genzo.neutral|Need a room? I have one to rent. Sunny Street. Very cheap. Got one ghost, but the ghost is friendly.`,
+  `genzo.neutral|Do you need a room? I have one to rent. Sunny Street. Very cheap. There's a ghost, but it's a friendly ghost.`,
   { bg: 'konbini', on: ['tetsu'] },
-  `Night time. You and Tetsu eat fried chicken outside the convenience store. Like lepak outside 7-Eleven at home.`,
+  `Night time. You and Tetsu are eating fried chicken outside the convenience store. This is your favourite place in the world.`,
   `tetsu.neutral|So. School is finished. What now, bro? Me, I'm going to sell fried noodles from a cart. I already gave the cart a name.`,
   `tetsu.smile|How about you? Study some more? Work? Do something crazy?`,
   { on: ['tetsu', 'riku', 'kota'] },
   `riku.smile|We can tell your future! We know everything about everybody on Sunny Street!`,
-  `kota.neutral|One fortune, three ringgit. Seventy-one per cent correct.`,
+  `kota.neutral|One fortune, one hundred yen. Seventy-one per cent correct.`,
   `Two small boys are standing next to the dustbin. The loud one is Riku. The one with the tablet is Kota. It's way past their bedtime.`,
   { ch: { q: `Pay the boys to tell your future?`, opts: [
-    { t: `Pay the three ringgit.`, fx: { street: 3 }, then: [`kota.neutral|Calculating. ...You will be single for two more years.`, `you|Can I have my money back?`, `riku.laugh|No refund! But the third year, WAH, very messy! Bye!`] },
-    { t: `"No need. I make my own future."`, fx: { dig: 4 }, then: [`kota.neutral|The last man also said that. Now he's a pigeon.`, `you|What?`, `kota.neutral|What?`] },
+    { t: `Pay the hundred yen.`, fx: { street: 3 }, then: [`kota.neutral|Calculating. ...You will be single for two more years.`, `you|Can I have my money back?`, `riku.laugh|No refunds! But the third year gets REALLY messy! Bye!`] },
+    { t: `"No need. I make my own future."`, fx: { dig: 4 }, then: [`kota.neutral|The last man said that too. Now he's a pigeon.`, `you|What?`, `kota.neutral|What?`] },
   ] } },
   { on: ['tetsu'] },
-  `tetsu.neutral|Don't layan them. Your life, bro. You choose.`,
+  `tetsu.neutral|Ignore them. It's your life, bro. You choose.`,
   { ch: { q: `This choice changes your whole life. What will you do after high school?`, big: true, opts: [
     { t: `Go to university.`, sub: `Study hard, get a good job. Reiji is in the same class.`, fn: s => { s.path = 'uni'; }, then: [`you|University. I'll study, get a good job, and meet a nice girl in the library.`, `tetsu.laugh|Bro, you've never been inside a library.`] },
     { t: `Start work at the public bathhouse.`, sub: `A place where people pay to take a hot bath together. Honest work. Very big boss.`, fn: s => { s.path = 'work'; }, then: [`you|No more studying. The old bathhouse on Sunny Street needs a worker. Real job, real salary.`, `tetsu.smirk|Real NAKED people, bro.`, `you|Men and women bathe in separate rooms! That's not why!`, `tetsu.smirk|A little bit why.`] },
@@ -6289,7 +6290,7 @@ STORY.c1 = [
   `you|Deal.`,
   `You bump fists. Your chicken falls on the ground. Still a beautiful moment.`,
   { bg: 'room', on: [] },
-  `You move into the old man's room on Sunny Street. It's tiny. One window.`, `The ghost is not a ghost. It's a raccoon that comes in to steal your Maggi.`,
+  `You move into the old man's room on Sunny Street. It's tiny. One window.`, `The ghost is not a ghost. It's a raccoon that comes in to steal your instant noodles.`,
   `And just like that, almost two years go by.`,
   { go: 'c2' },
 ];
@@ -6300,15 +6301,15 @@ STORY.c2 = [
   `An adult. Yesterday you ate instant noodles straight from the pot, standing up.`,
   byPath({
     uni: [`Two years of university. You finally went to the library. You and a stranger reached for the same book, just like in the movies. It was your professor. He's sixty.`],
-    work: [`Two years at the bathhouse. Your arms are strong now. You have also seen too many uncles' backsides.`],
+    work: [`Two years at the bathhouse. Your arms are strong now. You have also seen far too many old men's backsides.`],
     manga: [`Two years of drawing comics. Forty-one rejection letters. You stuck them on the wall to keep the room warm.`],
-    host: [`Two years at Club Diamond. Your stage name is Prince Nasi Lemak. You said it as a joke. They printed it on the sign.`],
+    host: [`Two years at Club Diamond. Your stage name is Prince Rice Ball. You said it as a joke. They printed it on the sign.`],
   }),
   `Number of girlfriends so far: zero.`,
   { on: ['tetsu'] },
   `tetsu.laugh|BROOO! We're ADULTS! I cried when they played the national anthem! I cried in the CAR PARK!`,
   { on: ['reiji'] },
-  `Reiji gives a speech in front of everybody. It's perfect. One auntie almost faints.`,
+  `Reiji gives a speech in front of everybody. It's perfect. One grandmother almost faints.`,
   `reiji.neutral|...My family's company will build a new Tokyo. On top of the old one. Thank you.`,
   `On top of the old one? What does he mean by that?`,
   { on: ['romeo'] },
@@ -6316,16 +6317,16 @@ STORY.c2 = [
   `Outside, a man in a flower shirt climbs out of the water fountain. He's soaking wet.`,
   `romeo.smirk|I told her I'd fall for her. So she pushed me into the fountain. She likes me.`,
   W(s => s.path === 'host', [
-    `romeo.love|PRINCE NASI LEMAK! My star! My boy! Got towel or not?`,
+    `romeo.love|PRINCE RICE BALL! My star! My boy! Do you have a towel?`,
     `This is your boss. He owns Club Diamond. He tells everybody to call him Romeo. His real name is Goro.`,
   ], [
     `romeo.love|You there! I know that face! That's the face of a man whose girl never replies! Call me Romeo. All the ladies do.`,
-    `romeo.neutral|Okay lah. I call me Romeo. The ladies call security.`,
+    `romeo.neutral|Okay, fine. I call me Romeo. The ladies call security.`,
   ]),
   { ch: { q: `He's dripping water on your shoes, and still smiling. What do you say?`, opts: [
     { t: `"How many girls have rejected you?"`, fx: { romeo: 6 }, then: [`romeo.smirk|One thousand, two hundred and four.`, `you|...And you still try?`, `romeo.smile|Kid, if I fell down 1,204 times and stood up 1,204 times, I'm not a loser. I'm an athlete.`] },
     { t: `"Teach me."`, fx: { romeo: 10, dig: -5 }, then: [`It comes out of your mouth before you can stop it.`, `romeo.sad|...Nobody ever asked me to teach them before.`, `He's crying. Or it's the fountain water. No, he's crying.`] },
-    { t: `"Uncle, please get off my shoes."`, fx: { dig: 5 }, then: [`romeo.laugh|He speaks his mind! Good! That's lesson one!`] },
+    { t: `"Please get off my shoes."`, fx: { dig: 5 }, then: [`romeo.laugh|He speaks his mind! Good! That's lesson one!`] },
   ] } },
   `romeo.smirk|I'll teach you one move to impress a girl. Free of charge. Choose carefully. You'll use it on everyone.`,
   { ch: { q: `Choose your special move for meeting girls.`, opts: [
@@ -6335,12 +6336,12 @@ STORY.c2 = [
   ] } },
   { bg: 'yatai', on: ['tetsu'] },
   `That night, you sit at Tetsu's noodle cart. It's called Thunder Noodles.`, `You both drink your first beer. It tastes like old coins. You both pretend it's nice.`,
-  `tetsu.neutral|Bro. Serious talk. Two years already, and it's still just you, me and noodles.`,
+  `tetsu.neutral|Bro. Serious talk. It's been two years, and it's still just you, me and noodles.`,
   `you|I'll find a girlfriend. This year. I'm serious.`,
   `tetsu.smirk|Oh yeah? By when?`,
   { ch: { q: `You're a bit drunk. What do you say?`, opts: [
     { t: `"By Christmas Eve!"`, fx: { dig: 3, tetsu: 5 }, then: [`tetsu.love|CHRISTMAS EVE! In Japan that's the big couples' night! Like Valentine's Day, but with snow! YES BRO!`] },
-    { t: `"Before I die."`, fx: { dig: -3, tetsu: 5 }, then: [`tetsu.neutral|Too long lah. Make it Christmas Eve. In Japan that's the big couples' night. Like Valentine's Day.`] },
+    { t: `"Before I die."`, fx: { dig: -3, tetsu: 5 }, then: [`tetsu.neutral|That's too long. Make it Christmas Eve. In Japan that's the big couples' night. Like Valentine's Day.`] },
   ] } },
   { on: ['tetsu', 'riku', 'kota'] },
   `riku.love|Is this a BET? We LOVE bets!`,
@@ -6351,7 +6352,7 @@ STORY.c2 = [
   `you|WHY do you already have the costume?`,
   { ch: { q: `Everybody puts a hand on the table. Only your hand is missing.`, timer: 9, timeout: 0, opts: [
     { t: `Slam your hand down. "DEAL!"`, fx: { dig: 5, tetsu: 5 }, then: [`The whole street hears it. No turning back now.`] },
-    { t: `"Deal. But if I win, YOU wear the radish!"`, fx: { dig: 5, tetsu: 5 }, set: 'counter_bet', then: [`tetsu.smirk|Ha. Can. I'd look great as a radish.`, `But he looks away when he says it. Like he's hiding something.`] },
+    { t: `"Deal. But if I win, YOU wear the radish!"`, fx: { dig: 5, tetsu: 5 }, set: 'counter_bet', then: [`tetsu.smirk|Ha. Sure. I'd look great as a radish.`, `But he looks away when he says it. Like he's hiding something.`] },
   ] } },
   { on: ['genzo'] },
   `Across the street, in the dark, you hear a broom.`,
@@ -6363,7 +6364,7 @@ STORY.c2 = [
 
 STORY.c3 = [
   { title: 3, sub: 'First Day at Work', era: 'year', bg: 'street' },
-  `Story so far: you have until Christmas Eve to find a girlfriend, or you dance as a giant radish.`, `February. Sunny Street, eight in the morning. It's a small old street, like the old shophouses in George Town. Fish shop, flower shop, bathhouse, old cinema.`, `There's also a fat cat. Everybody calls him the Mayor.`,
+  `Story so far: you have until Christmas Eve to find a girlfriend, or you dance as a giant radish.`, `February. Sunny Street, eight in the morning. It's a small old street full of family shops. Fish shop, flower shop, bathhouse, old cinema.`, `There's also a fat cat. Everybody calls him the Mayor.`,
   byPath({ uni: [{ go: 'c3_uni' }], work: [{ go: 'c3_work' }], manga: [{ go: 'c3_manga' }], host: [{ go: 'c3_host' }] }),
   { evening: true },
   { go: 'c4' },
@@ -6424,9 +6425,9 @@ STORY.c3_manga = [
   `kuroda.neutral|Your drawing is good. The boy is okay. But the girl in your story has no feelings. She's like a stapler.`,
   `kuroda.neutral|Have you ever talked to a real woman?`,
   { ch: { q: `She's holding a red pen. What do you say?`, opts: [
-    { t: `"My mum counts or not?"`, fx: { path: 5, dig: -5 }, then: [`She laughs. Only one time. The other editors look scared. They've never heard that sound.`] },
+    { t: `"Does my mum count?"`, fx: { path: 5, dig: -5 }, then: [`She laughs. Only one time. The other editors look scared. They've never heard that sound.`] },
     { t: `"No. That's why I draw them. I'm trying to understand."`, fx: { path: 12 }, then: [`kuroda.neutral|...`, `She puts the red pen down.`, `kuroda.neutral|That's the first honest thing you've said in this office.`] },
-    { t: `"Staplers also have feelings."`, fx: { path: 2, dig: -3 }, then: [`kuroda.angry|GET OUT.`, `You stand up.`, `kuroda.neutral|...No, sit down. That was a little bit funny.`] },
+    { t: `"Staplers have feelings too."`, fx: { path: 2, dig: -3 }, then: [`kuroda.angry|GET OUT.`, `You stand up.`, `kuroda.neutral|...No, sit down. That was a little bit funny.`] },
   ] } },
   `kuroda.smirk|Bring me new pages at eight tomorrow morning. Make the girl feel like a real person. If not, don't come back.`,
   { on: ['tetsu'], bg: 'desk', tension: true },
@@ -6444,14 +6445,14 @@ STORY.c3_manga = [
 STORY.c3_host = [
   { bg: 'club', on: ['romeo'] },
   `Club Diamond. Fake gold everywhere. The big crystal lamp is mostly plastic.`, `Remember, a host only chats, pours drinks and makes the guest feel happy.`,
-  `romeo.love|PRINCE NASI LEMAK! Tonight you get your own table! Remember my three S! Smile! Sparkle! And...`,
+  `romeo.love|PRINCE RICE BALL! Tonight you get your own table! Remember my three S's! Smile! Sparkle! And...`,
   `you|And?`,
   `romeo.dead|I always forget the third one. Maybe that's my whole problem.`,
   { on: [] },
   `Your first guest sits down. Mrs. Tanaka. Seventy-eight years old. She looks at the drinks menu, and she looks at the price, and she looks sad.`,
   { ch: { q: `Everybody is watching you.`, opts: [
-    { t: `Do the full show. Wink. Pose. Finger guns.`, fx: { path: 3, dig: -8 }, then: [`You wink so hard that your contact lens falls out. It lands in her drink.`, `She takes it out with a spoon and gives it back. "Boy, you dropped your eye."`] },
-    { t: `Put the menu away. "Auntie, want some warm tea?"`, fx: { path: 12, dig: 5 }, then: [`She smiles for the first time.`, `She talks for four hours. Her husband passed away this spring. You don't wink. You don't pose. You just listen.`, { on: ['romeo'] }, `romeo.neutral|...Kid. She booked you every Thursday until December. How did you do that?`, `you|I asked her a question. Then I kept quiet.`, `romeo.shock|KEPT QUIET?! Is THAT the third S?! SHUT UP?!`] },
+    { t: `Do the full show. Wink. Pose. Finger guns.`, fx: { path: 3, dig: -8 }, then: [`You wink so hard that your contact lens falls out. It lands in her drink.`, `She takes it out with a spoon and gives it back. "You dropped your eye, dear."`] },
+    { t: `Put the menu away. "Would you like some warm tea?"`, fx: { path: 12, dig: 5 }, then: [`She smiles for the first time.`, `She talks for four hours. Her husband passed away this spring. You don't wink. You don't pose. You just listen.`, { on: ['romeo'] }, `romeo.neutral|...Kid. She booked you every Thursday until December. How did you do that?`, `you|I asked her a question. Then I kept quiet.`, `romeo.shock|KEPT QUIET?! Is THAT the third S?! SHUT UP?!`] },
   ] } },
   { tension: true, on: ['romeo'] },
   `Big night at the club. They built a tower with seventy-two champagne glasses. You must pour from the top. But there's ice on the floor.`,
@@ -6462,7 +6463,7 @@ STORY.c3_host = [
     { t: `Just fall down.`, fx: { path: 1, dig: -14 }, then: [{ sfx: 'crash', shake: true }, `CRASH. Seventy-two glasses. It takes a long time. Everybody thinks it's over. Then the last one falls.`] },
   ] } },
   { tension: false },
-  `romeo.neutral|You're good at this, kid. Being kind to strangers. But don't forget to have your own life also.`,
+  `romeo.neutral|You're good at this, kid. Being kind to strangers. But don't forget to have your own life too.`,
 ];
 
 const move = (s, lines) => lines[s.move || 'lean'];
@@ -6479,27 +6480,27 @@ STORY.c4 = [
   `She hides behind her violin case. The case is too small. You can see all of her.`,
   { ch: { q: `This girl is super shy. What do you do?`, opts: [
     { t: `Turn around and face the wall. "I'm not looking. Please play some more."`, fx: { kaede: 12 }, set: 'fl_kaede', then: [`She says nothing for a long time. A train goes past.`, `Then, very softly, she starts to play again.`, { cue: ['violin', 'kaede'], shot: 'mid' }, `You stand there facing a wall for forty minutes. It's the best concert of your life.`] },
-    { t: `Use your special move.`, fx: { kaede: 6, dig: -6 }, set: 'fl_kaede', then: [{ gen: s => move(s, { lean: [`You lean on the bridge. Wet paint. Now your arm is stuck.`, `kaede.laugh|...pfft.`, `She helps you pull it off. It takes ten minutes. She laughs the whole time, without any sound.`], look: [`You look into her eyes for four seconds. On the third second, a moth flies into your eye.`, `kaede.shock|A-are you crying?`, `you|Yes. But not because I'm romantic.`], truth: [`you|I'm not good at talking to people. But that's the best music I've heard in my life.`, `kaede.blush|...I'm also not good at people.`] }) }] },
+    { t: `Use your special move.`, fx: { kaede: 6, dig: -6 }, set: 'fl_kaede', then: [{ gen: s => move(s, { lean: [`You lean on the bridge. Wet paint. Now your arm is stuck.`, `kaede.laugh|...pfft.`, `She helps you pull it off. It takes ten minutes. She laughs the whole time, without any sound.`], look: [`You look into her eyes for four seconds. On the third second, a moth flies into your eye.`, `kaede.shock|A-are you crying?`, `you|Yes. But not because I'm romantic.`], truth: [`you|I'm not good at talking to people. But that's the best music I've heard in my life.`, `kaede.blush|...I'm not good at people either.`] }) }] },
     { t: `Clap very loudly.`, fx: { kaede: -2, dig: -3 }, then: [`Too loud. It sounds like a gun. She runs away in four seconds. She comes back to take her violin. She runs away again.`] },
   ] } },
   `Then your phone buzzes. It's her! She's too shy to talk, so she's texting you. From two metres away.`,
   { text: 'kaede', msgs: [`hi. i'm kaede. sorry i can't talk to humans`, `IF YOU TELL ANYBODY I PLAY HERE I WILL BURY YOU UNDER THIS BRIDGE`, `love, kaede`] },
   `You look up. She hides her face behind her hair, and waves with two fingers.`,
-  `So shy in real life. So fierce by text. Okay, noted.`,
+  `So shy in real life. So scary by text. Okay, noted.`,
 
   { bg: 'arcade', on: [] },
-  `Girl number two. Wednesday, at the arcade. You're trying to catch a toy from the claw machine. You already spent RM 50. Now it's personal.`,
+  `Girl number two. Wednesday, at the arcade. You're trying to catch a toy from the claw machine. You've already spent 1,800 yen. Now it's personal.`,
   { on: ['safiya'] },
   `safiya.smirk|Wrong angle. Wrong timing. Wrong everything. Want me to show you?`,
   `She puts a small robot on the machine. The robot has its own claw.`,
-  `you|Eh, isn't that cheating?`,
-  `safiya.smile|It's called ENGINEERING. I'm Safiya. I build robots. I'm from Penang.`, `safiya.shock|Wait. You're from Penang ALSO? Which side? Never mind! Move your elbow. I have the high score on every machine here.`,
-  { ch: { q: `One toy left. Two Penang people. What do you do?`, opts: [
+  `you|Hey, isn't that cheating?`,
+  `safiya.smile|It's called ENGINEERING. I'm Safiya. I'm from Malaysia, and I build robots.`, `safiya.smirk|I also have the high score on every machine in this building. So please move your elbow.`,
+  { ch: { q: `One toy left. Two people want it. What do you do?`, opts: [
     { t: `"One coin each. The loser buys dinner."`, fx: { safiya: 12 }, set: 'fl_safiya', then: [`safiya.love|Oh, I LIKE you. Get ready to lose!`, `She misses. You miss. She misses. Three hours go by. The security guard brings two chairs for you.`, `In the end you win by accident. Your elbow hit the button. She stares at your elbow.`, `safiya.blush|...I want a rematch. With your elbow.`] },
-    { t: `Use your special move.`, fx: { safiya: 6, dig: -6 }, set: 'fl_safiya', then: [{ gen: s => move(s, { lean: [`You lean on the machine. It tilts over. The alarm rings. Two hundred toys fall out.`, `safiya.shock|THAT'S your plan? Just PUSH it?!`, `safiya.laugh|...Okay, I respect that.`], look: [`You look into her eyes for four seconds.`, `safiya.neutral|Oh, staring contest? Can.`, `Nine minutes later your eyes are burning. She hasn't blinked even once. She's eating keropok.`], truth: [`you|To be honest, I just want to win something. Anything. These two years have been hard.`, `safiya.neutral|...`, `She catches the toy on her first try. Then she puts it in your arms.`, `safiya.blush|There. You won. Don't make it weird.`] }) }] },
+    { t: `Use your special move.`, fx: { safiya: 6, dig: -6 }, set: 'fl_safiya', then: [{ gen: s => move(s, { lean: [`You lean on the machine. It tilts over. The alarm rings. Two hundred toys fall out.`, `safiya.shock|THAT'S your plan? Just PUSH it?!`, `safiya.laugh|...Okay, I respect that.`], look: [`You look into her eyes for four seconds.`, `safiya.neutral|Oh, a staring contest? Okay.`, `Nine minutes later your eyes are burning. She hasn't blinked even once. She's eating potato chips.`], truth: [`you|To be honest, I just want to win something. Anything. These two years have been hard.`, `safiya.neutral|...`, `She catches the toy on her first try. Then she puts it in your arms.`, `safiya.blush|There. You won. Don't make it weird.`] }) }] },
     { t: `Let her have it. "Never mind, you take it."`, fx: { safiya: -3 }, then: [`safiya.angry|Don't you DARE lose on purpose!`, `She's so angry that she beats you at six more games.`] },
   ] } },
-  `safiya.smile|My robot workshop is on Sunny Street. If you're hungry for nasi kandar, come find me. I know a place. It's far. It's worth it.`,
+  `safiya.smile|My robot workshop is on Sunny Street. If something in your house is broken, come and find me. If nothing is broken, come anyway.`,
 
   { bg: 'studio', on: [] },
   `Girl number three. Friday. You need a toilet, right NOW. You run into the first open door on Sunny Street.`,
@@ -6526,7 +6527,7 @@ STORY.c4 = [
   `She talks with her hands. That's sign language. She also types it on her phone in very big letters, so you can feel shy twice.`,
   { ch: { q: `She saw everything, and she thinks it's funny. What do you do?`, opts: [
     { t: `"How do I say sorry in sign language?"`, fx: { natsumi: 12 }, set: 'fl_natsumi', then: [`She looks surprised. Almost nobody ever asks her that.`, `She shows you, slowly. You copy her hands. She nods, very serious.`, `natsumi.laugh|You just said, "I'm a pregnant horse."`, `natsumi.smile|Come back next Sunday. I'll teach you the real one. Maybe.`] },
-    { t: `Use your special move.`, fx: { natsumi: 7, dig: -6 }, set: 'fl_natsumi', then: [{ gen: s => move(s, { lean: [`You lean on the mirror. It's a sliding door. CRASH.`, { sfx: 'crash', shake: true }, `natsumi.laugh|I'm deaf, and even I felt that! The whole FLOOR shook!`], look: [`You look into her eyes for four seconds. But she reads faces every day. She reads yours like a menu.`, `natsumi.smirk|Lonely. Kind. Ate egg for lunch.`, `You look at your shirt. There's egg on it.`], truth: [`You type on her phone: "I talk too much when I'm nervous. You make me very nervous."`, `She reads it. Then she reads it one more time.`, `natsumi.blush|Then talk less. And mean it more.`] }) }] },
+    { t: `Use your special move.`, fx: { natsumi: 7, dig: -6 }, set: 'fl_natsumi', then: [{ gen: s => move(s, { lean: [`You lean on the mirror. It's a sliding door. CRASH.`, { sfx: 'crash', shake: true }, `natsumi.laugh|I'm deaf, and even I felt that! The whole FLOOR shook!`], look: [`You look into her eyes for four seconds. But she reads faces every day. She reads yours like a menu.`, `natsumi.smirk|Lonely. Kind. Had eggs for lunch.`, `You look at your shirt. There's egg on it.`], truth: [`You type on her phone: "I talk too much when I'm nervous. You make me very nervous."`, `She reads it. Then she reads it one more time.`, `natsumi.blush|Then talk less. And mean it more.`] }) }] },
     { t: `Say it again, LOUDER and S L O W E R.`, fx: { natsumi: -5, dig: -8 }, then: [`natsumi.neutral|I'm deaf. I'm not stupid.`, `She puts one hand on your face, and pushes you out of the door.`] },
   ] } },
 
@@ -6542,13 +6543,13 @@ STORY.c4 = [
   `natsumi.laugh|The pregnant horse lives HERE?`,
   `All four of them live or work on Sunny Street. They're friends. And now they're telling each other stories about you.`,
   { ch: { q: `Four girls are looking at you. What do you do?`, opts: [
-    { t: `Bow down. "I'm sorry for everything I did. To all of you."`, fx: { dig: 5, kaede: 3, safiya: 3, imani: 3, natsumi: 3 }, then: [`You say sorry to them one by one. The last one in sign language. They give you marks. You get seven out of ten.`] },
+    { t: `Bow down. "I'm sorry for everything I did. To all of you."`, fx: { dig: 5, kaede: 3, safiya: 3, imani: 3, natsumi: 3 }, then: [`You say sorry to them one by one. The last one in sign language. They give you a score. Seven out of ten.`] },
     { t: `Slowly walk backwards into the bathhouse.`, fx: { dig: -8, natsumi: 4, imani: 4 }, then: [`You walk backwards, still smiling. You walk into the women's side. Now it's worse.`] },
     { t: `"Everything they said is true. But I can juggle!"`, fx: { dig: -3, safiya: 4, imani: 4, kaede: 2 }, then: [`You can't juggle. Three meatballs fly across the room.`] },
   ] } },
   { on: ['riku', 'kota'] },
   `riku.love|WE COUNTED YOUR CHANCES WITH EACH GIRL!`,
-  `kota.neutral|One by one, very low. All together, also very low.`,
+  `kota.neutral|One by one, your chances are very low. All together, they're still very low.`,
   `riku.smile|But not ZERO! Last month it was zero!`,
   { evening: true },
   { go: 'c5' },
@@ -6559,7 +6560,7 @@ STORY.c5 = [
   `Story so far: you met four girls. Kaede, the shy violinist. Safiya, the robot engineer. Imani, the tattoo artist. Natsumi, the deaf dancer.`, `May. A long school holiday. You own one nice shirt. You've ironed it four times.`,
   { on: ['romeo'] },
   `romeo.smirk|Okay, kid. Big question. Four great girls. Which one will you ask out?`,
-  { ch: { q: `Who will you take on a date?`, big: true, optsFn: s => LOVES.map(id => ({ t: { kaede: `Kaede. The shy violinist under the bridge.`, safiya: `Safiya. The engineer from Penang who hates losing.`, imani: `Imani. The tattoo artist who calls you rookie.`, natsumi: `Natsumi. The deaf dancer who notices everything.` }[id], fx: { [id]: 6 }, set: 'fl_' + id, fn: st => { st.d1 = id; }, then: [{ go: 'date_' + id }] })) } },
+  { ch: { q: `Who will you take on a date?`, big: true, optsFn: s => LOVES.map(id => ({ t: { kaede: `Kaede. The shy violinist under the bridge.`, safiya: `Safiya. The robot engineer who hates losing.`, imani: `Imani. The tattoo artist who calls you rookie.`, natsumi: `Natsumi. The deaf dancer who notices everything.` }[id], fx: { [id]: 6 }, set: 'fl_' + id, fn: st => { st.d1 = id; }, then: [{ go: 'date_' + id }] })) } },
   { on: ['tetsu'], bg: 'yatai' },
   `A few days later, at the noodle cart, you tell Tetsu everything about the date. Twice.`,
   `tetsu.love|She SMILED at you?! With her own MOUTH?!`,
@@ -6570,7 +6571,7 @@ STORY.c5 = [
     ...LOVES.filter(id => id !== s.d1).map(id => ({ t: `We're not official yet. Ask ${CASTINFO[id].name} out too. (Risky!)`, fx: { [id]: 6, [s.d1]: -2 }, set: 'fl_' + id, fn: st => { st.d2 = id; }, then: [{ go: 'date_' + id }] })),
   ] } },
   { on: ['kota'], bg: 'street' },
-  `kota.neutral|We know who you've been texting. Our advice: be careful, brother.`,
+  `kota.neutral|We know who you've been texting. Our advice: be careful.`,
   { go: 'c6' },
 ];
 STORY.date_kaede = [
@@ -6587,18 +6588,18 @@ STORY.date_kaede = [
   `kaede.sad|So now I only play under the bridge. The bridge doesn't take videos.`,
   { ch: { q: `She looks down. She's folding a small piece of paper. What do you say?`, opts: [
     { t: `"Then I'll be your bridge."`, fx: { kaede: 12 }, then: [`She looks at you. For the first time, she doesn't look away.`, `kaede.blush|...That's the most stupid thing anybody ever said to me.`, `She puts the paper in your hand. She folded it into a tiny heart. She doesn't want you to talk about it.`, { sfx: 'heart' }] },
-    { t: `"Ten million views? Wah, you're famous!"`, fx: { kaede: -6 }, then: [`kaede.sad|...Yes. That's what they all said. In the comments.`, `Wrong thing to say. You wish you could take it back.`] },
+    { t: `"Ten million views? Wow, you're famous!"`, fx: { kaede: -6 }, then: [`kaede.sad|...Yes. That's what they all said. In the comments.`, `Wrong thing to say. You wish you could take it back.`] },
     { t: `Move closer. Touch her little finger with yours.`, coin: 3, fx: { kaede: 18 }, then: [`She doesn't move away. For three songs, both of you forget how to breathe.`, { text: 'kaede', msgs: [`your hand is warm`, `if you say anything now i will SCREAM`, `don't move it`] }, { sfx: 'heart' }] },
   ] } },
 ];
 STORY.date_safiya = [
   { bg: 'batting', on: ['safiya'] },
   `You're at a baseball place. A machine throws balls at you very fast, and you hit them with a bat. Safiya thinks this is romantic.`,
-  `Behind you, there's a phone on a stand. It's a video call. On the screen, a big man with a moustache is eating roti canai.`,
-  `safiya.smile|This is my abang, Faiz. He's in Penang. He's watching us so we behave. Say hi!`,
+  `Behind you, there's a phone on a stand. It's a video call. On the screen, a big man with a moustache is eating his dinner.`,
+  `safiya.smile|This is my big brother, Faiz. He's at home in Malaysia. He's watching us so we behave. Say hi!`,
   `The phone shouts: "BRO. ONE METRE APART. I'M WATCHING."`,
   { ch: { q: `You're on a date with a girl and her brother. What do you say to him?`, opts: [
-    { t: `"Hello, Abang. Thank you for letting me lose to your sister."`, fx: { safiya: 12, dig: 3 }, then: [`The phone goes quiet.`, `"...Okay. This one can stay."`, `safiya.shock|He NEVER says that. The last boy cried.`] },
+    { t: `"Hello, sir. Thank you for letting me lose to your sister."`, fx: { safiya: 12, dig: 3 }, then: [`The phone goes quiet.`, `"...Okay. This one can stay."`, `safiya.shock|He NEVER says that. The last boy cried.`] },
     { t: `"One metre from the bat, or one metre from her?"`, fx: { safiya: 8 }, then: [`safiya.laugh|From the BAT, if you like your teeth!`, `The phone says: "FROM BOTH."`] },
   ] } },
   `She hits the ball. And again. And again. Eleven perfect hits. The workers come out to watch.`,
@@ -6613,7 +6614,7 @@ STORY.date_safiya = [
   { ch: { q: `She's really looking at her watch. What do you say?`, opts: [
     { t: `"And what if I'm still here after five minutes?"`, fx: { safiya: 14 }, then: [`She looks at her watch. Then at you. Then at her watch again.`, `safiya.blush|I... don't know. Nobody ever made it to five.`, `On the phone, Faiz stops chewing.`, { sfx: 'heart' }] },
     { t: `"Does your dad like fried chicken?"`, fx: { safiya: 9 }, then: [`safiya.laugh|If it's halal and there's a LOT of it, yes.`, `You write it down. She sees you write it down. Her face turns pink.`] },
-    { t: `Stand up and tell the phone: "Abang, I want to do this the proper way."`, coin: 3, fx: { safiya: 18, dig: 5 }, then: [`"...Say again?" says the phone.`, `you|If it takes one year, never mind. If you're watching every time, never mind. I want to do it properly.`, `Faiz puts down his roti. He wipes his eye. "It's the curry," he says.`, `Safiya pulls her goggles down to hide her eyes. Everybody please look somewhere else.`, { sfx: 'heart' }] },
+    { t: `Stand up and tell the phone: "Sir, I want to do this the proper way."`, coin: 3, fx: { safiya: 18, dig: 5 }, then: [`"...Say again?" says the phone.`, `you|If it takes one year, never mind. If you're watching every time, never mind. I want to do it properly.`, `Faiz puts down his spoon. He wipes his eye. "It's the curry," he says.`, `Safiya pulls her goggles down to hide her eyes. Everybody please look somewhere else.`, { sfx: 'heart' }] },
   ] } },
 ];
 STORY.date_imani = [
@@ -6676,7 +6677,7 @@ STORY.c6 = [
   `The men's side. Hot water, and one tall wall. On the other side of the wall are the women. You can hear them laughing.`,
   `romeo.smirk|Kid. See that wall? There's a ladder right there. It's a sign from above.`,
   `you|It's a ladder for cleaning, boss.`,
-  `romeo.love|I'm going up to take a small look. You coming or not?`,
+  `romeo.love|I'm going up to take a small look. Are you coming?`,
   { ch: { q: `Romeo wants to peep at the women. He already has one foot on the ladder!`, timer: 10, timeout: 1, opts: [
     { t: `Kick the ladder away. "No! That's wrong!"`, fx: { dig: 10, daigo: 6, kaede: 5, imani: 5, natsumi: 5, safiya: 5 }, set: 'good_guy', then: [{ sfx: 'crash' }, `He falls into the cold pool. SPLASH.`, `romeo.neutral|...You're right, kid. That was low. I'm ashamed of myself.`, `From behind the wall, Imani shouts: "WE HEARD EVERYTHING! GOOD BOY!"`, `Then a bar of soap flies over the wall, and hits Romeo right on the forehead.`] },
     { t: `"I'll just... hold the ladder for you."`, fx: { dig: -12, kaede: -5, imani: -5, natsumi: -4, safiya: -5 }, then: [`He gets to the top. A bucket of cold water is waiting for him. A second bucket is waiting for you.`, { splash: true }, `Somebody shouts: "TWO of them! Natsumi, more ice!"`, `You deserved that. You know it.`] },
@@ -6697,8 +6698,8 @@ STORY.c6 = [
   { ch: { q: `You're wearing NOTHING. Grab something! NOW!`, timer: 6, timeout: 3, opts: [
     { t: `The plant!`, fx: { dig: -8, imani: 5 }, then: [`It's a cactus.`, { shake: true, sfx: 'shock' }, `imani.laugh|IT'S A CACTUS! HE TOOK THE CACTUS!`] },
     { t: `The "PLEASE COME AGAIN" sign!`, fx: { dig: -6, natsumi: 6, safiya: 3 }, then: [`It covers everything. It says PLEASE COME AGAIN in three languages.`, `natsumi.laugh|FIVE STARS! WILL COME AGAIN!`] },
-    { t: `Hands on hips. Stand proud. "Good evening, everybody."`, fx: { dig: -15, imani: 10, natsumi: 8 }, then: [`Three seconds of silence.`, `Then one old auntie starts to clap.`, { sfx: 'applause' }, `imani.love|So CONFIDENT! Somebody give that man a DRINK!`] },
-    { t: `Freeze.`, fx: { dig: -20 }, then: [`You can't move. A kind uncle puts a paper cup in front of you. Thank you, uncle. But it's a very small cup.`] },
+    { t: `Hands on hips. Stand proud. "Good evening, everybody."`, fx: { dig: -15, imani: 10, natsumi: 8 }, then: [`Three seconds of silence.`, `Then one old lady starts to clap.`, { sfx: 'applause' }, `imani.love|So CONFIDENT! Somebody give that man a DRINK!`] },
+    { t: `Freeze.`, fx: { dig: -20 }, then: [`You can't move. A kind old man puts a paper cup in front of you. Thank you, sir. But it's a very small cup.`] },
   ] } },
   { on: ['safiya'] },
   `safiya.shock|I'M NOT LOOKING! I'M NOT LOOKING! MOCHI, STOP! SIT!`,
@@ -6778,8 +6779,8 @@ STORY.c7 = [
   `Everybody meets in the bathhouse. Boss Daigo is crying into a towel.`,
   `genzo.neutral|There's one way. If enough people vote for it, our street becomes a heritage street. Then nobody can touch it. The vote is on the twenty-third of December, one day before.`,
   { on: ['kota', 'riku'] },
-  `kota.neutral|It's like George Town in Penang. Protected. But last time they had a vote, only four people came. One of them was lost.`,
-  `riku.smile|So we make a FESTIVAL! Same night! Like the biggest night market EVER!`,
+  `kota.neutral|A heritage street is protected by law. But last time they had a vote, only four people came. One of them was lost.`,
+  `riku.smile|So we make a FESTIVAL! On the same night! Food, music, lights! The biggest one EVER!`,
   { ch: { q: `Everybody looks at you. Why you?`, opts: [
     { t: `Stand on a chair. "Let's give them the best night of their lives!"`, fx: { street: 12, dig: 4 }, then: [`The chair breaks. But the speech was good.`, { on: ['imani', 'safiya'] }, `imani.smile|I'm in.`, `safiya.love|I'm SO in! I'm going to build something ILLEGAL!`] },
     { t: `"First, let's find out why they want our street so badly."`, fx: { street: 8, reiji: 4 }, then: [`genzo.smile|Hm. Think first, then shout. You're growing up, boy.`] },
@@ -6823,7 +6824,7 @@ STORY.c7_manga = [
   `kuroda.shock|These women feel real. I love them. I'm scared of them.`,
   `kuroda.smirk|I'll print it in September. They know that they're in your comic, right?`,
   { ch: { q: `They don't know.`, timer: 10, timeout: 2, opts: [
-    { t: `"Give me one day. I have to ask them first."`, fx: { path: 8, kaede: 6, safiya: 6, imani: 6, natsumi: 6, dig: -3 }, set: 'asked_manga', then: [`You ask all four of them. It's the scariest day of your life.`, `Kaede wants more swearing. Safiya wants to win more. Imani wants nicer boots. Natsumi fixes all the hands, because you drew the signs wrong.`, `The new pages are two times better.`] },
+    { t: `"Give me one day. I have to ask them first."`, fx: { path: 8, kaede: 6, safiya: 6, imani: 6, natsumi: 6, dig: -3 }, set: 'asked_manga', then: [`You ask all four of them. It's the scariest day of your life.`, `Kaede wants more swearing. Safiya wants to win more. Imani wants nicer boots. Natsumi fixes all the hands, because you drew the signs wrong.`, `The new pages are twice as good.`] },
     { t: `Change their names and their hair.`, fx: { path: 8 }, then: [`You change the names and the hair. Everybody still knows in four seconds. At least you tried.`] },
     { t: `"...Yes. Of course they know." (Lie)`, fx: { path: 14, dig: -6 }, set: 'secret_manga', then: [`kuroda.neutral|Good.`, `She looks at you like she can smell the lie.`] },
   ] } },
@@ -6843,7 +6844,7 @@ STORY.c7_host = [
 
 STORY.c8 = [
   { title: 8, sub: 'Fireworks', era: 'year', bg: 'streetn', look: 'yukata' },
-  `Story so far: everybody is planning a big festival to save the street.`, `August. Tonight is the summer fireworks night. Like Merdeka fireworks, but for one whole hour. A million people sit by the river.`, `Everybody wears a yukata, a thin cotton kimono for summer. You're wearing yours inside out.`,
+  `Story so far: everybody is planning a big festival to save the street.`, `August. Tonight is the summer fireworks night. One whole hour of fireworks, and a million people sitting by the river.`, `Everybody wears a yukata, a thin cotton kimono for summer. You're wearing yours inside out.`,
   { on: ['romeo'] },
   `romeo.neutral|Listen, kid. In Japan, who you watch the fireworks with means something. It means you like that person. So choose with your heart.`,
   { ch: { q: `Who will you watch the fireworks with?`, big: true, optsFn: s => [
@@ -6859,7 +6860,7 @@ STORY.c8 = [
   `tetsu.sad|I didn't know how to tell you! You were so lonely! I didn't want to be happy in front of you!`,
   { ch: { q: `Your best friend was hiding a girlfriend for six months.`, opts: [
     { t: `Hug him. "You idiot. I'm so happy for you!"`, fx: { tetsu: 14, dig: 5 }, then: [`He cries. Minami cries. You cry. A small kid walks past and gives you a tissue.`] },
-    { t: `"So who's wearing the radish now, huh?"`, fx: { tetsu: 8 }, then: [`tetsu.shock|Eh, I'm not single at Christmas! That means I already WON!`, `Minami is writing something in her police book. You're a bit scared.`] },
+    { t: `"So who's wearing the radish now, huh?"`, fx: { tetsu: 8 }, then: [`tetsu.shock|Wait, I'm not single at Christmas! That means I already WON!`, `Minami is writing something in her police book. You're a bit scared.`] },
     { t: `Take his candy apple and walk away without a word.`, fx: { tetsu: 5, dig: 2 }, then: [`You walk ten steps. Then you come back, and give him half. That's what friends do.`] },
   ] } },
   { on: [] },
@@ -6904,17 +6905,17 @@ STORY.fw_kaede = [
 ];
 STORY.fw_safiya = [
   { bg: 'river', on: ['safiya'] },
-  `You two sit one metre apart by the river. Faiz is watching on video call. This time he brought his mum, two aunties and a neighbour. They have snacks.`,
-  `safiya.smile|In Penang, we watch fireworks from the ferry, remember? Smells like diesel and pisang goreng. I miss it.`,
+  `You two sit one metre apart by the river. Faiz is watching on video call. This time he brought his mum, two aunts and a neighbour. They have snacks.`,
+  `safiya.smile|Back home, we watch fireworks from the ferry. It smells like diesel and fried bananas. I miss it.`,
   { ch: { q: `There's one metre between you, and no touching. What do you do?`, opts: [
-    { t: `Hold out the end of your sleeve to her.`, fx: { safiya: 14 }, then: [`She looks at your sleeve. She looks at the phone. Slowly, the phone turns away to face the river. You hear an auntie say, "GIVE THEM PRIVACY LAH, FAIZ!"`, { near: 'safiya' }, `Safiya holds the very end of your sleeve, with two fingers.`, `safiya.blush|...This is the naughtiest thing I've ever done.`, `You watch the whole show like that. Only a sleeve. But your heart is so loud.`, { sfx: 'heart' }] },
-    { t: `"One day, let's go back to Penang together."`, fx: { safiya: 12 }, then: [`safiya.shock|...You know what it means, right? If I bring a boy home?`, `you|It means all your aunties will check me.`, `safiya.love|ALL of them! Even Auntie Zaharah! And she's not even my real auntie!`, { sfx: 'heart' }] },
+    { t: `Hold out the end of your sleeve to her.`, fx: { safiya: 14 }, then: [`She looks at your sleeve. She looks at the phone. Slowly, the phone turns away to face the river. You hear one of the aunts say, "GIVE THEM SOME PRIVACY, FAIZ!"`, { near: 'safiya' }, `Safiya holds the very end of your sleeve, with two fingers.`, `safiya.blush|...This is the naughtiest thing I've ever done.`, `You watch the whole show like that. Only a sleeve. But your heart is so loud.`, { sfx: 'heart' }] },
+    { t: `"Will you take me there one day? To your home?"`, fx: { safiya: 12 }, then: [`safiya.shock|...You know what it means, right? If I bring a boy home?`, `you|It means your whole family will check me.`, `safiya.love|ALL of them! Even Auntie Zaharah! And she's not even my real aunt!`, { sfx: 'heart' }] },
   ] } },
 ];
 STORY.fw_imani = [
   { bg: 'river', on: ['imani'] },
   `Imani found a rooftop. The lock is broken. Don't ask how. She has two beers, and no shoes.`,
-  `imani.smile|Best seat in Tokyo. If anybody asks, we're here to fix the Astro dish.`,
+  `imani.smile|Best seat in Tokyo. If anybody asks, we're here to fix the TV antenna.`,
   `Red light, blue light. The flowers on her shoulders look like they're moving.`,
   { ch: { q: `She saw you looking. She turns around, so you can look properly.`, opts: [
     { t: `"Which one hurt the most?"`, fx: { imani: 12 }, then: [`imani.neutral|...Nobody ever asks me that. They only ask how much it cost.`, `She points at a small one, near her neck. It's a key.`, `imani.neutral|The key to my old home in London. I got this the day I left. Sometimes I want to cover it up. I never do.`, `You touch it softly, with one finger. She closes her eyes.`, { sfx: 'heart' }] },
@@ -6935,7 +6936,7 @@ STORY.fw_natsumi = [
 ];
 STORY.fw_none = [
   { bg: 'river', on: ['tetsu'] },
-  `So you watch the fireworks with your best friend and his girlfriend. You're the lamp post. You're holding everybody's bags.`,
+  `So you watch the fireworks with your best friend and his girlfriend. You're the third wheel. You're holding everybody's bags.`,
   `tetsu.neutral|You okay, bro?`,
   { ch: { q: `The sky is so beautiful tonight.`, opts: [
     { t: `"Yeah. You know what? I'm okay."`, fx: { dig: 10, tetsu: 6 }, then: [`This year you came out to look for one person. But when you turn around, half the street is here. And they saved you a seat.`] },
@@ -6961,7 +6962,7 @@ STORY.manga_blow = [
   { ch: { q: `They trusted you. And you never asked them. What do you say?`, timer: 12, timeout: 2, opts: [
     { t: `"I was wrong. No excuse. I'll stop the comic tonight."`, fx: { kaede: -4, safiya: -4, imani: -4, natsumi: -4, path: -10, dig: 5 }, then: [`You call Ms. Kuroda in front of them, and cancel it. Your voice is shaking.`, `safiya.neutral|...But that was your dream. You just...`, `natsumi.neutral|Good. NOW you can ask us properly.`, `They let you wait for one week. Then they say yes, you can draw them. But they have rules. So many rules.`] },
     { t: `"But it's the best thing I ever made!"`, fx: { kaede: -14, safiya: -12, imani: -14, natsumi: -12, path: 6, dig: -6 }, then: [`imani.neutral|Yeah. It really is. That's why it hurts.`, `They leave the magazine on the table, and walk out quietly. You wish they would shout at you.`] },
-    { t: `Say nothing.`, fx: { kaede: -12, safiya: -12, imani: -12, natsumi: -12, dig: -10 }, then: [`You say nothing. They also say nothing. It's a very long night.`] },
+    { t: `Say nothing.`, fx: { kaede: -12, safiya: -12, imani: -12, natsumi: -12, dig: -10 }, then: [`You say nothing. They say nothing. It's a very long night.`] },
   ] } },
 ];
 STORY.c9_kaede = [
@@ -6973,7 +6974,7 @@ STORY.c9_kaede = [
   ] } },
   { bg: 'concert', on: ['kaede'], tension: true },
   { cue: ['violin', 'kaede'], shot: 'low' }, `The big day. A huge hall. Two thousand empty seats, and six judges. She walks out. She lifts her violin.`,
-  `Then one judge whispers, too loudly: "Eh, isn't that the girl from the video?"`,
+  `Then one judge whispers, too loudly: "Wait, isn't that the girl from the video?"`,
   { sfx: 'heartbeat' },
   `She stops. Ten seconds. Twenty seconds. She can't move. It's happening again.`,
   { ch: { q: `You're standing at the side of the stage, next to the light switches. Do something!`, timer: 10, timeout: 2, opts: [
@@ -6990,18 +6991,18 @@ STORY.c9_safiya = [
   `you|Here in Japan?`,
   `safiya.dead|Here behind you.`,
   { bg: 'street', on: ['safiya'], tension: true },
-  `Encik Rahman, her father. He used to be an engineer on big ships. He shakes your hand so hard that it makes a sound. Faiz came too. He brought the phone stand, out of habit.`,
-  `He flew seven hours from Penang to ask you one question. He asks it at dinner, in front of the whole street.`,
+  `Mr. Rahman, her father. He used to be an engineer on big ships. He shakes your hand so hard that it makes a sound. Faiz came too. He brought the phone stand, out of habit.`,
+  `He flew seven hours from Malaysia to ask you one question. He asks it at dinner, in front of the whole street.`,
   `"What are your plans with my daughter?"`,
   { ch: { q: `Everybody stops eating. How do you answer?`, timer: 12, timeout: 3, opts: [
-    { t: `"Uncle, I want to lose to her at everything, for the rest of my life."`, fx: { safiya: 22, dig: 6 }, set: 'dad_ok', then: [`Silence. Somebody drops a spoon.`, `Then his moustache starts to shake. He's laughing! No sound, just like Safiya when she tries not to laugh.`, `"This one can stay," he tells Faiz. "Did you record that?"`] },
-    { t: `"I don't know everything about your religion yet, Uncle. But I'm reading. I have some questions."`, fx: { safiya: 24 }, set: 'dad_ok', then: [`You take out your notebook. It's full of notes. He turns the pages very slowly.`, `"This is a good question," he says. "This is a very good question. This one is about chicken."`, { sfx: 'heart' }, `safiya.sad|You never told me you were doing that.`, `you|If I told you, you'd turn it into a competition.`] },
-    { t: `"Uncle, please have some fried chicken. It's halal. I checked four times."`, fx: { safiya: 14 }, set: 'dad_ok', then: [`He eats one piece. Then he eats eleven pieces. He doesn't say yes. But he asks for the recipe. Faiz says that in their family, it's the same thing.`] },
+    { t: `"Sir, I want to lose to her at everything, for the rest of my life."`, fx: { safiya: 22, dig: 6 }, set: 'dad_ok', then: [`Silence. Somebody drops a spoon.`, `Then his moustache starts to shake. He's laughing! No sound, just like Safiya when she tries not to laugh.`, `"This one can stay," he tells Faiz. "Did you record that?"`] },
+    { t: `"I don't know everything about your religion yet, sir. But I'm reading. I have some questions."`, fx: { safiya: 24 }, set: 'dad_ok', then: [`You take out your notebook. It's full of notes. He turns the pages very slowly.`, `"This is a good question," he says. "This is a very good question. This one is about chicken."`, { sfx: 'heart' }, `safiya.sad|You never told me you were doing that.`, `you|If I told you, you'd turn it into a competition.`] },
+    { t: `"Sir, please have some fried chicken. It's halal. I checked four times."`, fx: { safiya: 14 }, set: 'dad_ok', then: [`He eats one piece. Then he eats eleven pieces. He doesn't say yes. But he asks for the recipe. Faiz says that in their family, it's the same thing.`] },
     { t: `Hide under the table.`, fx: { safiya: -10, dig: -14 }, then: [`He lifts the tablecloth and looks at you. You're holding somebody's leg. It's his leg.`, `safiya.sad|...Four minutes and ten seconds. I really thought you'd make it to five.`] },
   ] } },
   { tension: false, bg: 'workshop', on: ['safiya'] },
   `Later, in her workshop. The robot is charging in the corner.`,
-  `safiya.neutral|My dad wants me to come home, and run his company in Penang.`,
+  `safiya.neutral|My dad wants me to come home to Malaysia, and run his company.`,
   `safiya.neutral|And one more thing. Don't change yourself just to keep me. If you change, you must really mean it, from your own heart. If you don't, I'll know.`,
   { ch: { q: `She means every word. What do you say?`, opts: [
     { t: `"Then I'll take my time, and I'll be sincere. And about the job, you decide. It's your life."`, fx: { safiya: 14 }, then: [`safiya.sad|Everybody tells me what to do. Everybody. You're the first person who didn't.`, `She pulls her goggles down. She's crying inside them.`, { sfx: 'heart' }] },
@@ -7043,7 +7044,7 @@ STORY.c9_natsumi = [
   `Her hands are too fast. You're crying. You try to sign "I'll miss you", but you get it wrong.`,
   `natsumi.shock|You'll... you'll HAUNT me? Like a ghost?`,
   { ch: { q: `She's staring at your hands.`, opts: [
-    { t: `"...Yes. That also."`, fx: { natsumi: 16 }, set: 'nat_true', then: [`She laughs. She doesn't want to, but she can't stop.`, `natsumi.laugh|You'll be my GHOST! In GERMANY!`, `You both end up on the floor, laughing and crying together. She puts her head on your chest, so she can feel you laugh.`, `natsumi.blush|Okay. Now say it properly. I'll wait.`, `You try again, slowly. She waits until you get it right.`, { sfx: 'heart' }] },
+    { t: `"...Yes. That too."`, fx: { natsumi: 16 }, set: 'nat_true', then: [`She laughs. She doesn't want to, but she can't stop.`, `natsumi.laugh|You'll be my GHOST! In GERMANY!`, `You both end up on the floor, laughing and crying together. She puts her head on your chest, so she can feel you laugh.`, `natsumi.blush|Okay. Now say it properly. I'll wait.`, `You try again, slowly. She waits until you get it right.`, { sfx: 'heart' }] },
     { t: `Stamp on the floor. The beat of your first dance together.`, fx: { natsumi: 18, dig: -4 }, set: 'nat_true', then: [`You stamp like an angry horse. She feels it through the floor. Her lips start to shake.`, `She stamps back. One, two. You don't know what it means. But it's not goodbye.`, { sfx: 'heart' }] },
     { t: `"Go to Berlin. I'll be fine."`, fx: { natsumi: -4 }, then: [`natsumi.neutral|See? So "nice".`, `She takes her bag. She squeezes your hand one time, and walks out.`] },
   ] } },
@@ -7052,12 +7053,12 @@ STORY.c9_none = [
   { on: ['genzo'] },
   `You're sitting alone on the temple steps with a can of coffee. After a while you notice that the old man is sitting right next to you. How long has he been there?`,
   `genzo.neutral|No girl.`,
-  `you|No girl, Uncle.`,
+  `you|No girl.`,
   `genzo.neutral|When I was twenty, I looked for a wife for one year. I looked everywhere. Found nobody.`,
   `genzo.smile|Then I stopped looking. One day I helped a lady carry some flower pots. I carried her flower pots for forty-one years.`,
   { ch: { q: `A leaf falls on his head. He doesn't notice.`, opts: [
     { t: `"So I should stop looking?"`, fx: { genzo: 8, dig: 8 }, then: [`genzo.neutral|No. You should help somebody carry something.`, `He gives you his broom. You sweep the whole hill. When you're done, you feel better than you've felt all year.`] },
-    { t: `"What was she like, Uncle?"`, fx: { genzo: 12 }, then: [`genzo.smile|Loud.`, `He's quiet for a long time. Then he laughs by himself, at something that happened fifty years ago.`] },
+    { t: `"What was she like?"`, fx: { genzo: 12 }, then: [`genzo.smile|Loud.`, `He's quiet for a long time. Then he laughs by himself, at something that happened fifty years ago.`] },
   ] } },
   { on: ['tetsu', 'romeo'], bg: 'yatai' },
   `When you get home, the guys are waiting with a cake. It says SORRY ABOUT WOMEN.`,
@@ -7102,7 +7103,7 @@ STORY.c10 = [
   `genzo.neutral|My wife, Hana. She had the flower shop. In 1962 she took my button. She said, "Don't be happy. My coat needs one."`,
   `genzo.neutral|She passed away eleven years ago. But the street is still here. So when I sweep in the morning, I feel like she's still inside the shop. I just can't see her from outside.`,
   { ch: { q: `You hold his hand. It's as light as paper.`, opts: [
-    { t: `"Nobody will knock down that street, Uncle."`, fx: { street: 12, genzo: 14 }, then: [`genzo.smile|...No. I don't think they will.`, `genzo.neutral|Now go away. You're breathing on my jelly.`] },
+    { t: `"Nobody will knock down that street. I promise."`, fx: { street: 12, genzo: 14 }, then: [`genzo.smile|...No. I don't think they will.`, `genzo.neutral|Now go away. You're breathing on my jelly.`] },
     { t: `Hold his hand until he falls asleep again.`, fx: { genzo: 16, dig: 6, street: 6 }, then: [`It takes four seconds. He's a champion.`] },
   ] } },
   { evening: true },
@@ -7112,7 +7113,7 @@ STORY.c10 = [
 const has = (s, id, n) => (s.stats[id] || 0) >= n;
 STORY.c11 = [
   { title: 11, sub: 'Save Sunny Street', era: 'year', bg: 'festival', look: 'winter' },
-  `Tonight is the night. Twenty-third of December. Very cold. The whole street is full of lights, like the biggest night market you've ever seen.`,
+  `Tonight is the night. Twenty-third of December. Very cold. The whole street is full of lights, food and music. It's the biggest festival you've ever seen.`,
   `At nine o'clock, everybody votes. If we lose, they knock down the street tomorrow morning.`,
   { fn: s => { s.stats.crowd = Math.round(Math.max(8, Math.min(40, 6 + s.stats.street * 0.4))); s.duel = true; s.acts = []; } },
   { on: ['kota', 'riku'], tension: true },
@@ -7131,7 +7132,7 @@ STORY.c11 = [
   `"Good evening," says the giant face. "This street is old and dirty. I'll give you a shopping mall, a car park and fourteen coffee shops. Vote for me. Then go home. It's cold."`,
   `People look at each other. Some of them are nodding. Oh no.`,
   { ch: { q: `You're holding the microphone. Two thousand people are looking at you.`, timer: 12, timeout: 2, opts: [
-    { t: `"Put up your hand if you ever felt lonely in this city."`, fx: { crowd: 14, dig: 4 }, then: [`Nobody moves. Then one hand goes up. Then ten. Then everybody.`, `you|Me too. My family went home, and I stayed here alone. This street gave me a room, a job, friends, and a raccoon. Please don't turn it into a car park.`, { sfx: 'applause' }] },
+    { t: `"Put up your hand if you ever felt lonely in this city."`, fx: { crowd: 14, dig: 4 }, then: [`Nobody moves. Then one hand goes up. Then ten. Then everybody.`, `you|Me too. My family moved away, and I stayed here alone. This street gave me a room, a job, friends, and a raccoon. Please don't turn it into a car park.`, { sfx: 'applause' }] },
     { t: `"That cat is our MAYOR! Show some RESPECT!"`, fx: { crowd: 11, dig: -2 }, then: [`The cat walks out at the perfect moment. He sits down. He looks at the giant face. He yawns.`, `The crowd goes crazy.`, { sfx: 'applause' }] },
     { t: `Drop the microphone, like a rapper.`, fx: { crowd: -5, dig: -8 }, then: [`It lands on your foot. Everybody hears you scream, through forty loudspeakers.`] },
   ] } },
@@ -7141,7 +7142,7 @@ STORY.c11 = [
     uni: good ? [{ on: ['reiji'] }, `Then your professor walks up with your report. "This young man proved it," he tells everybody.`, `"This street makes MORE money if we keep it! I checked his maths. I was hoping to find a mistake!"`, { fx: { crowd: 14 } }] : [`You show your report on the big screen. By mistake, slide four is still "WHY AM I STILL SINGLE?" Everybody cheers.`, { fx: { crowd: 5 } }],
     work: good ? [{ on: ['daigo'] }, `Then you open the bathhouse doors. Free for everybody, all night! Hot steam rolls down the street. Two thousand cold people say "Ohhh".`, `daigo.sad|...It's full. Last time it was full, my father was alive.`, { fx: { crowd: 14 } }] : [`You open the bathhouse for free. The hot water lasts for twenty minutes. But it's a very good twenty minutes.`, { fx: { crowd: 5 } }],
     manga: good ? [{ on: ['kuroda'] }, `A bus arrives. Then nine more buses! Ms. Kuroda gets out. "Your readers," she says. "They love your comic, so they came to see the real street. Maybe I printed a map."`, { fx: { crowd: 14 } }] : [`You sell your comic from a small table. Eleven people buy it. One of them is crying. It's Tetsu.`, { fx: { crowd: 5 } }],
-    host: good ? [{ on: ['romeo'] }, `A black car stops. Mrs. Tanaka gets out. Your auntie from the club, every Thursday! She walks to the big screen, and shouts: "KENJI! TAKE YOUR ELBOWS OFF THE TABLE!"`, `The giant face turns white. "...Mother?"`, `romeo.shock|Your THURSDAY AUNTIE is the big boss's MOTHER?!`, { fx: { crowd: 16 } }] : [`You and Romeo build a champagne tower. But with paper cups and hot Milo. It's a bit crooked. People love it.`, { fx: { crowd: 5 } }],
+    host: good ? [{ on: ['romeo'] }, `A black car stops. Mrs. Tanaka gets out. Your guest from the club, every Thursday! She walks to the big screen, and shouts: "KENJI! TAKE YOUR ELBOWS OFF THE TABLE!"`, `The giant face turns white. "...Mother?"`, `romeo.shock|Your THURSDAY LADY is the big boss's MOTHER?!`, { fx: { crowd: 16 } }] : [`You and Romeo build a champagne tower. But with paper cups and hot chocolate. It's a bit crooked. People love it.`, { fx: { crowd: 5 } }],
   }[s.path]; } },
   { on: [], sfx: 'alarm', shake: true, flash: 'red' },
   `Ten minutes before the vote. Bright lights at the end of the street. Three bulldozers, and twelve big men in black suits. Reiji's father isn't waiting for tomorrow!`,
@@ -7171,7 +7172,7 @@ STORY.c11 = [
 STORY.c11_act = [{ ch: { q: `Who goes on stage next?`, optsFn: s => {
   const A = [
     { id: 'kaede', t: `Kaede. Playing her violin on the roof.`, ok: s2 => has(s2, 'kaede', 40) || s2.flags.kaede_played, win: [{ cue: ['violin', 'kaede'], shot: 'low' }, `She walks to the edge of the roof. Two thousand people look up at her. Everybody is holding up a phone.`, `She looks for one face. She finds you. She lifts her violin.`, `After one minute, nobody is taking videos any more. They forgot. They're just listening.`, `kaede.love|...I looked at them! I looked at ALL of them!`], lose: [`She climbs up, but she's too scared. She plays from behind the water tank, where nobody can see her. It's beautiful. But only the front row can hear it.`] },
-    { id: 'safiya', t: `Safiya. With Mochi the robot. Now two times bigger!`, ok: s2 => has(s2, 'safiya', 40), win: [`Mochi rolls out, three metres tall. She gives a hot towel to every cold person on the street. "ENOUGH. TOWELS. FOR. EVERYBODY."`, `One big man hugs his towel and cries. Now everybody wants one.`, `safiya.love|TWO THOUSAND TOWELS! THAT'S A WORLD RECORD! I THINK!`], lose: [`Mochi rolls out. She sees two thousand people wearing scarves. She thinks the scarves are towels. Oh no. RUN!`] },
+    { id: 'safiya', t: `Safiya. With Mochi the robot. Now twice as big!`, ok: s2 => has(s2, 'safiya', 40), win: [`Mochi rolls out, three metres tall. She gives a hot towel to every cold person on the street. "ENOUGH. TOWELS. FOR. EVERYBODY."`, `One big man hugs his towel and cries. Now everybody wants one.`, `safiya.love|TWO THOUSAND TOWELS! THAT'S A WORLD RECORD! I THINK!`], lose: [`Mochi rolls out. She sees two thousand people wearing scarves. She thinks the scarves are towels. Oh no. RUN!`] },
     { id: 'imani', t: `Imani. Painting a giant picture on the wall.`, ok: s2 => has(s2, 'imani', 40), win: [`She paints the whole street in twenty minutes. Every shop, every face, even the cat. But she leaves one empty white space at the bottom.`, `imani.smile|That space is for all of you. Sign your name. If your name is on it, it's yours. And nobody can knock down what's yours.`, `The line to sign goes all the way around the corner.`], lose: [`She paints fast, and she paints well. But her suitcase is standing next to the ladder. People see it, and they feel sad.`] },
     { id: 'natsumi', t: `Natsumi. The whole street will dance with no music.`, ok: s2 => has(s2, 'natsumi', 40), win: [`She turns the music OFF. Everybody is confused. Then she stamps her foot. Once. She points at the crowd.`, { cue: ['dance', 'natsumi'], shot: 'low' }, `Two thousand people stamp back. BOOM. The windows shake. On the big screen, even the big boss's teacup is moving.`, `natsumi.love|THERE! NOW YOU CAN ALL HEAR ME!`], lose: [`It's beautiful. But half of the people think the speaker is broken. They go and buy noodles.`] },
     { id: 'romeo', t: `Romeo. He says he wants to "give a speech".`, ok: s2 => has(s2, 'romeo', 24), win: [`He opens his mouth. For the first time, he doesn't make a joke.`, `romeo.neutral|Girls rejected me 1,205 times. And every time, I came back to this street, and somebody gave me a drink. They laughed at me. But they gave me the drink first.`, `romeo.sad|If you build a car park, where do I go when I'm sad?`, `Two thousand people go "Awwww". A woman at the back shouts, "I'LL HAVE DINNER WITH YOU!" Romeo falls off the stage.`], lose: [`He starts with his famous Lean. There's no wall on the stage. He falls over.`] },
@@ -7203,7 +7204,7 @@ STORY.c11_reiji = [
 
 STORY.c12 = [
   { title: 12, sub: 'Christmas Eve', era: 'year', bg: 'streetn', look: 'winter' },
-  `Story so far: the vote is over. Tomorrow is Christmas, and tonight is your deadline.`, `Christmas Eve. In Japan, tonight is for couples. Like Valentine's Day. Everybody also eats fried chicken from KFC. Nobody knows why.`,
+  `Story so far: the vote is over. Tomorrow is Christmas, and tonight is your deadline.`, `Christmas Eve. In Japan, tonight is for couples. Like Valentine's Day. And everybody eats fried chicken. Nobody knows why.`,
   `Nine at night. It starts to snow.`,
   { on: ['tetsu', 'riku', 'kota'] },
   `riku.love|THREE HOURS LEFT! THE RADISH COSTUME IS WASHED AND READY!`,
@@ -7229,8 +7230,8 @@ STORY.run = [
   { bg: 'station', on: [], sfx: 'riser' },
   `You run! Past the fish shop, past the flower shop, past the cat. You run up an escalator that's going down. You say sorry to nineteen people.`,
   { ch: { q: `You reach the station gate. Your train card has no money. BEEP. Red light.`, timer: 7, timeout: 2, opts: [
-    { t: `"PLEASE! IT'S FOR LOVE!"`, fx: { dig: -6 }, then: [`Everybody in the line moves aside for you. The guard salutes. An old uncle gives you his own ticket.`] },
-    { t: `Top up the card, like a normal person.`, fx: { dig: 4 }, then: [`Your hands are shaking. You drop all your coins. Four strangers help you pick them up. One of them says, "Go get her, boy."`] },
+    { t: `"PLEASE! IT'S FOR LOVE!"`, fx: { dig: -6 }, then: [`Everybody in the line moves aside for you. The guard salutes. An old man gives you his own ticket.`] },
+    { t: `Add money to the card, like a normal person.`, fx: { dig: 4 }, then: [`Your hands are shaking. You drop all your coins. Four strangers help you pick them up. One of them says, "Go get her, boy."`] },
     { t: `Jump over the gate!`, fx: { dig: -10 }, then: [`You don't make it over. You get stuck on top. A student takes a video. Then a very small policewoman lifts you down.`, `It's Minami. "Go!" she says. "I didn't see anything."`] },
   ] } },
 ];
@@ -7239,7 +7240,7 @@ const confess = (id, open, right, yes, wrong, no) => [
   { chFn: s => { const o = [
     { t: right, fx: { [id]: 20 }, then: [...yes, { romance: id }] },
     { t: wrong, fx: { [id]: -10 }, then: [...no, { romance: 'friend' }] },
-    { t: `"You're one of the best friends I ever had."`, then: [`${id}.sad|...Oh. Okay.`, `${id}.smile|...Yeah. You too. Come, you're freezing. I'll buy you hot Milo.`, { romance: 'friend' }] },
+    { t: `"You're one of the best friends I ever had."`, then: [`${id}.sad|...Oh. Okay.`, `${id}.smile|...Yeah. You too. Come on, you're freezing. I'll buy you a hot chocolate.`, { romance: 'friend' }] },
   ]; const k = (s.stats[id] + s.stats.dig) % 3 | 0; const r = [...o.slice(k), ...o.slice(0, k)]; return { q: `The button is in your hand. Your heart is going crazy. What do you say?`, timer: 18, timeout: r.indexOf(o[1]), opts: r }; } },
 ];
 STORY.cf_kaede = confess('kaede', [
@@ -7261,7 +7262,7 @@ STORY.cf_kaede = confess('kaede', [
 ]);
 STORY.cf_safiya = confess('safiya', [
   { bg: 'station', on: ['safiya'] },
-  `Platform two. Safiya has a suitcase, a robot, and a flight to Penang. She's looking at her watch.`,
+  `Platform two. Safiya has a suitcase, a robot, and a flight home to Malaysia. She's looking at her watch.`,
   `safiya.neutral|I told myself, I'll wait five minutes. Just to see if anybody comes.`,
   `safiya.neutral|It's been four minutes and fifty seconds.`,
 ], `"Then I'll stay for minute five. And every minute after that." Give her the button.`, [
@@ -7271,8 +7272,8 @@ STORY.cf_safiya = confess('safiya', [
   `safiya.love|FIVE! NOBODY EVER MADE IT TO FIVE! I DON'T HAVE A PLAN FOR FIVE!`,
   { near: 'safiya' }, `She holds out her hand. You drop the button into it. You don't touch. But you've never felt so close to anybody.`,
   { sfx: 'heart' },
-  `From inside her suitcase, a phone shouts: "HE MADE IT? AYAH, HE MADE IT! MAK! COOK THE RICE!"`,
-  `safiya.blush|I'm only going home for two weeks, you know. ...I have a second ticket. To Penang. I bought it in October. I was too scared to tell you.`,
+  `From inside her suitcase, a phone shouts: "HE MADE IT? DAD, HE MADE IT! MUM! COOK THE RICE!"`,
+  `safiya.blush|I'm only going home for two weeks, you know. ...I have a second ticket. For you. I bought it in October. I was too scared to tell you.`,
 ], `"Please don't leave me!"`, [
   `safiya.sad|I'm not leaving YOU. I just...`,
   `The train doors open. She looks at you one more time.`,
@@ -7334,7 +7335,7 @@ STORY.c12_caught = [
 STORY.c12_single = [
   { on: ['genzo'] },
   `You look at the button in your hand. You think about this whole crazy year.`,
-  `you|There's nobody waiting for me, Uncle.`,
+  `you|There's nobody waiting for me, sir.`,
   `genzo.neutral|Hm. Turn around.`,
   { on: ['tetsu', 'daigo', 'romeo'] },
   `There's a table in the snow. A huge bucket of fried chicken. All your friends. And one empty chair.`,
@@ -7357,7 +7358,7 @@ STORY.radish_you = [
   `The sign on your neck says STILL SINGLE. The traffic light turns green.`,
   { ch: { q: `Ten thousand people are looking at one radish. What do you do?`, opts: [
     { t: `Dance like nobody is watching!`, fx: { dig: 20 }, then: [{ cue: ['dance', 'you'], shot: 'hero' }, `You give it everything. You spin. You shake. Your leaves are flying.`, { sfx: 'applause' }, `After one minute, half the crossing is dancing with you. By morning, forty million people have watched the video. Now schools are doing the radish dance.`, `kota.shock|His pride went UP? That's not possible. Calculating again.`] },
-    { t: `Just stand there. Let the snow fall on your leaves.`, fx: { dig: 6 }, then: [`A small girl walks up and pats you. "It's okay, Mr. Radish," she says. "My auntie is also single. She has a boat."`, `Somehow, you feel better.`] },
+    { t: `Just stand there. Let the snow fall on your leaves.`, fx: { dig: 6 }, then: [`A small girl walks up and pats you. "It's okay, Mr. Radish," she says. "My aunt is single too. She has a boat."`, `Somehow, you feel better.`] },
   ] } },
   { on: ['tetsu'] },
   `tetsu.love|I love you, bro. You're the best radish I know.`,
@@ -7368,17 +7369,17 @@ STORY.c13 = [
   `Five years later. Spring. You're twenty-five now. The coffee machine is making its funny noise. This is your life.`,
   { gen: s => { const w = s.stats.path >= tune.pathWin; s.life = s.path + (w ? '_win' : '_ok'); return ({
     uni_win: [`You finished university. Now you're the youngest city planner in Tokyo. Your job is to stop people from knocking down old streets. You're very good at it.`],
-    uni_ok: [`You finished university. Just barely. Now you teach geography at a tuition centre. The kids make fun of your haircut graph. But all of them pass.`],
+    uni_ok: [`You finished university. Just barely. Now you teach geography at an after-school class. The kids make fun of your haircut graph. But all of them pass.`],
     work_win: [`Boss Daigo gave you the key to the bathhouse. He cried for a week. Now there are three Sunny Baths.`, `On TV they call you the Prince of Baths. You say you hate it. You recorded every episode.`],
     work_ok: [`You still open the bathhouse at six every morning. You scrub four thousand tiles, and you sing. People come just to hear you sing. They act like they came for the hot water.`],
     manga_win: [`Book eleven of your comic came out today. There's an anime. There's even a café! Ms. Kuroda keeps your very first page in a frame at home. She thinks you don't know.`],
-    manga_ok: [`The magazine cancelled your comic. So now you print it yourself. Every year forty people wait for it, like it's Hari Raya. Only forty. But you know all their names.`],
+    manga_ok: [`The magazine cancelled your comic. So now you print it yourself. Every year forty people wait for it, like it's Christmas. Only forty. But you know all their names.`],
     host_win: [`You bought Romeo's club, and threw out the champagne. Now it's a tea house for lonely people.`, `You ask them a question. Then you keep quiet and listen. People book four months early.`],
-    host_ok: [`Prince Nasi Lemak has retired. But every Thursday you sit at the quiet table in Romeo's club, and pour tea for lonely people. That table is always full.`],
+    host_ok: [`Prince Rice Ball has retired. But every Thursday you sit at the quiet table in Romeo's club, and pour tea for lonely people. That table is always full.`],
   })[s.life]; } },
   { bg: 'street', on: ['genzo', 'daigo'] },
   W(s => s.saved, [
-    `Outside, Sunny Street is still here. The old cinema is open again. So is the flower shop.`, `There's a sign that says HERITAGE STREET. The Mayor is sleeping on top of it. He got fatter.`,
+    `Outside, Sunny Street is still here. The old cinema is open again. So is the flower shop.`, `There's a sign that says HERITAGE STREET. The Mayor is sleeping on top of it. He's fatter now.`,
     `genzo.smile|Eighty-seven years old. Still sweeping. You're standing on the clean part.`,
   ], [
     `In the end, they built the shopping mall. It's okay. It has fourteen coffee shops.`,
@@ -7391,8 +7392,8 @@ STORY.c13 = [
   `tetsu.sad|Bro, I can't find the rings! I LOST the RINGS! I...`,
   { on: ['tetsu', 'riku', 'kota'] },
   `Two sixteen-year-old boys in suits hold up a small box. It's Riku and Kota. They have a real company now.`,
-  `kota.smile|That will be twenty ringgit.`,
-  `riku.laugh|Price went up!`,
+  `kota.smile|That will be five hundred yen.`,
+  `riku.laugh|The price went up!`,
   { gen: s => LOVES.includes(s.romance) ? [{ go: 'life_' + s.romance }] : [{ go: 'life_solo' }] },
   { bg: 'streetn', on: [] },
   `Evening. The lights come on, one by one, all the way down the street. Somewhere, you hear a broom.`,
@@ -7409,9 +7410,9 @@ STORY.life_kaede = [
 ];
 STORY.life_safiya = [
   { on: ['safiya'], look: 'yukata' },
-  `You married Safiya last year, on the Penang ferry! You took two years to learn, to ask questions, and to be sure in your own heart.`, `Her father cried into his moustache. Auntie Zaharah gave you nine out of ten.`,
+  `You married Safiya last year, on the ferry back in her hometown! You took two years to learn, to ask questions, and to be sure in your own heart.`, `Her father cried into his moustache. Auntie Zaharah gave you nine out of ten.`,
   `safiya.smirk|Our wedding was better.`,
-  `you|It's not a competition, sayang.`,
+  `you|It's not a competition, my love.`,
   `safiya.laugh|We had a FERRY.`,
   `She runs her dad's company here in Tokyo now. Her robot is carrying the wedding cake. You hold her hand the whole time, because now you can. You still can't believe it.`,
   { ch: { q: `She leans close to you. She has a secret. You know that face.`, opts: [
@@ -7434,11 +7435,11 @@ STORY.life_natsumi = [
 STORY.life_solo = [
   { on: ['romeo', 'tetsu'], look: 'yukata' },
   `You're the best man. In your speech, you tell the story of Tetsu and the vending machine. Everybody laughs until they cry.`,
-  `romeo.smile|I have a girlfriend now, you know. The lady from the festival, the one who shouted. Three years already. I stopped counting.`,
+  `romeo.smile|I have a girlfriend now, you know. The lady from the festival, the one who shouted. It's been three years. I stopped counting.`,
   `romeo.neutral|How about you, kid? Still looking?`,
   { ch: { q: `Pink flowers are falling everywhere. You check your heart. It feels okay. It feels good, actually.`, opts: [
-    { t: `"No. I'm busy carrying flower pots."`, then: [`Romeo doesn't understand. But near the gate, a very old man laughs in his sleep.`, `On your way out, a woman walks right into you. Her arms are full of plants. You catch two of the pots.`, `"Sorry!" says a voice behind the leaves. "Oh, thank you. Eh, is this your button? It just fell off."`, `You look down at your jacket. One button is missing.`, `you|...Yeah. It does that.`] },
-    { t: `"I have a street, a raccoon and a best friend. I'm rich already."`, then: [`tetsu.love|I HEARD THAT! I'M PRINTING IT ON A T-SHIRT!`, `He really prints it on a T-shirt. It sells better than his noodles.`] },
+    { t: `"No. I'm busy carrying flower pots."`, then: [`Romeo doesn't understand. But near the gate, a very old man laughs in his sleep.`, `On your way out, a woman walks right into you. Her arms are full of plants. You catch two of the pots.`, `"Sorry!" says a voice behind the leaves. "Oh, thank you. Wait, is this your button? It just fell off."`, `You look down at your jacket. One button is missing.`, `you|...Yeah. It does that.`] },
+    { t: `"I have a street, a raccoon and a best friend. I'm already rich."`, then: [`tetsu.love|I HEARD THAT! I'M PRINTING IT ON A T-SHIRT!`, `He really prints it on a T-shirt. It sells better than his noodles.`] },
   ] } },
 ];
 
@@ -7452,10 +7453,10 @@ const ENDINGS = {
     manga_ok: { t: 'Forty Readers', d: 'The magazine cancelled you. Your forty fans never did.' },
     host_win: { t: 'The Third S', d: 'Smile, Sparkle, Shut up and listen. The last one made you rich.' },
     host_ok: { t: 'The Thursday Table', d: 'Warm tea, one candle, and somebody who really listens.' },
-    dignity: { t: 'Died of Malu', d: 'Your body is fine. Your pride is dead.' },
+    dignity: { t: 'Died of Shame', d: 'Your body is fine. Your pride is dead.' },
   },
   love: {
-    kaede: { t: 'Kaede', d: 'She used to play for a bridge. Now she plays for the world. She still scolds you by text.' },
+    kaede: { t: 'Kaede', d: 'She used to play for a bridge. Now she plays for the world. She still shouts at you by text.' },
     safiya: { t: 'Safiya', d: 'You made it to minute five. Now you lose to her every day, and you love it.' },
     imani: { t: 'Imani', d: 'The suitcase is full of onions now. She is never leaving.' },
     natsumi: { t: 'Natsumi', d: 'Every day you tell her with your hands. Every day she waits until you get it right.' },
@@ -7483,18 +7484,18 @@ const TEXTS = {
       { t: `Lol`, fx: { kaede: -3 }, reply: `"lol". okay. i'll tell the pigeon you said lol` },
     ] },
     { msgs: [`do you think people can change`, `like really change. not just buy a new jacket`], opts: [
-      { t: `You talked to the noodle man today. Out loud. I saw it.`, fx: { kaede: 10 }, reply: `i said "big one please". best three words of my life. i'm not crying YOU'RE crying` },
+      { t: `You talked to the noodle man today. Out loud. I saw it.`, fx: { kaede: 10 }, reply: `i said "large one, please". best three words of my life. i'm not crying YOU'RE crying` },
       { t: `Your new jacket is nice though.`, fx: { kaede: 6 }, reply: `it IS nice. thank you. IT HAS POCKETS` },
     ] },
   ],
   safiya: [
-    { msgs: [`QUICK QUESTION`, `If my robot learns to make roti canai but it throws the roti at people, is that good or bad`], opts: [
+    { msgs: [`QUICK QUESTION`, `If my robot learns to make pancakes but it throws them at people, is that good or bad`], opts: [
       { t: `Good. Bring it to my house.`, fx: { safiya: 8 }, reply: `ON MY WAY. Wear a helmet` },
       { t: `How far can it throw?`, fx: { safiya: 9 }, reply: `ELEVEN METRES!!! See, you ask the RIGHT questions` },
     ] },
-    { msgs: [`Can't sleep. I miss Penang`, `Nobody here asks "have you eaten?" when they mean "I care about you"`], opts: [
+    { msgs: [`Can't sleep. I miss home`, `Nobody here asks "have you eaten?" when they mean "I care about you"`], opts: [
       { t: `Have you eaten?`, fx: { safiya: 12 }, reply: `...` },
-      { t: `If you were home now, what would you eat?`, fx: { safiya: 8 }, reply: `Char kuey teow. From the uncle who is angry with everybody. He gives me extra egg. That's how I know he likes me` },
+      { t: `If you were home now, what would you eat?`, fx: { safiya: 8 }, reply: `Fried noodles. From an old man who is angry with everybody. He gives me extra egg. That's how I know he likes me` },
     ] },
     { msgs: [`My robot wrote a poem`, `"Towel. Towel. Towel. You are warm. Towel."`], opts: [
       { t: `I like it. Very deep.`, fx: { safiya: 8 }, reply: `Now she wants to publish a book` },
@@ -7512,7 +7513,7 @@ const TEXTS = {
     ] },
     { msgs: [`I called my mum today. First time in one year`, `She asked if I'm eating well. I said a boy here keeps drawing bananas for me`], opts: [
       { t: `What did she say?`, fx: { imani: 10 }, reply: `She said, "Keep that one." She doesn't even know your name` },
-      { t: `I can draw other fruits also.`, fx: { imani: 7 }, reply: `Don't you dare` },
+      { t: `I can draw other fruits too.`, fx: { imani: 7 }, reply: `Don't you dare` },
     ] },
   ],
   natsumi: [
@@ -7535,12 +7536,12 @@ const EVENINGS = {
     uni: { t: 'Study until the library closes', d: 'Good for your career. Bad for your sleep.', l: [`The library, eleven at night. Reiji is sleeping on a law book, and drooling a little. You put your jacket on him.`, `You finally understand chapter six! But there's nobody to tell. So you tell the vending machine. It gives you a free coffee.`, `You work until you can't see straight. But your report is getting good. Really good.`], fx: { path: 9, dig: -3, reiji: 2 } },
     work: { t: 'Work the late shift', d: 'Good for your career. Bad for your back.', l: [`You fix the fridge. You fix the fan. You stop a fight between two grandfathers. Boss Daigo nods at you. Wow. A nod.`, `You invent a new drink: orange milk. It's sold out by closing time.`, `You sing in the empty bathhouse at midnight. Then you hear clapping from the women's side. It wasn't empty.`], fx: { path: 9, dig: -3, daigo: 2 } },
     manga: { t: 'Draw all night', d: 'Good for your career. Bad for your hands.', l: [`You draw twelve pages. On page nine, the girl in your comic laughs. You can almost hear it.`, `You can't draw hands. You draw two hundred hands. You dream about hands.`, `Four in the morning. The raccoon is sitting on your finished pages. He looks touched. Maybe he's just hungry.`], fx: { path: 9, dig: -3 } },
-    host: { t: 'Take an extra shift at the club', d: 'Good for your career. Very tiring.', l: [`A tired nurse sits at your table. She doesn't talk for one hour. You also don't talk. Before she goes, she says, "Best night ever."`, `You learn how to fold a tissue into a rose. It looks like a cabbage. Now all the guests want a cabbage.`, `Romeo falls into the fountain again. The club doesn't HAVE a fountain. Nobody understands how.`], fx: { path: 9, dig: -3, romeo: 2 } },
+    host: { t: 'Take an extra shift at the club', d: 'Good for your career. Very tiring.', l: [`A tired nurse sits at your table. She doesn't talk for one hour. You don't talk either. Before she goes, she says, "Best night ever."`, `You learn how to fold a tissue into a rose. It looks like a cabbage. Now all the guests want a cabbage.`, `Romeo falls into the fountain again. The club doesn't HAVE a fountain. Nobody understands how.`], fx: { path: 9, dig: -3, romeo: 2 } },
   },
   other: [
-    { t: 'Relax in a hot bath', d: 'Get your Pride back.', bg: 'bath', l: [`Hot water up to your chin. You think about all your mistakes, and slowly they float away.`, `You sit next to Boss Daigo in the big bath. The water goes up by thirty centimetres. Nobody talks. It's perfect.`, `After your bath, you drink cold coffee milk, with one hand on your hip, like all the uncles here. You feel a hundred years old. You feel great.`], fx: { dig: 13 } },
-    { t: "Romeo's love lesson", d: 'Costs a little Pride. Gives you coins.', bg: 'club', who: 'romeo', l: [`romeo.smirk|Tonight's lesson: how to wink. One eye only! No, not both! That's a BLINK! You're just BLINKING!`, `romeo.neutral|Lesson four. When she talks, don't think about what to say next. Just look at her, and listen. ...Eh, that's quite good. Write it down!`, `romeo.love|Lesson nine! Always bring an extra sock! No questions!`], fx: { dig: -5, romeo: 8, coins: 3 } },
-    { t: 'Help the neighbours', d: 'The street will like you more.', bg: 'streetn', who: 'daigo', l: [`daigo.smile|...You carried forty boxes. ...Good boy. ...Eat.`, `You help the flower shop auntie to close up. She gives you flowers "for your girlfriend". You don't have one. You give the flowers to the cat.`, `You and Tetsu fix the old light outside the cinema. It turns on! You both just stand there and look at it for a while.`], fx: { street: 9, dig: 3, daigo: 3, tetsu: 2 } },
+    { t: 'Relax in a hot bath', d: 'Get your Pride back.', bg: 'bath', l: [`Hot water up to your chin. You think about all your mistakes, and slowly they float away.`, `You sit next to Boss Daigo in the big bath. The water goes up by thirty centimetres. Nobody talks. It's perfect.`, `After your bath, you drink cold coffee milk, with one hand on your hip, like all the old men here. You feel a hundred years old. You feel great.`], fx: { dig: 13 } },
+    { t: "Romeo's love lesson", d: 'Costs a little Pride. Gives you coins.', bg: 'club', who: 'romeo', l: [`romeo.smirk|Tonight's lesson: how to wink. One eye only! No, not both! That's a BLINK! You're just BLINKING!`, `romeo.neutral|Lesson four. When she talks, don't think about what to say next. Just look at her, and listen. ...Hey, that's quite good. Write it down!`, `romeo.love|Lesson nine! Always bring an extra sock! No questions!`], fx: { dig: -5, romeo: 8, coins: 3 } },
+    { t: 'Help the neighbours', d: 'The street will like you more.', bg: 'streetn', who: 'daigo', l: [`daigo.smile|...You carried forty boxes. ...Good boy. ...Eat.`, `You help the lady at the flower shop to close up. She gives you flowers "for your girlfriend". You don't have one. You give the flowers to the cat.`, `You and Tetsu fix the old light outside the cinema. It turns on! You both just stand there and look at it for a while.`], fx: { street: 9, dig: 3, daigo: 3, tetsu: 2 } },
   ],
 };
 </script>
@@ -7581,7 +7582,7 @@ const GAME = (() => {
         const n = nm(k), col = CASTINFO[k].color;
         if (d >= 10) toast(`${n} loved that.`, col); else if (d >= 5) toast(`${n} liked that.`, col);
         else if (d <= -10) toast(`${n} is really hurt.`, col, true); else if (d <= -3) toast(`${n} didn't like that.`, col, true);
-      } else if (k === 'dig') { if (d <= -10) toast('So malu! Pride way down!', '#e5484d', true); else if (d <= -4) toast('Pride down.', '#e5484d', true); else if (d >= 10) toast('Pride way up!', '#3fbf7f'); else if (d >= 4) toast('Pride up.', '#3fbf7f'); }
+      } else if (k === 'dig') { if (d <= -10) toast('So embarrassing! Pride way down!', '#e5484d', true); else if (d <= -4) toast('Pride down.', '#e5484d', true); else if (d >= 10) toast('Pride way up!', '#3fbf7f'); else if (d >= 4) toast('Pride up.', '#3fbf7f'); }
       else if (k === 'path') { if (d >= 5) toast(`${PATHS[S.path].t}: going well.`, '#4f8fd6'); else if (d <= -5) toast(`${PATHS[S.path].t}: not so good.`, '#4f8fd6', true); }
       else if (k === 'street') { if (d >= 5) toast('Sunny Street likes you more.', '#ff7a4a'); else if (d <= -5) toast('Sunny Street didn\'t like that.', '#ff7a4a', true); }
       else if (k === 'crowd') toast(d >= 12 ? 'The whole street roars!' : d > 0 ? 'The crowd warms up.' : 'The crowd goes cold.', d > 0 ? '#3fbf7f' : '#e5484d', d < 0);
