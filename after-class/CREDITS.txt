@@ -1,6 +1,0 @@
-After Class - made by Jon
-
-Character base models: VRoid Studio sample models by pixiv Inc., reshaped, repainted and re-dressed for this game.
-The model files keep their own terms: do not sell them on their own.
-3D: three.js (MIT). VRM loading: three-vrm by pixiv Inc. (MIT).
-Fonts: Baloo 2 and Nunito (SIL Open Font License), from Google Fonts.
