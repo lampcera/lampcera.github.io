@@ -2,7 +2,7 @@
 // Everything flat-coloured is baked into one mesh with light painted on, which keeps phones fast.
 const ENV = (() => {
   const C3 = c => new THREE.Color(c), rnd = (i, m = 1) => ((Math.sin(i * 127.1 + 311.7) * 43758.5453) % 1 + 1) % 1 * m, V3 = (x, y, z) => new THREE.Vector3(x, y, z);
-  const canvas = (w, h, fn) => { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
+  const canvas = (w, h, fn) => { const c = document.createElement('canvas'), K = Math.max(w, h) <= 512 ? 2 : Math.max(w, h) <= 1024 ? 1.5 : 1, x = c.getContext('2d'); c.width = Math.round(w * K); c.height = Math.round(h * K); x.scale(c.width / w, c.height / h); fn(x, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
   const JP = '"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",sans-serif';
   // brush-stroke paper laid over every flat colour
   let PAINT; const paint = () => PAINT ||= (() => { const t = canvas(256, 256, (x, w, h) => { x.fillStyle = '#f4f4f4'; x.fillRect(0, 0, w, h); for (let i = 0; i < 520; i++) { x.globalAlpha = .025 + rnd(i) * .035; x.fillStyle = rnd(i * 3) > .5 ? '#fff' : '#b9b4c8'; x.save(); x.translate(rnd(i * 5) * w, rnd(i * 7) * h); x.rotate(rnd(i * 11) * .5 - .25); x.fillRect(-30, -3, 30 + rnd(i * 13) * 60, 2 + rnd(i * 17) * 9); x.restore(); } }); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })();

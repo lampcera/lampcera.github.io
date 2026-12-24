@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Last Single in Tokyo</title>
-<meta name="claude:search" content="Last Single in Tokyo is a 3D anime romantic comedy you play like an episode. Leave high school in Tokyo, pick a life (university, bathhouse job, comic artist or host club) and find a partner before Christmas Eve or dance as a giant radish. Cel-shaded 3D anime characters act, blink and talk with cinematic camera cuts, speed lines, sakura, fireworks and snow. Timed choices, four love stories, a street to walk around at night and many endings. A 3D visual novel and dating sim.">
+<meta name="claude:search" content="Last Single in Tokyo is a 3D anime romantic comedy you play like an episode. Leave high school in Tokyo, pick a life (university, bathhouse job, comic artist or host club) and find a partner before Christmas Eve or dance as a giant radish. Cel-shaded 3D anime characters act, blink and talk with cinematic camera cuts, speed lines, sakura, fireworks and snow. Timed choices, four love stories and many endings. A 3D visual novel and dating sim.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <link rel="icon" href="data:,">
 </head>
 <body>
@@ -26,7 +26,6 @@
   <div id="rain"></div><div id="flash"></div><div id="fxl"></div>
   <div id="duel"><div class="dl"><span>The street</span><span id="crowdN"></span><span>The rich man</span></div><div id="duelBar"><div id="duelFill"></div><div id="duelMark"></div></div></div>
   <div id="toasts"></div>
-  <div id="walkUI"><div id="stick"><i></i></div><div id="wHint"></div><button id="wGo"></button><button class="opt ghost" id="wList">Pick from a list instead</button></div>
   <div id="box"><div id="tag"></div><div id="text"></div><div id="more"></div></div>
   <div id="choices"></div>
   <div id="card"></div><div id="wipe"></div><div id="loading"><b>One moment...</b></div>
@@ -79,18 +78,18 @@
 <!-- Character bodies: VRoid Studio sample models by pixiv Inc., recoloured and reshaped. Idle motion ideas and VRM loading: three-vrm by pixiv (MIT). 3D: three.js (MIT). -->
 <script>
 const LOWGFX = matchMedia('(pointer:coarse)').matches || (navigator.hardwareConcurrency || 8) <= 4;
-const SIZES = {"models/daigo.glb": 1094332, "models/genzo.glb": 1163856, "models/hero.glb": 1331688, "models/hero_f.glb": 1714104, "models/imani.glb": 1574236, "models/imani_f.glb": 979772, "models/kaede.glb": 1353016, "models/kaede_f.glb": 1368072, "models/kota.glb": 1034356, "models/kuroda.glb": 566564, "models/natsumi.glb": 1585640, "models/natsumi_f.glb": 1336952, "models/reiji.glb": 1800648, "models/riku.glb": 1300352, "models/romeo.glb": 1095932, "models/safiya.glb": 964752, "models/safiya_f.glb": 1043152, "models/tetsu.glb": 1334328, "models/yk_imani.glb": 477492, "models/yk_imani_f.glb": 625792, "models/yk_kaede.glb": 497220, "models/yk_kaede_f.glb": 686012, "models/yk_kuroda.glb": 446136, "models/yk_natsumi.glb": 489768, "models/yk_natsumi_f.glb": 628140, "models/yk_safiya.glb": 485556, "models/yk_safiya_f.glb": 613856};
+const SIZES = {"models/daigo.glb": 1035624, "models/genzo.glb": 1159964, "models/hero.glb": 1352976, "models/hero_f.glb": 1752472, "models/imani.glb": 1600056, "models/imani_f.glb": 992396, "models/kaede.glb": 1372024, "models/kaede_f.glb": 1391308, "models/kota.glb": 1056676, "models/kuroda.glb": 576500, "models/natsumi.glb": 1602476, "models/natsumi_f.glb": 1349076, "models/reiji.glb": 1810272, "models/riku.glb": 1315808, "models/romeo.glb": 1112544, "models/safiya.glb": 974272, "models/safiya_f.glb": 1056376, "models/tetsu.glb": 1347588, "models/yk_imani.glb": 477492, "models/yk_imani_f.glb": 624888, "models/yk_kaede.glb": 497220, "models/yk_kaede_f.glb": 686372, "models/yk_kuroda.glb": 447540, "models/yk_natsumi.glb": 489768, "models/yk_natsumi_f.glb": 617552, "models/yk_safiya.glb": 485848, "models/yk_safiya_f.glb": 614464};
 </script>
-<script src="vendor.js?v=5"></script>
-<script src="config.js?v=5"></script>
-<script src="sfx.js?v=5"></script>
-<script src="music.js?v=5"></script>
-<script src="env.js?v=5"></script>
-<script src="actors.js?v=5"></script>
-<script src="stage.js?v=5"></script>
-<script src="cast.js?v=5"></script>
-<script src="story1.js?v=5"></script>
-<script src="story2.js?v=5"></script>
-<script src="core.js?v=5"></script>
+<script src="vendor.js?v=6"></script>
+<script src="config.js?v=6"></script>
+<script src="sfx.js?v=6"></script>
+<script src="music.js?v=6"></script>
+<script src="env.js?v=6"></script>
+<script src="actors.js?v=6"></script>
+<script src="stage.js?v=6"></script>
+<script src="cast.js?v=6"></script>
+<script src="story1.js?v=6"></script>
+<script src="story2.js?v=6"></script>
+<script src="core.js?v=6"></script>
 </body>
 </html>

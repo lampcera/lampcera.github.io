@@ -75,13 +75,13 @@ const GAME = (() => {
   const chIdx = id => CHAPTERS.indexOf(id), chSub = id => STORY[id][0].sub, chEra = id => STORY[id][0].era;
   const chLabel = id => 'Chapter ' + (chIdx(id) + 1);
   const clone = o => JSON.parse(JSON.stringify(o));
-  const PANELS = ['walkUI', 'op', 'titleScr', 'end', 'gallery', 'chapters', 'chend', 'menu', 'setup', 'cast', 'logView', 'phone', 'card', 'choices', 'box', 'tbc'];
+  const PANELS = ['op', 'titleScr', 'end', 'gallery', 'chapters', 'chend', 'menu', 'setup', 'cast', 'logView', 'phone', 'card', 'choices', 'box', 'tbc'];
   const hide = (...x) => x.forEach(i => $(i).style.display = 'none');
   function startChapter(id, state) {
     const sex = state.sex || 'm'; if (sex !== SEX && !fast) { hide(...PANELS); mode = 'load'; $('loading').style.display = 'flex'; const tok = ++busy; life(sex).then(() => { $('loading').style.display = 'none'; if (tok === busy) startChapter(id, state); }, () => { $('loading').style.display = 'none'; titleScreen(); }); return; }
     if (sex !== SEX) { SEX = sex; useStory(sex); }
     S = clone(state); S.sex = sex; Object.assign(S, { chapter: id, ended: false, tmp: {}, picks: [], duel: false, tension: false, mood: '', moodN: 0, close: false, cast: [] });
-    EP.reset(); timerChoice = null; typing = null; S.look = ''; if (STAGE.walkEnd) STAGE.walkEnd(); STAGE.noHero = false; busy = 0;
+    EP.reset(); timerChoice = null; typing = null; S.look = ''; STAGE.noHero = false; busy = 0;
     const p = prog(); p.snaps[id] = clone(S); p.current = id; p.max = Math.max(p.max, chIdx(id)); saveProg(p);
     hide(...PANELS); drop(); setRain(false); setDark(false); SFX.tension(false);
     $('hud').style.display = 'flex'; hud();
@@ -272,12 +272,8 @@ const GAME = (() => {
   function evening() {
     mode = 'evening'; S.cast = []; const P = EVENINGS.path[S.path], boss = { uni: 'reiji', work: 'daigo', manga: 'kuroda', host: 'romeo' }[S.path];
     const acts = [{ t: 'Text someone', sub: SEX === 'f' ? 'Get closer to him.' : 'Get closer to her.', act: textMenu, off: !LOVES.some(id => S.met[id] && nextText(id) >= 0), x: -2.5, z: 1.9, c: '#ff6a9a' }, { ...P, sub: P.d, key: 'path', x: 2.5, z: -1.2, who: S.met[boss] && boss !== 'romeo' && boss !== 'daigo' ? boss : null, c: '#5fb8ff' }, ...EVENINGS.other.map((o, i) => ({ ...o, sub: o.d, key: 'o' + i, ...[{ x: .2, z: -14.6, c: '#6fe0d8' }, { x: -2.5, z: -5.2, who: 'romeo', pose: 'smug', c: '#ffcf4a' }, { x: 2.5, z: -8.6, who: 'daigo', pose: 'hips', c: '#ff9a4a' }][i] }))].filter(o => !o.off);
-    const go = o => { if (mode !== 'evening' && mode !== 'walk') return; hide('choices', 'walkUI'); if (STAGE.walkEnd) STAGE.walkEnd(); mode = 'evening'; SFX.play('click'); if (o.act) return o.act(); const n = S.seen[o.key] = (S.seen[o.key] || 0) + 1; push([o.bg ? { bg: o.bg, on: o.who ? [o.who] : [] } : { bg: { uni: 'campus', work: 'sento', manga: 'desk', host: 'club' }[S.path], on: [] }, { fx: o.fx }, o.l[(n - 1) % o.l.length]]); mode = 'busy'; run(); };
-    const list = () => { hide('walkUI'); if (STAGE.walkEnd) STAGE.walkEnd(); mode = 'evening'; if (!fast) { setBg('room'); STAGE.place([], ''); } showOpts('Night falls. How do you spend it?', acts, go); if (!fast) STAGE.choice(false); };
-    if (fast) { list(); return true; }
-    const whos = acts.map(a => a.who).filter(Boolean); mode = 'load'; $('loading').style.display = 'flex'; wipe(); const tok = ++busy; S.bg = 'streetn'; SFX.amb('streetn'); tune3('night');
-    STAGE.need(whos).then(() => STAGE.walk(acts, near => { const b = $('wGo'); if (!near) { b.style.display = 'none'; return; } b.style.display = 'flex'; b.innerHTML = `<b>${near.t}</b><small>${near.sub}</small>`; b.onclick = () => go(near); SFX.play('pop'); })).then(() => { $('loading').style.display = 'none'; if (tok !== busy) return; mode = 'walk'; hide('box'); $('wGo').style.display = 'none'; $('walkUI').style.display = 'block'; $('wList').onclick = list; $('wHint').textContent = matchMedia('(pointer:coarse)').matches ? 'Drag anywhere to walk. Go up to a glowing ring.' : 'Walk with WASD or the arrow keys. Go up to a glowing ring, then press Enter.'; }, () => { $('loading').style.display = 'none'; if (tok === busy) list(); });
-    return true;
+    const go = o => { if (mode !== 'evening') return; hide('choices'); SFX.play('click'); if (o.act) return o.act(); const n = S.seen[o.key] = (S.seen[o.key] || 0) + 1; push([o.bg ? { bg: o.bg, on: o.who ? [o.who] : [] } : { bg: { uni: 'campus', work: 'sento', manga: 'desk', host: 'club' }[S.path], on: [] }, { fx: o.fx }, o.l[(n - 1) % o.l.length]]); mode = 'busy'; run(); };
+    mode = 'evening'; hide('box'); if (!fast) { setBg('room'); STAGE.place([], ''); SFX.amb('streetn'); tune3('night'); } showOpts('Night falls. How do you spend it?', acts, go); if (!fast) { STAGE.choice(false); STAGE.need(['hero']).then(() => { if (mode === 'evening' && STAGE.hero) STAGE.eveningShot(); }); } return true;
   }
   const nextText = id => TEXTS[id].findIndex((c, i) => !(S.used[id] || []).includes(i));
   function textMenu() {
@@ -307,7 +303,7 @@ const GAME = (() => {
   }
   const HEART = on => `<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z" fill="${on ? '#ff5a5f' : '#e6dbe4'}" stroke="#33202e" stroke-width="1.4"/></svg>`;
   function contacts() {
-    if (!S || !['say', 'choice', 'evening', 'walk'].includes(mode)) return;
+    if (!S || !['say', 'choice', 'evening'].includes(mode)) return;
     const prev = mode, held = timerChoice; timerChoice = null; mode = 'phone'; $('phone').style.display = 'flex';
     $('phead').innerHTML = '<b>Contacts</b>'; const body = $('pbody'); body.innerHTML = ''; body.scrollTop = 0;
     const ids = [...LOVES, ...FRIENDS, 'riku', 'kota', 'kuroda'].filter(id => S.met[id]);
@@ -382,7 +378,7 @@ const GAME = (() => {
 
   // ---------- title, menu, loop ----------
   function titleScreen() {
-    mode = 'title'; S = null; stack = []; timerChoice = null; busy++; if (STAGE.walkEnd) STAGE.walkEnd(); STAGE.noHero = false;
+    mode = 'title'; S = null; stack = []; timerChoice = null; busy++; STAGE.noHero = false;
     drop(); setRain(false); setDark(false); SFX.tension(false); hide(...PANELS, 'hud', 'duel'); SFX.amb('title'); EP.reset(); MUSIC.play('title');
     const p = prog(), has = p.current && p.snaps[p.current];
     $('tContinue').style.display = has ? 'flex' : 'none'; $('tChap').style.display = has ? '' : 'none'; $('titleScr').style.display = 'flex';
@@ -424,7 +420,6 @@ const GAME = (() => {
     if (mode === 'title' && go) return setup();
     if (mode === 'setup' && key === 'Enter') return $('startBtn').click();
     if (mode === 'card' && go) return closeCard();
-    if (mode === 'walk' && go && $('wGo').style.display === 'flex') return $('wGo').click();
     if (mode === 'say' && (go || key === 'ArrowRight')) return advance();
     if (['choice', 'evening', 'textmenu'].includes(mode) && /^[1-9]$/.test(key)) { const b = document.querySelectorAll('#choices button.opt')[+key - 1]; if (b && !b.disabled) b.click(); }
   }
@@ -439,9 +434,6 @@ const GAME = (() => {
     $('mLog').onclick = () => { $('logView').style.display = 'flex'; $('logBody').innerHTML = log.map(l => `<p>${l.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</p>`).join(''); $('logBody').scrollTop = 1e6; }; $('logClose').onclick = () => hide('logView');
     $('mAnime').onclick = () => { CONFIG.animeFps.value = CONFIG.animeFps.value > 30 ? 15 : 60; store.set('fps', CONFIG.animeFps.value); labels(); }; const f = store.get('fps'); if (f) CONFIG.animeFps.value = f; labels();
     [['sTest', 'sSay'], ['tSound', 'tSay']].forEach(([b, s]) => $(b).onclick = () => { SFX.test(t => { $(s).textContent = t; if (b === 'sTest') $('mMute').textContent = 'Sound effects: on'; }); });
-    // walking: drag anywhere, or keys
-    const W = STAGE.WALK, keys = {}, kset = () => { W.x = (keys.d || keys.arrowright ? -1 : 0) + (keys.a || keys.arrowleft ? 1 : 0); W.y = (keys.w || keys.arrowup ? 1 : 0) - (keys.s || keys.arrowdown ? 1 : 0); }; addEventListener('keydown', e => { if (mode === 'walk') { keys[e.key.toLowerCase()] = 1; kset(); if (e.key.startsWith('Arrow')) e.preventDefault(); } }); addEventListener('keyup', e => { delete keys[e.key.toLowerCase()]; kset(); });
-    const ui = $('walkUI'), st = $('stick'); let o = null; ui.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; o = [e.clientX, e.clientY]; ui.setPointerCapture(e.pointerId); st.style.cssText = `display:block;left:${o[0]}px;top:${o[1]}px`; $('wHint').style.opacity = 0; }); ui.addEventListener('pointermove', e => { if (!o) return; let x = e.clientX - o[0], y = e.clientY - o[1]; const d = Math.hypot(x, y), m = Math.min(1, 52 / (d || 1)); x *= m; y *= m; W.x = -x / 52; W.y = -y / 52; st.firstElementChild.style.transform = `translate(${x}px,${y}px)`; }); const up = () => { o = null; W.x = W.y = 0; st.style.display = 'none'; st.firstElementChild.style.transform = ''; }; ui.addEventListener('pointerup', up); ui.addEventListener('pointercancel', up);
     // first load, with real progress
     life((prog().snaps[prog().current] || {}).sex || store.get('sex') || 'm');
     try { STAGE.init($('three')); } catch (e) { $('boot').innerHTML = '<p>This game needs 3D graphics (WebGL), and this browser has it switched off. Try another browser, or update this one.</p>'; return; }
