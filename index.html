@@ -4,151 +4,100 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Jon's Games</title>
-<meta name="description" content="Free browser games made by Jon. Tap a game to play, on phone or computer.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0d0b14;--card:#17131f;--line:#2a2335;--text:#f1ecf7;--dim:#a79fb4}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,sans-serif}
-body{min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
- background-image:radial-gradient(circle at 15% -10%,#3a1d52 0,transparent 45%),radial-gradient(circle at 100% 10%,#16324a 0,transparent 40%)}
-header{max-width:1100px;margin:0 auto;padding:56px 20px 28px}
-h1{font-family:"Press Start 2P",monospace;font-size:clamp(22px,5vw,40px);line-height:1.3;margin:0 0 14px;letter-spacing:1px}
-h1 span{color:#ffcc33;text-shadow:0 0 18px #ffcc3366}
-header p{color:var(--dim);margin:0;font-size:16px;max-width:560px;line-height:1.5}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
-.filters button{font:600 13px Inter,sans-serif;color:var(--dim);background:transparent;border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer}
-.filters button.on{color:#0d0b14;background:#ffcc33;border-color:#ffcc33}
-main{max-width:1100px;margin:0 auto;padding:0 20px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
-.card:hover{transform:translateY(-3px);border-color:var(--accent)}
-.art{aspect-ratio:16/9;position:relative;display:flex;align-items:flex-end;padding:16px;background:var(--grad);overflow:hidden}
-.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}
-.card:hover .art img{transform:scale(1.04)}
-.art::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#0d0b14f2 0,#0d0b1499 28%,transparent 60%)}
-.art h2{position:relative;z-index:1}
-.art .soon{position:absolute;z-index:1;top:12px;right:12px;font:800 11px Inter,sans-serif;letter-spacing:.5px;text-transform:uppercase;background:#5fd3c4;color:#071615;padding:5px 9px;border-radius:6px}
-.art h2{font-family:"Press Start 2P",monospace;font-size:15px;line-height:1.5;margin:0;text-shadow:0 2px 0 #0009}
-.body{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}
-.body p{margin:0;color:var(--dim);font-size:14px;line-height:1.5;flex:1}
-.meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.tags{display:flex;gap:6px;flex-wrap:wrap}
-.tag{font-size:11px;font-weight:600;padding:4px 8px;border-radius:6px;background:#ffffff10;color:var(--dim)}
-.acts{display:flex;gap:8px;align-items:center}
-.dl{font:700 12px Inter,sans-serif;color:var(--text);background:transparent;border:1px solid var(--line);padding:8px 11px;border-radius:10px;cursor:pointer;white-space:nowrap}
-.dl:hover{border-color:var(--accent);color:var(--accent)}
-.offline{max-width:1100px;margin:0 auto;padding:0 20px 40px;color:var(--dim);font-size:13px;line-height:1.6}
-.offline b{color:var(--text)}
-.play{font-weight:800;font-size:13px;color:#0d0b14;background:var(--accent);padding:9px 16px;border-radius:10px;white-space:nowrap}
-.card.hide{display:none}
-footer{text-align:center;color:#6d6579;font-size:12px;padding:0 20px 40px}
-</style>
+<meta name="description" content="Free browser games made by Jon in Penang. Play on phone or computer.">
+<meta property="og:title" content="Jon's Games"><meta property="og:description" content="Free browser games made by Jon in Penang."><meta property="og:type" content="website">
+<meta property="og:image" content="https://lampcera.github.io/thumbs/home.jpg">
+<meta name="theme-color" content="#b32a1b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23b32a1b'/%3E%3Cpath d='M11 7l14 9-14 9z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="home/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="home/style.css?v=1">
 </head>
-<body>
+<!-- To add a game: copy one <article class="game">. Change its links, picture, words, data-kind, --page (page colour) and --text (text colour). -->
+<body style="--bg:#b32a1b;--ink:#fff">
 <header>
-  <h1>Jon's <span>Games</span></h1>
-  <p>Home-made browser games. Tap one to play, no download or sign-up needed. Your progress saves on your own device.</p>
-  <div class="filters" id="filters">
-    <button class="on" data-f="all">All</button>
-    <button data-f="horror">Horror</button>
-    <button data-f="cooking">Cooking</button>
-    <button data-f="strategy">Strategy</button>
-    <button data-f="story">Story</button>
-    <button data-f="phone">Plays on phone</button>
+  <h1>Jon's Games</h1>
+  <div class="kinds" role="group" aria-label="Show">
+    <button data-k="" aria-pressed="true">All</button><button data-k="horror" aria-pressed="false">Horror</button><button data-k="story" aria-pressed="false">Story</button><button data-k="cooking" aria-pressed="false">Cooking</button><button data-k="strategy" aria-pressed="false">Strategy</button>
   </div>
 </header>
-
-<main id="games">
-  <a class="card" href="keep-her-alive/" data-tags="horror phone" style="--accent:#ff4a3d;--grad:linear-gradient(160deg,#4a120e,#120606 70%)">
-    <div class="art"><img src="thumbs/keep-her-alive.jpg?v=1" alt="" loading="lazy" width="800" height="450"><h2>Keep Her Alive</h2></div>
-    <div class="body">
-      <p>A zombie horde shooter. Fight up a tower full of infected, free Dr Mia Chen, and get her to the roof before the last helicopter leaves. She fights beside you. Four guns, five mini bosses and five big floors. English and 中文. Play with headphones.</p>
-      <div class="meta"><div class="tags"><span class="tag">Horror</span><span class="tag">Shooter</span><span class="tag">5 bosses</span></div><div class="acts"><button class="dl" type="button" data-dl="keep-her-alive/offline.html" data-name="Keep Her Alive.html" aria-label="Download Keep Her Alive">⬇ Download</button><span class="play">Play ▶</span></div></div>
+<main>
+  <article class="game" data-kind="horror" style="--page:#b32a1b;--text:#fff">
+    <h2><a href="keep-her-alive/">Keep Her Alive</a></h2>
+    <div class="show">
+      <a class="pic" href="keep-her-alive/" tabindex="-1" aria-hidden="true"><img src="thumbs/keep-her-alive.jpg?v=1" alt="" width="800" height="450"></a>
+      <p>Fight up a tower full of zombies and get Dr Mia Chen to the last helicopter.</p>
+      <div class="acts"><a class="play" href="keep-her-alive/" aria-label="Play Keep Her Alive">Play</a><a class="save" href="keep-her-alive/offline.html" download="Keep Her Alive.html" aria-label="Download Keep Her Alive">Download</a></div>
     </div>
-  </a>
-  <a class="card" href="four-floors-down/" data-tags="horror phone" style="--accent:#c9b458;--grad:linear-gradient(160deg,#3a3818,#0c0b06 70%)">
-    <div class="art"><img src="thumbs/four-floors-down.jpg?v=1" alt="" loading="lazy" width="800" height="450"><h2>Four Floors<br>Down</h2></div>
-    <div class="body">
-      <p>A horror shooter. A night guard wakes in a locked underground hospital with four floors of monsters above him. Pistol, shotgun, submachine gun, eleven kinds of monster, plenty of jump scares and two endings. English and 中文. Play with headphones.</p>
-      <div class="meta"><div class="tags"><span class="tag">Horror</span><span class="tag">Shooter</span><span class="tag">2 endings</span></div><div class="acts"><button class="dl" type="button" data-dl="four-floors-down/offline.html" data-name="Four Floors Down.html" aria-label="Download Four Floors Down">⬇ Download</button><span class="play">Play ▶</span></div></div>
+  </article>
+  <article class="game" data-kind="horror" style="--page:#cdb84a;--text:#15130a">
+    <h2><a href="four-floors-down/">Four Floors Down</a></h2>
+    <div class="show">
+      <a class="pic" href="four-floors-down/" tabindex="-1" aria-hidden="true"><img src="thumbs/four-floors-down.jpg?v=1" alt="" width="800" height="450"></a>
+      <p>You wake up under a hospital with four floors of monsters above you.</p>
+      <div class="acts"><a class="play" href="four-floors-down/" aria-label="Play Four Floors Down">Play</a><a class="save" href="four-floors-down/offline.html" download="Four Floors Down.html" aria-label="Download Four Floors Down">Download</a></div>
     </div>
-  </a>
-  <a class="card" href="last-single-in-tokyo/" data-tags="story phone" style="--accent:#ff5a5f;--grad:linear-gradient(160deg,#5a1d3f,#1c0f3a 70%)">
-    <div class="art"><img src="thumbs/last-single-in-tokyo.jpg?v=3" alt="" loading="lazy" width="800" height="450"><h2>Last Single<br>in Tokyo</h2></div>
-    <div class="body">
-      <p>A 3D anime romantic comedy. Finish high school in Tokyo, choose your life, and find love by Christmas Eve, or dance in public as a giant radish. Play as a guy or a girl: 13 chapters, 8 love stories, 19 endings.</p>
-      <div class="meta"><div class="tags"><span class="tag">Story</span><span class="tag">3D anime</span><span class="tag">Romance</span></div><div class="acts"><button class="dl" type="button" data-dl="last-single-in-tokyo/offline.html" data-name="Last Single in Tokyo.html" aria-label="Download Last Single in Tokyo">⬇ Download</button><span class="play">Play ▶</span></div></div>
+  </article>
+  <article class="game long" data-kind="story" style="--page:#f4a0b5;--text:#2a0f1c">
+    <h2><a href="last-single-in-tokyo/">Last Single in Tokyo</a></h2>
+    <div class="show">
+      <a class="pic" href="last-single-in-tokyo/" tabindex="-1" aria-hidden="true"><img src="thumbs/last-single-in-tokyo.jpg?v=3" alt="" width="800" height="450" loading="lazy"></a>
+      <p>Find love by Christmas Eve, or dance in public as a giant radish.</p>
+      <div class="acts"><a class="play" href="last-single-in-tokyo/" aria-label="Play Last Single in Tokyo">Play</a><a class="save" href="last-single-in-tokyo/offline.html" download="Last Single in Tokyo.html" aria-label="Download Last Single in Tokyo">Download</a></div>
     </div>
-  </a>
-  <a class="card" href="after-class/" data-tags="story phone" style="--accent:#ff8fb8;--grad:linear-gradient(160deg,#4a1d4a,#160a1c 70%)">
-    <div class="art"><img src="thumbs/after-class.jpg?v=5" alt="" loading="lazy" width="800" height="450"><h2>After Class</h2></div>
-    <div class="body">
-      <p>A choose-your-path story from Form 5 through uni, your first job and five years beyond. School friends, housemates, a debate-team rival, a client you should not fall for, office politics, old flames, an auditor with a secret, a proposal and a wedding. 34 chapters that unlock as you play, 22 endings. English, 中文 and Bahasa Melayu.</p>
-      <div class="meta"><div class="tags"><span class="tag">Story</span><span class="tag">Choices</span><span class="tag">3 languages</span></div><div class="acts"><button class="dl" type="button" data-dl="after-class/index.html" data-name="After Class.html" aria-label="Download After Class">⬇ Download</button><span class="play">Play ▶</span></div></div>
+  </article>
+  <article class="game" data-kind="story" style="--page:#8fcfe6;--text:#0c2430">
+    <h2><a href="after-class/">After Class</a></h2>
+    <div class="show">
+      <a class="pic" href="after-class/" tabindex="-1" aria-hidden="true"><img src="thumbs/after-class.jpg?v=5" alt="" width="800" height="450" loading="lazy"></a>
+      <p>Friends, rivals and love, from Form 5 to your wedding day.</p>
+      <div class="acts"><a class="play" href="after-class/" aria-label="Play After Class">Play</a><a class="save" href="after-class/index.html" download="After Class.html" aria-label="Download After Class">Download</a></div>
     </div>
-  </a>
-
-  <a class="card" href="night-shift/" data-tags="horror phone" style="--accent:#5fd3c4;--grad:linear-gradient(160deg,#0f3b3a,#071615 70%)">
-    <div class="art"><img src="thumbs/night-shift.jpg?v=3" alt="" loading="lazy" width="800" height="450"><h2>Night Shift</h2></div>
-    <div class="body">
-      <p>A radiographer on the night shift at a rural hospital with ghost rumours. Find the evidence, hide, and get out before they catch you. Three chapters, three ghosts and plenty of jump scares. Play with headphones.</p>
-      <div class="meta"><div class="tags"><span class="tag">Horror</span><span class="tag">First-person</span><span class="tag">3 chapters</span></div><div class="acts"><button class="dl" type="button" data-dl="night-shift/offline.html" data-name="Night Shift.html" aria-label="Download Night Shift">⬇ Download</button><span class="play">Play ▶</span></div></div>
+  </article>
+  <article class="game" data-kind="horror" style="--page:#0d5754;--text:#effffc">
+    <h2><a href="night-shift/">Night Shift</a></h2>
+    <div class="show">
+      <a class="pic" href="night-shift/" tabindex="-1" aria-hidden="true"><img src="thumbs/night-shift.jpg?v=3" alt="" width="800" height="450" loading="lazy"></a>
+      <p>One radiographer, one rural hospital, three ghosts.</p>
+      <div class="acts"><a class="play" href="night-shift/" aria-label="Play Night Shift">Play</a><a class="save" href="night-shift/offline.html" download="Night Shift.html" aria-label="Download Night Shift">Download</a></div>
     </div>
-  </a>
-
-
-  <a class="card" href="malam-jumaat/" data-tags="horror phone" style="--accent:#c86bff;--grad:linear-gradient(160deg,#2d1240,#0c0612 70%)">
-    <div class="art"><img src="thumbs/malam-jumaat.jpg?v=2" alt="" loading="lazy" width="800" height="450"><h2>Malam Jumaat</h2></div>
-    <div class="body">
-      <p>The original horror game. A Thursday night, a dark place, and something that should not be there. Play with headphones.</p>
-      <div class="meta"><div class="tags"><span class="tag">Horror</span><span class="tag">Classic</span></div><div class="acts"><button class="dl" type="button" data-dl="malam-jumaat/index.html" data-name="Malam Jumaat.html" aria-label="Download Malam Jumaat">⬇ Download</button><span class="play">Play ▶</span></div></div>
+  </article>
+  <article class="game" data-kind="horror" style="--page:#3a2167;--text:#f4eeff">
+    <h2><a href="malam-jumaat/">Malam Jumaat</a></h2>
+    <div class="show">
+      <a class="pic" href="malam-jumaat/" tabindex="-1" aria-hidden="true"><img src="thumbs/malam-jumaat.jpg?v=2" alt="" width="800" height="450" loading="lazy"></a>
+      <p>A Thursday night, a dark place, and something that should not be there.</p>
+      <div class="acts"><a class="play" href="malam-jumaat/" aria-label="Play Malam Jumaat">Play</a><a class="save" href="malam-jumaat/index.html" download="Malam Jumaat.html" aria-label="Download Malam Jumaat">Download</a></div>
     </div>
-  </a>
-
-  <a class="card" href="hawker-hustle/" data-tags="cooking" style="--accent:#ff6b5a;--grad:linear-gradient(160deg,#5a1f16,#1a0907 70%)">
-    <div class="art"><img src="thumbs/hawker-hustle.jpg?v=2" alt="" loading="lazy" width="800" height="450"><h2>Hawker Hustle</h2></div>
-    <div class="body">
-      <p>Cute co-op cooking chaos, Overcooked style. Run hawker stalls around town with friends and keep the queue moving.</p>
-      <div class="meta"><div class="tags"><span class="tag">Cooking</span><span class="tag">Co-op</span><span class="tag">Computer</span></div><div class="acts"><button class="dl" type="button" data-dl="hawker-hustle/index.html" data-name="Hawker Hustle.html" aria-label="Download Hawker Hustle">⬇ Download</button><span class="play">Play ▶</span></div></div>
+  </article>
+  <article class="game" data-kind="cooking" style="--page:#ff8d42;--text:#2b1000">
+    <h2><a href="hawker-hustle/">Hawker Hustle</a></h2>
+    <div class="show">
+      <a class="pic" href="hawker-hustle/" tabindex="-1" aria-hidden="true"><img src="thumbs/hawker-hustle.jpg?v=2" alt="" width="800" height="450" loading="lazy"></a>
+      <p>Run hawker stalls with friends and keep the queue moving. Needs a computer.</p>
+      <div class="acts"><a class="play" href="hawker-hustle/" aria-label="Play Hawker Hustle">Play</a><a class="save" href="hawker-hustle/index.html" download="Hawker Hustle.html" aria-label="Download Hawker Hustle">Download</a></div>
     </div>
-  </a>
-
-  <a class="card" href="hawker-hustle-phone/" data-tags="cooking phone" style="--accent:#ff9a5a;--grad:linear-gradient(160deg,#5a3416,#1a0f07 70%)">
-    <div class="art"><img src="thumbs/hawker-hustle-phone.jpg?v=2" alt="" loading="lazy" width="800" height="450"><h2>Hawker Hustle<br>Phone</h2></div>
-    <div class="body">
-      <p>The phone version of Hawker Hustle. Single player with touch controls. Turn your phone sideways to play.</p>
-      <div class="meta"><div class="tags"><span class="tag">Cooking</span><span class="tag">Phone</span></div><div class="acts"><button class="dl" type="button" data-dl="hawker-hustle-phone/index.html" data-name="Hawker Hustle Phone.html" aria-label="Download Hawker Hustle Phone">⬇ Download</button><span class="play">Play ▶</span></div></div>
+  </article>
+  <article class="game longer" data-kind="cooking" style="--page:#ffc54f;--text:#2b1a00">
+    <h2><a href="hawker-hustle-phone/">Hawker Hustle Phone</a></h2>
+    <div class="show">
+      <a class="pic" href="hawker-hustle-phone/" tabindex="-1" aria-hidden="true"><img src="thumbs/hawker-hustle-phone.jpg?v=2" alt="" width="800" height="450" loading="lazy"></a>
+      <p>The one-player version. Turn your phone sideways.</p>
+      <div class="acts"><a class="play" href="hawker-hustle-phone/" aria-label="Play Hawker Hustle Phone">Play</a><a class="save" href="hawker-hustle-phone/index.html" download="Hawker Hustle Phone.html" aria-label="Download Hawker Hustle Phone">Download</a></div>
     </div>
-  </a>
-
-  <a class="card" href="banner-brawl/" data-tags="strategy phone" style="--accent:#ffcc33;--grad:linear-gradient(160deg,#1d3a6b,#0a1222 70%)">
-    <div class="art"><img src="thumbs/banner-brawl.jpg?v=2" alt="" loading="lazy" width="800" height="450"><h2>Banner Brawl</h2></div>
-    <div class="body">
-      <p>Arcade kingdom builder. Pick a realm, grow its farms and walls, then march your army out to conquer every other banner on the map.</p>
-      <div class="meta"><div class="tags"><span class="tag">Strategy</span><span class="tag">Kingdom</span></div><div class="acts"><button class="dl" type="button" data-dl="banner-brawl/index.html" data-name="Banner Brawl.html" aria-label="Download Banner Brawl">⬇ Download</button><span class="play">Play ▶</span></div></div>
+  </article>
+  <article class="game" data-kind="strategy" style="--page:#2450c4;--text:#fff">
+    <h2><a href="banner-brawl/">Banner Brawl</a></h2>
+    <div class="show">
+      <a class="pic" href="banner-brawl/" tabindex="-1" aria-hidden="true"><img src="thumbs/banner-brawl.jpg?v=2" alt="" width="800" height="450" loading="lazy"></a>
+      <p>Build your kingdom, then march out and take every banner.</p>
+      <div class="acts"><a class="play" href="banner-brawl/" aria-label="Play Banner Brawl">Play</a><a class="save" href="banner-brawl/index.html" download="Banner Brawl.html" aria-label="Download Banner Brawl">Download</a></div>
     </div>
-  </a>
+  </article>
 </main>
-
-<section class="offline" id="offline">
-  <p><b>Play offline.</b> Tap ⬇ Download on any game to save it as one file. Open that file in Chrome, Edge, Safari or Firefox on a computer or Android phone and it plays with no internet, no sign-up and nothing else to install. Your progress saves in that browser. On iPhone, the Files app only shows a preview and can't run games, so play on this website instead.</p>
-</section>
-
-<footer>Made by Jon · Penang</footer>
-
-<script>
-document.getElementById('filters').addEventListener('click',e=>{
-  const b=e.target.closest('button'); if(!b) return;
-  document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));
-  const f=b.dataset.f;
-  document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',f!=='all'&&!c.dataset.tags.includes(f)));
-});
-</script>
-<script>
-document.addEventListener('click',e=>{const b=e.target.closest('.dl');if(!b)return;e.preventDefault();e.stopPropagation();
- const a=document.createElement('a');a.href=b.dataset.dl;a.download=b.dataset.name;document.body.appendChild(a);a.click();a.remove();
- b.textContent='✓ Saved';setTimeout(()=>b.textContent='⬇ Download',2500)},true);
-</script>
+<footer>
+  <p>Free, made by Jon in Penang.</p>
+  <p>Downloaded games play without internet. Open the file in a browser on a computer or Android phone. On iPhone, play here instead.</p>
+</footer>
+<script src="home/home.js?v=1"></script>
 </body>
 </html>

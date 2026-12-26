@@ -1,0 +1,54 @@
+@font-face{font-family:Anybody;src:url(anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{--pad:20px;min-height:100svh;background:var(--bg);color:var(--ink);font:500 17px/1.45 Anybody,system-ui,sans-serif;transition:background-color .45s,color .3s;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+header,footer{padding:0 max(var(--pad),env(safe-area-inset-right)) 0 max(var(--pad),env(safe-area-inset-left))}
+header{padding-top:calc(22px + env(safe-area-inset-top));padding-bottom:26px}
+h1{font-size:17px;font-weight:800;line-height:1.45}
+.kinds{display:flex;flex-wrap:wrap;gap:0 clamp(9px,3.4vw,18px);margin-left:-2px}
+.kinds button{font:inherit;color:inherit;background:none;border:0;padding:10px 2px;cursor:pointer;text-underline-offset:6px;text-decoration-thickness:2px}
+.kinds button[aria-pressed=true]{text-decoration-line:underline}
+.kinds button:hover{text-decoration-line:underline}
+.game[hidden]{display:none}
+h2{font-weight:850;letter-spacing:-.02em;text-wrap:balance}
+.pic,.pic img{display:block;width:100%;height:auto}
+.pic{background:var(--ink)}
+.acts{display:flex;align-items:center;gap:22px}
+.play{background:var(--ink);color:var(--bg);font-weight:800;padding:13px 34px}
+.save{padding:13px 0;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.play:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+footer{padding-top:28px;padding-bottom:calc(32px + env(safe-area-inset-bottom));font-size:15px}
+footer p{max-width:62ch}
+
+/* phone: one game after another, picture edge to edge */
+@media (max-width:899px){
+  .game{display:flex;flex-direction:column;padding-bottom:72px}
+  .show{display:contents}
+  .pic{order:-1}
+  h2{font-size:clamp(34px,10.6vw,64px);font-stretch:100%;line-height:1;padding:20px var(--pad) 10px}
+  .show p,.acts{padding:0 var(--pad)}
+  .show p{max-width:44ch}
+  .acts{padding-top:18px}
+  .kinds{font-size:min(17px,4.2vw)}
+}
+
+/* computer: names on the left, the chosen game on the right */
+@media (min-width:900px){
+  body{--pad:clamp(28px,3.4vw,56px);display:flex;flex-direction:column}
+  header{display:flex;justify-content:space-between;align-items:baseline;padding-top:26px}
+  .kinds{gap:0 24px}
+  main{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);min-height:min(48vw,600px)}
+  h2{width:46%;font-size:min(3.7vw,7.1vh,62px);line-height:1.18;font-stretch:62%;white-space:nowrap;transition:font-stretch .35s cubic-bezier(.2,.9,.3,1)}
+  h2 a{display:block;opacity:.66;transition:opacity .2s}
+  .js .show{position:absolute;right:var(--pad);top:50%;translate:0 -50%;width:min(48%,860px,100svh);visibility:hidden}
+  .js .on .show{visibility:visible}
+  .js .on h2{font-stretch:112%}
+  .js .on.long h2{font-stretch:88%}
+  .js .on.longer h2{font-stretch:78%}
+  .js .on h2 a{opacity:1}
+  .show p{font-size:19px;margin:20px 0 18px;max-width:46ch}
+  footer{display:flex;justify-content:space-between;gap:40px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
