@@ -19,7 +19,7 @@ class Host {
   gait(dt, walk, run, vr) { const sk = this.sk, ks = sk.k * sk.s, m = clamp(this.v / .3, 0, 1), r = clamp((this.v - vr) / .8, 0, 1); sk.clip('i1', this.t * 24); if (m > 0) { this.ph += dt * 30 * clamp(this.v / (CLIP[walk].v * ks), .4, 2.2); sk.clip(walk, this.ph, m); } if (r > 0) { this.pr = (this.pr || 0) + dt * 30 * clamp(this.v / (CLIP[run].v * ks), .5, 2); sk.clip(run, this.pr, r); } }
   end(jaw = 0) { const sk = this.sk; if (this.fl.a > .01) { this.fl.a *= .86; const c = Math.cos(-this.yaw), s = Math.sin(-this.yaw); sk.turn(1, this.fl.x * c + this.fl.z * s, 0, -this.fl.x * s + this.fl.z * c, this.fl.a); } sk.Q.copyWithin(20, 16, 20); sk.only(5, 1, 0, 0, jaw); sk.world(this.p.x, this.y, this.p.z, this.yaw); }
   headTo(T, w = .8) { const y = clamp(ang(Math.atan2(T.x - this.p.x, T.z - this.p.z) - this.yaw), -1.2, 1.2) * w; this.sk.turn(3, 0, 1, 0, y * .45); this.sk.turn(4, 0, 1, 0, y * .55); }
-  wound(at, bone, r) { if (!at) return; const o = this.sk.toRest(bone, at.x, at.y, at.z, _r); G.crowd.look(this.id, 3 + this.wn++ % 3, [o[0], o[1], o[2], r]); }
+  wound(at, bone, r) { if (!at) return; const o = this.sk.toRest(bone, at.x, at.y, at.z, _r); G.crowd.look(this.id, 3 + this.wn++ % 5, [o[0], o[1], o[2], r]); }
   flinch(dir, a) { this.fl = { a: Math.min(.35, this.fl.a + a), x: dir.z, z: -dir.x }; }
   die(dir) { if (!this.alive) return; this.alive = false; this.st = 'dead'; this.stT = 0; this.hp = 0; this.limp = new Limp(this.sk, { x: Math.sin(this.yaw) * this.v, z: Math.cos(this.yaw) * this.v }, { x: dir.x * 1.2, y: .3, z: dir.z * 1.2 }, null); G.onHost && G.onHost(this); }
   dead(dt) { if (!this.limp.done) this.limp.step(dt, wallFor(this)); this.p.x = this.sk.X[0]; this.p.z = this.sk.X[2]; }
