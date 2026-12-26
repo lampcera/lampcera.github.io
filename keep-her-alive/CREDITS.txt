@@ -1,0 +1,7 @@
+Keep Her Alive, by Jon
+
+Bodies: MakeHuman (CC0)
+Movement: The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+Voices: made with Kokoro (Apache License 2.0)
+Gun and voice recordings: CC0
+Engine: three.js (MIT License), copyright three.js authors
