@@ -11,3 +11,17 @@ kinds.addEventListener('click', e => {
   fit();
 });
 addEventListener('resize', fit); fit();
+
+// Dark and light theme. The choice is remembered on this device; the page starts dark.
+const root = document.documentElement, theme = document.querySelector('.theme');
+function show(light) {
+  root.dataset.theme = light ? 'light' : 'dark';
+  theme.textContent = light ? 'Dark' : 'Light';
+  theme.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+  document.querySelector('meta[name=theme-color]').content = light ? '#ffe08a' : '#171a3d';
+}
+theme.addEventListener('click', () => {
+  const light = root.dataset.theme !== 'light'; show(light);
+  try { localStorage.setItem('home_theme', light ? 'light' : 'dark'); } catch (e) {}
+});
+show(root.dataset.theme === 'light');

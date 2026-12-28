@@ -6,11 +6,12 @@
 <title>Jon's Games</title>
 <meta name="description" content="Free browser games made by Jon in Penang. Play on phone or computer.">
 <meta property="og:title" content="Jon's Games"><meta property="og:description" content="Free browser games made by Jon in Penang."><meta property="og:type" content="website">
-<meta property="og:image" content="https://lampcera.github.io/thumbs/home.jpg?v=3">
+<meta property="og:image" content="https://lampcera.github.io/thumbs/home.jpg?v=4">
 <meta name="theme-color" content="#171a3d">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23171a3d'/%3E%3Cpath d='M11 7l14 9-14 9z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23171a3d'/%3E%3Cpath d='M11 7l14 9-14 9z' fill='%23ffe08a'/%3E%3C/svg%3E">
 <link rel="preload" href="home/anybody.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="home/style.css?v=3">
+<link rel="stylesheet" href="home/style.css?v=4">
+<script>try{if(localStorage.getItem('home_theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 </head>
 <!-- To add a game: copy one <article>. Change its links, picture, words and data-kind. -->
 <body>
@@ -19,6 +20,7 @@
   <div class="kinds" role="group" aria-label="Show">
     <button data-k="" aria-pressed="true">All</button><button data-k="horror" aria-pressed="false">Horror</button><button data-k="story" aria-pressed="false">Story</button><button data-k="cooking" aria-pressed="false">Cooking</button><button data-k="strategy" aria-pressed="false">Strategy</button>
   </div>
+  <button class="theme" aria-label="Switch to light theme">Light</button>
 </header>
 <main>
   <article data-kind="horror">
@@ -89,6 +91,6 @@
     <p>Downloaded games play without internet on a computer or Android phone. On iPhone, play here instead.</p>
   </footer>
 </main>
-<script src="home/home.js?v=2"></script>
+<script src="home/home.js?v=3"></script>
 </body>
 </html>
