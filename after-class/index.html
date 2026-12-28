@@ -199,6 +199,7 @@ html,body{margin:0;height:100%;background:#0d1320;overflow:hidden;font-family:"S
 .panel{justify-content:safe center}
 .mrow{display:flex;gap:8px}.mrow .opt{flex:1;padding:12px 6px;font-size:15px;justify-content:center}
 @media (max-height:700px){.logo{margin-top:0}.logo b{font-size:min(20vw,18vh)}.logo span{font-size:min(9vw,8vh)}#titleScr{gap:6px;padding:12px}.menuBtns{gap:7px}#tchars div{width:min(92px,15vh)}}
+@media (max-height:600px){#titleScr .snd{display:none}#titleScr .foot br{display:none}.logo b{font-size:min(20vw,15vh)}.logo span{font-size:min(9vw,7vh)}#tchars div{width:min(92px,13vh)}.menuBtns .opt{padding:9px 10px}}
 @media (max-height:520px){#titleScr .foot,.tag2{display:none}.menuBtns .opt{padding:7px 10px}.langs{margin:0}.langs button{padding:5px 12px}#duel{top:8px;left:44%;width:36vw;padding:4px 10px}#duel .dl{margin-bottom:2px}#duelBar{height:9px}}
 </style>
 </head>
@@ -239,7 +240,7 @@ html,body{margin:0;height:100%;background:#0d1320;overflow:hidden;font-family:"S
     <div class="hint" data-i18n="What's your name?">What's your name?</div>
     <input id="nameIn" maxlength="14" placeholder="Your name" data-i18n-ph="Your name" autocomplete="off">
     <div class="gsel"><button id="gM" data-i18n="I'm a guy">I'm a guy</button><button id="gF" data-i18n="I'm a girl">I'm a girl</button></div>
-    <div class="hint" data-i18n="It starts in Form 5. The friends you make, and the enemies, follow you to your first real job ten years later. There, any of the four can become more than a friend, whoever you are.">It starts in Form 5. The friends you make, and the enemies, follow you to your first real job ten years later. There, any of the four can become more than a friend, whoever you are.</div>
+    <div class="hint" data-i18n="It starts in Form 5. The choices you make there follow you to university, your first job and beyond.">It starts in Form 5. The choices you make there follow you to university, your first job and beyond.</div>
     <button class="opt" id="startBtn" style="width:min(320px,84vw);justify-content:center;font-weight:700" data-i18n="Start">Start</button>
   </div>
 
@@ -1025,6 +1026,7 @@ Object.assign(window.I18N_DATA.ms, {"Playing a tune...": "Sedang mainkan lagu...
 </script>
 <script>
 
+(d => { const k = 'It starts in Form 5. The choices you make there follow you to university, your first job and beyond.'; d.zh[k] = '故事从中五开始。你在那里的每个选择，会一直跟着你到大学、第一份工作，还有往后的日子。'; d.ms[k] = 'Semuanya bermula di Tingkatan 5. Pilihan kau di sana akan ikut kau ke universiti, kerja pertama dan seterusnya.'; })(window.I18N_DATA);
 (d => { const k = 'From Form 5 to forever · 34 chapters · 22 endings'; d.zh[k] = '从中五到永远 · 34 章 · 22 个结局'; d.ms[k] = 'Dari Tingkatan 5 hingga selamanya · 34 bab · 22 pengakhiran'; })(window.I18N_DATA);
 let SEX = 'm'; const sx = a => a;
 
