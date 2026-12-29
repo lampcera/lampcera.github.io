@@ -6,3 +6,5 @@ Voices: made with Kokoro (Apache License 2.0)
 Gun, fire and voice recordings: CC0
 Engine: three.js (MIT License), copyright three.js authors
 Online play: PeerJS (MIT License), copyright Michelle Bu and Eric Zhang
+
+Backup route for playing with friends: the free public relay itty.ws by Kevin Whitley (ittysockets.com).
