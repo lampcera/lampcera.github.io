@@ -68,7 +68,7 @@ Dead</h1><button id="bCont" data-t="Continue">Continue</button><button id="bNew"
 <div id="card" class="scr hide"></div>
 <div id="rot" class="scr hide" data-t="Turn your phone sideways to play.">Turn your phone sideways to play.</div>
 <div id="load" class="scr"><div id="loadT" data-t="Going in">Going in</div><div class="b"><i></i></div></div>
-<script>try{if(!document.createElement('canvas').getContext('webgl2'))throw 0}catch(e){document.getElementById('loadT').textContent=/^zh/i.test(navigator.language)?'这个浏览器无法显示 3D 画面。请换 Chrome、Edge 或 Safari，并打开“硬件加速”。':'This browser cannot show 3D graphics. Try Chrome, Edge or Safari, with hardware acceleration switched on.'}</script>
+<script>try{if(!document.createElement('canvas').getContext('webgl2'))throw 0}catch(e){document.getElementById('loadT').removeAttribute('data-t');document.getElementById('loadT').textContent=/^zh/i.test(navigator.language)?'这个浏览器无法显示 3D 画面。请换 Chrome、Edge 或 Safari，并打开“硬件加速”。':'This browser cannot show 3D graphics. Try Chrome, Edge or Safari, with hardware acceleration switched on.'}</script>
 <script src="config.js"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <script type="module" src="js/main.js"></script>
