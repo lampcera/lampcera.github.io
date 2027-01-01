@@ -1,6 +1,7 @@
+import { S } from './sound.js';
 // The way out.
 import * as THREE from 'three';
-import { propMat } from './gfx.js';
+import { propMat, clamp, ss } from './gfx.js';
 import { Bucket, rbox, cyl, T, tubeG, mats } from './props.js';
 import { TEX } from './level.js';
 let M = null;
@@ -14,3 +15,5 @@ export function makeHeli() {
   const l = new THREE.Mesh(new THREE.SphereGeometry(.12, 12, 8), M.lamp); l.position.set(0, .75, 3.2); g.add(l); const r = new THREE.Mesh(new THREE.SphereGeometry(.06, 10, 8), M.red); r.position.set(0, 3.4, -7.7); g.add(r); const spot = new THREE.SpotLight(0xfff2dc, 0, 60, .42, .6, 1.1); spot.position.set(0, .7, 3.1); spot.target.position.set(0, -10, 9); g.add(spot, spot.target); g.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
   return { g, spot, tick(dt, t) { rot.rotation.y += dt * 26; r.visible = t % 1.1 < .15; } };
 }
+// the way in: over the parapet, down onto the pad
+export function flyIn(h, T, dt, t) { const u = ss(0, 1, T / 13), k = 1 - u; h.g.position.set(42 + 46 * k * k, 26 * k + 1.2 * Math.sin(u * Math.PI) * k, 25 - 30 * k * k); h.g.rotation.set(-.10 * Math.sin(u * Math.PI), Math.PI * .5 + 1.2 * k, .08 * Math.sin(u * Math.PI)); h.tick(dt, t); h.spot.intensity = 500 * (1 - ss(.8, 1, u)); S.loops.heli && S.loops.heli.set(clamp(u * 1.1, .1, .9), .2); }

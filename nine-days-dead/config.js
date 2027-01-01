@@ -7,6 +7,7 @@ window.CONFIG = {
   hordeSize: T(1, .3, 3, .1), hordeMax: T(40, 8, 60, 1), zombieSpeed: T(1, .5, 1.6, .05), zombieDamage: T(6.5, 1, 20, .5), zombieSight: T(1, .4, 2, .05), bodiesLeft: T(22, 3, 36, 1), quietMin: T(38, 10, 120, 1), quietMax: T(66, 15, 180, 1),
   hostHealth: T(1, .3, 3, .05), miaDmg: T(17, 0, 60, 1), miaDamage: T(1, 0, 3, .05), miaBleed: T(40, 10, 120, 1), miaHeal: T(45, 10, 200, 5), holdSeconds: T(150, 45, 300, 5), labSeconds: T(60, 20, 120, 5),
   oneShotHead: T(1, 0, 1, 1), zombieRecoil: T(1, 0, 2.5, .05), blood: T(1, 0, 2, .1), hitSound: T(1, 0, 2, .05),
+  coopHorde: T(.4, 0, 1.5, .05), coopHost: T(.6, 0, 2, .05), coopBack: T(25, 5, 90, 5),
   torch: T(80, 8, 160, 1), exposure: T(1.3, .5, 2, .05)
 };
 window.tune = new Proxy({}, { get: (_, k) => window.CONFIG[k].value });
